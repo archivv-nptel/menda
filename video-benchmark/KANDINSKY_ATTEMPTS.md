@@ -8,7 +8,7 @@ Checkpoint: `kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers`, revision `8ec0176924
 | Staged text encoder/video generator | 480×864, same settings | All ten embeddings computed, first clip reached 9/50 after 22m. Draft stopped before first MP4. |
 | Staged reduced spatial feasibility | 192×352, 121f, 24fps, 50 steps, CFG5 | V01 reported SUCCESS; V02 last visible 28/50. Session reconnecting when checked; original V01 file/JSONL not yet retrieved. |
 
-## V01 observed output log
+## V01 historical observed output log (earlier unretained attempt)
 
 Prompt: Photorealistic red fox trots through fresh snow in a pine forest at sunrise. The camera tracks sideways smoothly, snow sprays under paws, golden light.
 
@@ -27,3 +27,17 @@ The notebook's record() prints SUCCESS only after FFprobe parses video metadata,
 Recorded generation including text encoding: 365.3845s; MP4 encoding 0.8970s; total 366.2815s. This setting's resolution and frame count differ from FastFrames-S native 832×480 / 81 frames, so it is only a reduced-resolution feasibility result, not a fair native-quality benchmark. The next clip was last observed 28/50. No inferred OOM or quota reason.
 
 Checked at 15:59 IST; draft session reconnecting.
+
+## V01 rerun — independently verified original (16:41 IST)
+
+After the earlier unretained attempt, an interactive reduced-resolution rerun completed and the original MP4 and JSONL were recovered through Quick Save, not batch/version execution. This is a different measured trial from the preceding historical SUCCESS log.
+
+- [Original V01 MP4](kandinsky-6-lite-reduced/V01.mp4)
+- [Original timing and FFprobe JSONL](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256: `08417bed1347a16b4bdb9b201666e9d5201712e82e417a15d4d3ee24a8cffe62`; 285,349 bytes.
+- FFprobe independently confirmed one H.264 video stream, 352×192, 121 frames / 24 FPS, 5.041667 seconds, silent.
+- Generation: 402.992679633s, MP4 encoding: 0.873208967s, combined 403.865888600s. Text encoding 6.7204s; peak GPU0=6492.27MiB and GPU1=9.125MiB after staging.
+
+![Kandinsky original sampled frames](kandinsky-6-lite-reduced/V01-contact.jpg)
+
+Visual comparison: lateral pan and forest/sunrise are recognizable, but fox crops/exits left by 1.5s and is absent at 3 and 4.9s. FastFrames preserves the animal throughout the four sampled frames and has the stronger overall observed prompt adherence. See [per-prompt comparison](COMPARISON.md). No fair speed or native-quality comparison across unequal configurations.
