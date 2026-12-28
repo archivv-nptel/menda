@@ -1,0 +1,2012 @@
+[
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-1B-turbo",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-1B-turbo",
+      "Path": "SeFi-Image",
+      "CreatedBy": "systemd",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-1B-turbo",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2359,
+        "Sha256": "da819883c14141301afde1b56cfaf96748c2b0ddcd798935e9667dd5467149e3",
+        "Revision": "f7d52f7efbb06a44a7fa7b520717dfea2b0d9cdf",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "1ee48f0fa913edbc626d4218b75860a660a831e5",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "e48e3b5cef95421f7fe4070e9491abd47c80aefb",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "e48e3b5cef95421f7fe4070e9491abd47c80aefb",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "5ed0f779b62e866a9b4644fda600f69912b86a3b",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "5ed0f779b62e866a9b4644fda600f69912b86a3b",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "a24c43d8f57d04fdfeb460e3a333d714267889fa",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "a24c43d8f57d04fdfeb460e3a333d714267889fa",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "7a066698d91698f8c3c9b492901386c24fd42254",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "7a066698d91698f8c3c9b492901386c24fd42254",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "8f6be1e1242d410a2b80a8e86b138c27f4d88051",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "8f6be1e1242d410a2b80a8e86b138c27f4d88051",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "deccd19103618947d52511e4110b653810baf405",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "b3903817277d8eeec3db936aae065ffbc9934563",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "4e850de24da607f9ebcf737e1cb26235fa86282f",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "4e850de24da607f9ebcf737e1cb26235fa86282f",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "5344ccbed053a3682f7d79f3b5099c2fa7372d88",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "5344ccbed053a3682f7d79f3b5099c2fa7372d88",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "4809dd837af4b179138891aab0b8e1d2001cecac",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "4809dd837af4b179138891aab0b8e1d2001cecac",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 382,
+        "Sha256": "72edb8d8ca057fb42e3c38e5eb90661b95690968a210030fbe2b34a305cfa69a",
+        "Revision": "952b222078632d6b0e089e4051882a49632fb569",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "952b222078632d6b0e089e4051882a49632fb569",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 516,
+        "Sha256": "b3f8fa9fa41c2e35668f3342edc067deadb891f5b174e0bb99b5db690faf78e6",
+        "Revision": "59c60c107ec42ae883df1c014d1fc44034ae8b4f",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "59c60c107ec42ae883df1c014d1fc44034ae8b4f",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model-00001-of-00002.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+        "Type": "blob",
+        "Size": 1980323248,
+        "Sha256": "6a6d7ad2c56db5bd2cb584a9b69eda647d0033d641254b7b7c008026b34a5d8d",
+        "Revision": "9c8aa800e37aab3d8a4aee636a23d788c3bcc4f6",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00002-of-00002.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+        "Type": "blob",
+        "Size": 374935664,
+        "Sha256": "cd6e320e32b77620d94b948cff66b800c1788e7bd143e31884cb8b12361b3622",
+        "Revision": "9c8aa800e37aab3d8a4aee636a23d788c3bcc4f6",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors.index.json",
+        "Path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "Type": "blob",
+        "Size": 14306,
+        "Sha256": "07aa8dd0a294673ffa820fa199de671a477f2b95a37500b7ee2cede12e03b42d",
+        "Revision": "154961421f10be0681f71f736c97419d40127537",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "154961421f10be0681f71f736c97419d40127537",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "f7d52f7efbb06a44a7fa7b520717dfea2b0d9cdf",
+        "IsLFS": true
+      }
+    ]
+  },
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-2B-Base",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-2B-Base",
+      "Path": "SeFi-Image",
+      "CreatedBy": "systemd",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-2B-Base",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2359,
+        "Sha256": "da819883c14141301afde1b56cfaf96748c2b0ddcd798935e9667dd5467149e3",
+        "Revision": "625d572b103636cb9da3aa13d8a8020ab3958c48",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "727c64c9c34ecaa3e17322f9854a2580239028cc",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "f858f04175cf6876dadbf2770a7a12f70bb593e2",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "f858f04175cf6876dadbf2770a7a12f70bb593e2",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "b7d5083a084a4c3136aa69d0540c3146bca50553",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "b7d5083a084a4c3136aa69d0540c3146bca50553",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "6e97ead394b31f31f19c779e01063f92bc4bce35",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "6e97ead394b31f31f19c779e01063f92bc4bce35",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "1a35784b282e034ce41b928ec9375dd6cfb49850",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "1a35784b282e034ce41b928ec9375dd6cfb49850",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "7805c4e51ad9687046f4c5d6170a467ef92fcfa0",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "7805c4e51ad9687046f4c5d6170a467ef92fcfa0",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "200979d856e70bfc27f03b728adeb1aa3f1b2ecf",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "a8be1f841901018d8d4a21a79071f611ea816e29",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "8fd560ba284fbaf1c399f4a9161d04881becd8b4",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "8fd560ba284fbaf1c399f4a9161d04881becd8b4",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "cbfeeb6f2f6e83025d03c997c7a84c56ff8e5d90",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "cbfeeb6f2f6e83025d03c997c7a84c56ff8e5d90",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "a1f94101444cc3a24408cf0cf0744fb9517bc865",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "a1f94101444cc3a24408cf0cf0744fb9517bc865",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 378,
+        "Sha256": "259a4df6f030b6899d9d69bdfad2dc616a060d540804b8e0334b0faace99dc69",
+        "Revision": "3c1fa7366887a52e4edc179b9d47c3674eb568b3",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "3c1fa7366887a52e4edc179b9d47c3674eb568b3",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 556,
+        "Sha256": "9afc8d639c593e9ffc7f73f96c0619ee98eb7b5e5e02193222772fc36ee2721a",
+        "Revision": "b1a31f5311f10f1afe858954fec377abe54bd6e4",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "b1a31f5311f10f1afe858954fec377abe54bd6e4",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "transformer/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 4353095456,
+        "Sha256": "81aee346d1df4948523397cb9596f0e4c53ad51093d7a1a869b297362a73d812",
+        "Revision": "8aa9c00abcec7ed98a0dec7802ae5192f752eb3b",
+        "IsLFS": true
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "8aa9c00abcec7ed98a0dec7802ae5192f752eb3b",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "625d572b103636cb9da3aa13d8a8020ab3958c48",
+        "IsLFS": true
+      }
+    ]
+  },
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-2B-turbo",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-2B-turbo",
+      "Path": "SeFi-Image",
+      "CreatedBy": "systemd",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.cn",
+    "model": "SeFi-Image-2B-turbo",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2358,
+        "Sha256": "f0ff592e09249ed19013ae186dc34fe2ce8abd23605ad6c02fb616f88cc99746",
+        "Revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "c35bc113dd5bad8aa9384df5006a60770921bd3b",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "c35bc113dd5bad8aa9384df5006a60770921bd3b",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "3eb91d6771a2f8d77bc6158f70917b4e81c2ce9c",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "97e550e34d96d4d809c7b18dde244fe243c12524",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "97e550e34d96d4d809c7b18dde244fe243c12524",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "dc5c2bd2b9b03965c44fdb553e1fc06e89ea7cd8",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "dc5c2bd2b9b03965c44fdb553e1fc06e89ea7cd8",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "dc5c2bd2b9b03965c44fdb553e1fc06e89ea7cd8",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "41fcb3f5dc38e6b32a18d5f90637c790c6d53124",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "41fcb3f5dc38e6b32a18d5f90637c790c6d53124",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 382,
+        "Sha256": "dca93189fa394644a558fefd9bdc8c411e067249ecffb69628949814bf4114c3",
+        "Revision": "41fcb3f5dc38e6b32a18d5f90637c790c6d53124",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 516,
+        "Sha256": "c7150058a2e3d5885c13602fe57e8c749dbc9d2dcca9bad7d50830ffeed277d5",
+        "Revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model-00001-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 1958964912,
+        "Sha256": "d21ccf201aaa48d2f1137916cf73816952318ba4beb3b644b5bcd4cad844a89a",
+        "Revision": "9b064361d0210488794f3e8844eec31ec3575635",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00002-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 1926772872,
+        "Sha256": "7b9826819fa933c7b4a163c3e01ae7c24c548d0f0aef7347d70238e7da3c58a8",
+        "Revision": "9b064361d0210488794f3e8844eec31ec3575635",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00003-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 467357552,
+        "Sha256": "2eb670f6180ad51862f2cdcd9e77769abe2e5a2466f734023181ea9fdc076b9f",
+        "Revision": "9b064361d0210488794f3e8844eec31ec3575635",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors.index.json",
+        "Path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "Type": "blob",
+        "Size": 16230,
+        "Sha256": "a5b30b9bbdb12acb5f5c3bd5a97b895e100d73483ca1999065e2a0f4d33d8195",
+        "Revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+        "IsLFS": true
+      }
+    ]
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-1B-turbo",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-1B-turbo",
+      "Path": "SeFi-Image",
+      "CreatedBy": "System-Admin",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-1B-turbo",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2349,
+        "Sha256": "dcc7e99e584618a9ceed4f827ad1234c6f3a780a56114ff6a9964774311bdcb9",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "b2bf896c14692cbab206c419638fae5cb5cbe37f",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 382,
+        "Sha256": "72edb8d8ca057fb42e3c38e5eb90661b95690968a210030fbe2b34a305cfa69a",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 516,
+        "Sha256": "b3f8fa9fa41c2e35668f3342edc067deadb891f5b174e0bb99b5db690faf78e6",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model-00001-of-00002.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+        "Type": "blob",
+        "Size": 1980323248,
+        "Sha256": "6a6d7ad2c56db5bd2cb584a9b69eda647d0033d641254b7b7c008026b34a5d8d",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00002-of-00002.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+        "Type": "blob",
+        "Size": 374935664,
+        "Sha256": "cd6e320e32b77620d94b948cff66b800c1788e7bd143e31884cb8b12361b3622",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors.index.json",
+        "Path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "Type": "blob",
+        "Size": 14306,
+        "Sha256": "07aa8dd0a294673ffa820fa199de671a477f2b95a37500b7ee2cede12e03b42d",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "57107ec6db338c44f5e154d047a100da0a274b48",
+        "IsLFS": true
+      }
+    ]
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-2B-Base",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-2B-Base",
+      "Path": "SeFi-Image",
+      "CreatedBy": "System-Admin",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-2B-Base",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2349,
+        "Sha256": "dcc7e99e584618a9ceed4f827ad1234c6f3a780a56114ff6a9964774311bdcb9",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "cbc666f5e9d0cca856b507fc3a494b204471898d",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 378,
+        "Sha256": "259a4df6f030b6899d9d69bdfad2dc616a060d540804b8e0334b0faace99dc69",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 556,
+        "Sha256": "9afc8d639c593e9ffc7f73f96c0619ee98eb7b5e5e02193222772fc36ee2721a",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "transformer/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 4353095456,
+        "Sha256": "81aee346d1df4948523397cb9596f0e4c53ad51093d7a1a869b297362a73d812",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "fc7d454fe9b43f646926f6972bef25f1c0662fb1",
+        "IsLFS": true
+      }
+    ]
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-2B-turbo",
+    "kind": "meta",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "metadata": {
+      "Name": "SeFi-Image-2B-turbo",
+      "Path": "SeFi-Image",
+      "CreatedBy": "System-Admin",
+      "Visibility": 5,
+      "ApprovalMode": 0,
+      "License": "cc-by-nc-4.0",
+      "ModelType": [],
+      "Revision": "master",
+      "CardReady": 0,
+      "Description": ""
+    }
+  },
+  {
+    "host": "modelscope.ai",
+    "model": "SeFi-Image-2B-turbo",
+    "kind": "files",
+    "status": 200,
+    "redirect_host": null,
+    "code": 200,
+    "message": "success",
+    "files": [
+      {
+        "Name": "Qwen3-VL-2B-Instruct",
+        "Path": "Qwen3-VL-2B-Instruct",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "assets",
+        "Path": "assets",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler",
+        "Path": "scheduler",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "transformer",
+        "Path": "transformer",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": "vae",
+        "Path": "vae",
+        "Type": "tree",
+        "Size": 0,
+        "Sha256": "",
+        "Revision": "",
+        "IsLFS": false
+      },
+      {
+        "Name": ".gitattributes",
+        "Path": ".gitattributes",
+        "Type": "blob",
+        "Size": 2349,
+        "Sha256": "dcc7e99e584618a9ceed4f827ad1234c6f3a780a56114ff6a9964774311bdcb9",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "README.md",
+        "Path": "Qwen3-VL-2B-Instruct/README.md",
+        "Type": "blob",
+        "Size": 7136,
+        "Sha256": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "chat_template.json",
+        "Path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "Type": "blob",
+        "Size": 5502,
+        "Sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "Qwen3-VL-2B-Instruct/config.json",
+        "Type": "blob",
+        "Size": 1505,
+        "Sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "generation_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "Type": "blob",
+        "Size": 269,
+        "Sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "merges.txt",
+        "Path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "Type": "blob",
+        "Size": 1671839,
+        "Sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "model.safetensors",
+        "Path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "Type": "blob",
+        "Size": 4255140312,
+        "Sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "Type": "blob",
+        "Size": 390,
+        "Sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "tokenizer.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "Type": "blob",
+        "Size": 7032403,
+        "Sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "tokenizer_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "Type": "blob",
+        "Size": 10868,
+        "Sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "video_preprocessor_config.json",
+        "Path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "Type": "blob",
+        "Size": 385,
+        "Sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "vocab.json",
+        "Path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "Type": "blob",
+        "Size": 2776833,
+        "Sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "README.md",
+        "Path": "README.md",
+        "Type": "blob",
+        "Size": 6413,
+        "Sha256": "37744d1e5b4b5adf51c86d30dff4c47f3df62af40ae04d9c021f2ce8ed740aed",
+        "Revision": "8a278217687ee110867b9959e5f22446a307e34c",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_semantic.png",
+        "Path": "assets/icon_semantic.png",
+        "Type": "blob",
+        "Size": 4419,
+        "Sha256": "6f17801940d50a6dd075afc77254562db31c65a71db4b6bf250a794ec710e15e",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_speed.png",
+        "Path": "assets/icon_speed.png",
+        "Type": "blob",
+        "Size": 4590,
+        "Sha256": "4742039dd355cba73a591f35abda0b105dd416c8edb2434617fd9b461d9202b8",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "icon_tradeoff.png",
+        "Path": "assets/icon_tradeoff.png",
+        "Type": "blob",
+        "Size": 4848,
+        "Sha256": "af8ba23f16851c9ead13e064a742368d528c72e78b77d6dfa493c81cd9039eda",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "performance_overview.png",
+        "Path": "assets/performance_overview.png",
+        "Type": "blob",
+        "Size": 388449,
+        "Sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas.jpg",
+        "Path": "assets/teaser_canvas.jpg",
+        "Type": "blob",
+        "Size": 849753,
+        "Sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "teaser_canvas_2.png",
+        "Path": "assets/teaser_canvas_2.png",
+        "Type": "blob",
+        "Size": 11957264,
+        "Sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "configuration.json",
+        "Path": "configuration.json",
+        "Type": "blob",
+        "Size": 71,
+        "Sha256": "046761088180ccab971101c1b5b672f504012c6c25b0902fd33c47597bb123e4",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "model_index.json",
+        "Path": "model_index.json",
+        "Type": "blob",
+        "Size": 382,
+        "Sha256": "dca93189fa394644a558fefd9bdc8c411e067249ecffb69628949814bf4114c3",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "scheduler_config.json",
+        "Path": "scheduler/scheduler_config.json",
+        "Type": "blob",
+        "Size": 486,
+        "Sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "sefi_config.yaml",
+        "Path": "sefi_config.yaml",
+        "Type": "blob",
+        "Size": 516,
+        "Sha256": "c7150058a2e3d5885c13602fe57e8c749dbc9d2dcca9bad7d50830ffeed277d5",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "transformer/config.json",
+        "Type": "blob",
+        "Size": 531,
+        "Sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model-00001-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 1958964912,
+        "Sha256": "d21ccf201aaa48d2f1137916cf73816952318ba4beb3b644b5bcd4cad844a89a",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00002-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 1926772872,
+        "Sha256": "7b9826819fa933c7b4a163c3e01ae7c24c548d0f0aef7347d70238e7da3c58a8",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model-00003-of-00003.safetensors",
+        "Path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+        "Type": "blob",
+        "Size": 467357552,
+        "Sha256": "2eb670f6180ad51862f2cdcd9e77769abe2e5a2466f734023181ea9fdc076b9f",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors.index.json",
+        "Path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "Type": "blob",
+        "Size": 16230,
+        "Sha256": "a5b30b9bbdb12acb5f5c3bd5a97b895e100d73483ca1999065e2a0f4d33d8195",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "config.json",
+        "Path": "vae/config.json",
+        "Type": "blob",
+        "Size": 823,
+        "Sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": false
+      },
+      {
+        "Name": "diffusion_pytorch_model.safetensors",
+        "Path": "vae/diffusion_pytorch_model.safetensors",
+        "Type": "blob",
+        "Size": 168120878,
+        "Sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+        "Revision": "8177b375a0e45f13101cbd2d8f0236824e7e4d5e",
+        "IsLFS": true
+      }
+    ]
+  }
+]

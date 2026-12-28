@@ -1,0 +1,8 @@
+{
+  "first_status": 302,
+  "delivery_host": "cdn-lfs-ap-1.modelscope.ai",
+  "status": 206,
+  "range": "bytes 0-63/1980323248",
+  "redirect_host": null,
+  "sample_bytes": 64
+}

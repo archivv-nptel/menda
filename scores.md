@@ -348,3 +348,13 @@ The owner accepted all three official Diffusers distribution terms. An authorize
 
 See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. No new transformer weights have been downloaded, no new inference has run, and all 60 remaining primary cases are untested. The 312 verified image originals and 20 verified video originals are unchanged. No quality or speed conclusion is possible for these three untested variants.
 
+
+### ModelScope delivery range verified — download and inference resumed
+
+The earlier Hugging Face access diagnostics below are historical. The owner has revoked the Hugging Face credentials and expressly prohibited further Hugging Face and related CDN use. The remaining three SeFi checkpoints are now being retrieved via their official ModelScope publisher repositories, using pinned file sizes and SHA-256 verification; no Hugging Face requests, secret values or signed download URLs are used.
+
+- Official native and Diffusers repository metadata on `modelscope.cn` returned HTTP 200. All six native transformer first-64-byte range requests returned HTTP 206 with valid safetensors header information and no redirects. These are real range samples, **not** full-weight verification.
+- `modelscope.ai` metadata returned HTTP 200; six native transformer requests redirected to its own `cdn-lfs-ap-1.modelscope.ai`. One actual 64-byte HTTP 206 response was independently checked on that ModelScope delivery host, not a Hugging Face endpoint.
+- Full native 1B Turbo weight download is in progress on the local CPU workspace. The Kaggle interactive GPU session for native 2B Base/Turbo is starting with independently pinned weight hashes and no off-domain redirects. [Official-only GPU notebook](SeFi-2B-native-GPU-20-each.ipynb) and [local ModelScope download helper](download_sefi_modelscope.py).
+- Evidence: [repository connectivity probes](modelscope-sefi-probe.json), [file-list metadata](modelscope-sefi-file-list.json), [native transformer range results](modelscope-sefi-delivery.json), [ModelScope.ai delivery sample](modelscope-ai-cdn-check.json).
+- There are still **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. No new generation results from 1B Turbo, 2B Base or 2B Turbo are claimed; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.

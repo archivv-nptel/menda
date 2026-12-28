@@ -44,9 +44,9 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 20/20 | complete |
-| sefi-1b-turbo | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
-| sefi-2b-base | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
-| sefi-2b-turbo | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
+| sefi-1b-turbo | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
+| sefi-2b-base | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
+| sefi-2b-turbo | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
 
 Planned coverage: 310/370. Total verified originals (including supplemental): 312. Active scope excludes 0 temporarily deferred cases; active coverage 310/370.
 
@@ -80,7 +80,7 @@ The 60 remaining primary cases have no measured images. See [six original-checkp
 
 ### Official separate Diffusers gates now accepted — Dec 28, 21:20 IST
 
-The owner accepted all three official Diffusers distribution terms. An authorized HEAD recheck (no redirects followed) changed all three earlier HTTP 403 responses to HTTP 302. The sole remaining download blocker is the prohibited CDN hostname, `us.aws.cdn.hf.co`. No request was made to that hostname.
+The owner accepted all three official Diffusers distribution terms. An authorized HEAD recheck (no redirects followed) changed all three earlier HTTP 403 responses to HTTP 302. At the time of this historical check, the sole remaining Hugging Face download blocker was the prohibited CDN hostname, `us.aws.cdn.hf.co`. No request was made to that hostname.
 
 | Official Diffusers repository | Pinned revision | HTTP | Linked transformer size (bytes) | Redirect contacted |
 |---|---|---:|---:|---|
@@ -89,6 +89,16 @@ The owner accepted all three official Diffusers distribution terms. An authorize
 | SeFi-Image-2B-turbo-diffusers | `be03a90087cdc0609f5ccc078ca244a258f7eeac` | 302 | 4,353,094,136 | No |
 
 See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. No new transformer weights have been downloaded, no new inference has run, and all 60 remaining primary cases are untested. The 312 verified image originals and 20 verified video originals are unchanged. No quality or speed conclusion is possible for these three untested variants.
+
+### ModelScope delivery range verified — download and inference resumed
+
+The earlier Hugging Face access diagnostics below are historical. The owner has revoked the Hugging Face credentials and expressly prohibited further Hugging Face and related CDN use. The remaining three SeFi checkpoints are now being retrieved via their official ModelScope publisher repositories, using pinned file sizes and SHA-256 verification; no Hugging Face requests, secret values or signed download URLs are used.
+
+- Official native and Diffusers repository metadata on `modelscope.cn` returned HTTP 200. All six native transformer first-64-byte range requests returned HTTP 206 with valid safetensors header information and no redirects. These are real range samples, **not** full-weight verification.
+- `modelscope.ai` metadata returned HTTP 200; six native transformer requests redirected to its own `cdn-lfs-ap-1.modelscope.ai`. One actual 64-byte HTTP 206 response was independently checked on that ModelScope delivery host, not a Hugging Face endpoint.
+- Full native 1B Turbo weight download is in progress on the local CPU workspace. The Kaggle interactive GPU session for native 2B Base/Turbo is starting with independently pinned weight hashes and no off-domain redirects. [Official-only GPU notebook](SeFi-2B-native-GPU-20-each.ipynb) and [local ModelScope download helper](download_sefi_modelscope.py).
+- Evidence: [repository connectivity probes](modelscope-sefi-probe.json), [file-list metadata](modelscope-sefi-file-list.json), [native transformer range results](modelscope-sefi-delivery.json), [ModelScope.ai delivery sample](modelscope-ai-cdn-check.json).
+- There are still **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. No new generation results from 1B Turbo, 2B Base or 2B Turbo are claimed; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.
 
 ## Verified setup
 
