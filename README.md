@@ -44,9 +44,9 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 20/20 | complete |
-| sefi-1b-turbo | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
-| sefi-2b-base | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
-| sefi-2b-turbo | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
+| sefi-1b-turbo | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
+| sefi-2b-base | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
+| sefi-2b-turbo | text | 512 | 0/20 | blocked: original and accepted Diffusers weights redirect to user-prohibited CDN; no inference |
 
 Planned coverage: 310/370. Total verified originals (including supplemental): 312. Active scope excludes 0 temporarily deferred cases; active coverage 310/370.
 
@@ -77,6 +77,18 @@ All completed GenFirst original evidence was retained and archived before obsole
 ## Remaining SeFi access evidence
 
 The 60 remaining primary cases have no measured images. See [six original-checkpoint HEAD results](sefi-download-blockers.json), [three official separate Diffusers-distribution HEAD results](sefi-diffusers-access-probe.json) and [completed Base weight-copy eviction manifest](sefi-eviction-manifest.json). No request was made to the prohibited redirect host.
+
+### Official separate Diffusers gates now accepted — Dec 28, 21:20 IST
+
+The owner accepted all three official Diffusers distribution terms. An authorized HEAD recheck (no redirects followed) changed all three earlier HTTP 403 responses to HTTP 302. The sole remaining download blocker is the prohibited CDN hostname, `us.aws.cdn.hf.co`. No request was made to that hostname.
+
+| Official Diffusers repository | Pinned revision | HTTP | Linked transformer size (bytes) | Redirect contacted |
+|---|---|---:|---:|---|
+| SeFi-Image-1B-turbo-diffusers | `bc354018122c9e4e3d75078115bc9818ae10b5ec` | 302 | 2,355,257,848 | No |
+| SeFi-Image-2B-Base-diffusers | `466c64941b4c7f32240f12811b81b4a26bc2ea96` | 302 | 4,353,094,136 | No |
+| SeFi-Image-2B-turbo-diffusers | `be03a90087cdc0609f5ccc078ca244a258f7eeac` | 302 | 4,353,094,136 | No |
+
+See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. No new transformer weights have been downloaded, no new inference has run, and all 60 remaining primary cases are untested. The 312 verified image originals and 20 verified video originals are unchanged. No quality or speed conclusion is possible for these three untested variants.
 
 ## Verified setup
 

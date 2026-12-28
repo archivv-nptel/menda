@@ -335,3 +335,16 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 - Official 1B Turbo, 2B Base and 2B Turbo large transformer files: all six authorized HEAD checks returned HTTP 302 redirecting to `us.aws.cdn.hf.co`, which the user expressly instructed us not to contact. The downloader stopped before any request to that host. 1B Turbo small config files and shared text encoder verified; no new transformer weight completed. This is not lack of authorization for the original gated models and does not establish a model quality or speed defect.
 - Official publisher's separate `-diffusers` distributions were found in the publisher's Hugging Face organization. The corresponding three transformer HEADs returned HTTP 403, no redirect, because access to these separate gated repositories is not granted. They were not downloaded or tested. User notified of concrete acceptance blocker and possible remaining redirect issue. No unverified third-party mirrors, proxy changes, alternate hosts, or substitutes used.
 - 1B Base original 20/20, GenFirst all ten checkpoint tests complete, unchanged. Remaining 60 primary cases await authorized accessible official weights. No fake output. Public publisher source: https://github.com/jmliu206/SeFi-Image and https://huggingface.co/SeFi-Image/models.
+
+### Official separate Diffusers gates now accepted — Dec 28, 21:20 IST
+
+The owner accepted all three official Diffusers distribution terms. An authorized HEAD recheck (no redirects followed) changed all three earlier HTTP 403 responses to HTTP 302. The sole remaining download blocker is the prohibited CDN hostname, `us.aws.cdn.hf.co`. No request was made to that hostname.
+
+| Official Diffusers repository | Pinned revision | HTTP | Linked transformer size (bytes) | Redirect contacted |
+|---|---|---:|---:|---|
+| SeFi-Image-1B-turbo-diffusers | `bc354018122c9e4e3d75078115bc9818ae10b5ec` | 302 | 2,355,257,848 | No |
+| SeFi-Image-2B-Base-diffusers | `466c64941b4c7f32240f12811b81b4a26bc2ea96` | 302 | 4,353,094,136 | No |
+| SeFi-Image-2B-turbo-diffusers | `be03a90087cdc0609f5ccc078ca244a258f7eeac` | 302 | 4,353,094,136 | No |
+
+See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. No new transformer weights have been downloaded, no new inference has run, and all 60 remaining primary cases are untested. The 312 verified image originals and 20 verified video originals are unchanged. No quality or speed conclusion is possible for these three untested variants.
+
