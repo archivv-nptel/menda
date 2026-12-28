@@ -1,0 +1,21 @@
+{
+  "tag": "sefi-1b-turbo",
+  "checkpoint": "sefi-1b-turbo",
+  "source_commit": "f5d85ef656b974a25f2e45fce4a17a3eeeea7eef",
+  "steps": 4,
+  "cfg": 1.0,
+  "seed": 42,
+  "resolution": 512,
+  "precision": "BF16 exact publisher weights (BF16 initial allocation and strict assign only)",
+  "device": "CPU",
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "load_seconds": 10.425824986999942,
+  "prior_params": 1177621504,
+  "text_params": 1720574976,
+  "vae_params": 84046115,
+  "text_vision_tower": "removed by publisher wrapper",
+  "max_length": 1024,
+  "weight_source": "ModelScope.cn official native release; full SHA256 verified against ModelScope listing and prior release manifest",
+  "weight_source_evidence": "modelscope-sefi-file-list.json"
+}

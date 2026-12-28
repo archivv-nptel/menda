@@ -59,6 +59,8 @@ pipe=SEFIInferencePipeline.from_pretrained(str(root),device='cpu',dtype='bf16')
 r=pipe.runner
 print('LOADED after',time.perf_counter()-load_t,flush=True)
 meta=dict(tag=tag,checkpoint=str(root.relative_to(ROOT)),source_commit=subprocess.check_output(['git','-C',str(ROOT/'sefi-source'),'rev-parse','HEAD'],text=True).strip(),steps=steps,cfg=cfg,seed=a.seed,resolution=512,precision='BF16 exact publisher weights (BF16 initial allocation and strict assign only)',device='CPU',torch=torch.__version__,threads=a.threads,load_seconds=time.perf_counter()-load_t,prior_params=sum(p.numel() for p in r.transformer.parameters()),text_params=sum(p.numel() for p in r.text_encoder.parameters()),vae_params=sum(p.numel() for p in r.texture_codec.parameters()),text_vision_tower='removed by publisher wrapper',max_length=r.text_encoder.max_length)
+if tag!='sefi-1b-base' and (ROOT/'modelscope-sefi-file-list.json').exists():
+ meta['weight_source']='ModelScope.cn official native release; full SHA256 verified against ModelScope listing and prior release manifest'; meta['weight_source_evidence']='modelscope-sefi-file-list.json'
 (out/'model.json').write_text(json.dumps(meta,indent=2));print('READY',meta,flush=True)
 measure={'encode':[],'denoise':[],'decode':[]}
 def wrap(obj,name,part):

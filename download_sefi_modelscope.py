@@ -31,7 +31,7 @@ def download(f):
      if r.status_code in (429,502,503,504) and attempt<3: attempt+=1;time.sleep(5*attempt);continue
      if r.status_code==206:
       assert r.headers.get('Content-Range')==f'bytes {offset}-{end}/{size}', f'Unexpected content range {r.headers.get("Content-Range")}'
-     elif r.status_code==200 and offset==0 and int(r.headers.get('Content-Length',-1))==size: end=size-1
+     elif r.status_code==200 and offset==0 and (r.headers.get('Content-Length') is None or int(r.headers['Content-Length'])==size): end=size-1
      else: raise RuntimeError(f'HTTP {r.status_code} for {f["path"]}')
      count=0
      with tmp.open('ab') as w:

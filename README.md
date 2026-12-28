@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T14:54:29.462604+00:00 UTC.
+Updated 2026-12-28T16:52:51.134971+00:00 UTC.
 
 ## Method
 
@@ -23,6 +23,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
 | joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
 | sefi-1b-base | CPU | 20 | 15247.60 | 759.11 | 5984.3 | N/A |
+| sefi-1b-turbo | CPU | 12 | 539.30 | 43.51 | 6071.0 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
 | sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
@@ -44,13 +45,17 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 20/20 | complete |
-| sefi-1b-turbo | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
-| sefi-2b-base | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
-| sefi-2b-turbo | text | 512 | 0/20 | ModelScope weight range verified; full download/inference pending |
+| sefi-1b-turbo | text | 512 | 12/20 | in progress |
+| sefi-2b-base | text | 512 | 0/20 | ModelScope original weight range verified; download/inference pending |
+| sefi-2b-turbo | text | 512 | 0/20 | ModelScope original weight range verified; download/inference pending |
 
-Planned coverage: 310/370. Total verified originals (including supplemental): 312. Active scope excludes 0 temporarily deferred cases; active coverage 310/370.
+Planned coverage: 322/370. Total verified originals (including supplemental): 324. Active scope excludes 0 temporarily deferred cases; active coverage 322/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
+
+## Official ModelScope delivery recheck
+
+The user revoked both Hugging Face tokens and forbids using that service and its CDN. Both ModelScope endpoints list all six original/Diffusers variants; the native checkpoint SHA-256 metadata matches the previously recorded releases. ModelScope.cn returned HTTP 206 and valid safetensors header bytes for every original transformer file with no redirects. ModelScope.ai redirects to its own cdn-lfs-ap-1.modelscope.ai, one actual range verified HTTP206. No HF or blocked host contacted. Full-file hash verification is mandatory before inference. Local 1B Turbo download and Kaggle 2B GPU runs are separate from prior CPU results. [ModelScope delivery evidence](modelscope-sefi-delivery.json).
 
 ## GPU continuation — 80/80 verified
 
@@ -74,9 +79,9 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 
 All completed GenFirst original evidence was retained and archived before obsolete local weight copies were removed to recover space. [Final GenFirst weight-eviction manifest](genfirst-final-weight-evictions.json) records their sizes and verification hashes, not model weights.
 
-## Remaining SeFi access evidence
+## Historical SeFi access evidence
 
-The 60 remaining primary cases have no measured images. See [six original-checkpoint HEAD results](sefi-download-blockers.json), [three official separate Diffusers-distribution HEAD results](sefi-diffusers-access-probe.json) and [completed Base weight-copy eviction manifest](sefi-eviction-manifest.json). No request was made to the prohibited redirect host.
+At that historical checkpoint the 60 remaining primary cases had no measured images. See [six original-checkpoint HEAD results](sefi-download-blockers.json), [three official separate Diffusers-distribution HEAD results](sefi-diffusers-access-probe.json) and [completed Base weight-copy eviction manifest](sefi-eviction-manifest.json). No request was made to the prohibited redirect host.
 
 ### Official separate Diffusers gates now accepted — Dec 28, 21:20 IST
 
@@ -88,17 +93,27 @@ The owner accepted all three official Diffusers distribution terms. An authorize
 | SeFi-Image-2B-Base-diffusers | `466c64941b4c7f32240f12811b81b4a26bc2ea96` | 302 | 4,353,094,136 | No |
 | SeFi-Image-2B-turbo-diffusers | `be03a90087cdc0609f5ccc078ca244a258f7eeac` | 302 | 4,353,094,136 | No |
 
-See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. No new transformer weights have been downloaded, no new inference has run, and all 60 remaining primary cases are untested. The 312 verified image originals and 20 verified video originals are unchanged. No quality or speed conclusion is possible for these three untested variants.
+See the [timestamped recheck evidence](sefi-diffusers-access-recheck-2026-12-28.json). The previous 403 probe results are retained as historical evidence, not current gate status. At that historical checkpoint, no new transformer weights had been downloaded or inference run, and all 60 remaining primary cases were untested. At that checkpoint the 312 verified image originals and 20 verified video originals were unchanged. No quality or speed conclusion is possible for these three untested variants.
 
-### ModelScope delivery range verified — download and inference resumed
+### ModelScope delivery range verified — historical resumption milestone
 
 The earlier Hugging Face access diagnostics below are historical. The owner has revoked the Hugging Face credentials and expressly prohibited further Hugging Face and related CDN use. The remaining three SeFi checkpoints are now being retrieved via their official ModelScope publisher repositories, using pinned file sizes and SHA-256 verification; no Hugging Face requests, secret values or signed download URLs are used.
 
 - Official native and Diffusers repository metadata on `modelscope.cn` returned HTTP 200. All six native transformer first-64-byte range requests returned HTTP 206 with valid safetensors header information and no redirects. These are real range samples, **not** full-weight verification.
 - `modelscope.ai` metadata returned HTTP 200; six native transformer requests redirected to its own `cdn-lfs-ap-1.modelscope.ai`. One actual 64-byte HTTP 206 response was independently checked on that ModelScope delivery host, not a Hugging Face endpoint.
-- Full native 1B Turbo weight download is in progress on the local CPU workspace. The Kaggle interactive GPU session for native 2B Base/Turbo is starting with independently pinned weight hashes and no off-domain redirects. [Official-only GPU notebook](SeFi-2B-native-GPU-20-each.ipynb) and [local ModelScope download helper](download_sefi_modelscope.py).
+- At this historical milestone, full native 1B Turbo weight download was in progress on the local CPU workspace. The Kaggle interactive GPU session for native 2B Base/Turbo is starting with independently pinned weight hashes and no off-domain redirects. [Official-only GPU notebook](SeFi-2B-native-GPU-20-each.ipynb) and [local ModelScope download helper](download_sefi_modelscope.py).
 - Evidence: [repository connectivity probes](modelscope-sefi-probe.json), [file-list metadata](modelscope-sefi-file-list.json), [native transformer range results](modelscope-sefi-delivery.json), [ModelScope.ai delivery sample](modelscope-ai-cdn-check.json).
-- There are still **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. No new generation results from 1B Turbo, 2B Base or 2B Turbo are claimed; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.
+- At this historical milestone there were **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. At that point no new generation results from 1B Turbo, 2B Base or 2B Turbo had been produced; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.
+
+## SeFi 1B Turbo CPU continuation — 12/20 verified
+
+ModelScope official transformer full weights and shared Qwen/VAE SHA-256 verified before strict BF16 inference. The 12 actual Turbo PNGs use the same locked P01–P12 text, seed42, 512×512 and four steps CFG1. Median successful generation 43.51s/image, total539.30s, peak6071.0MiB. Important limitation: publisher training resolution 1024; this is the controlled matched 512-resolution test, not a native 1024 quality claim. Turbo is faster but its first 12 images are generally severely distorted, with major count, anatomy and text failures. Exact case notes below.
+
+![SeFi Base and Turbo P01–P06](SeFi-1B-Base-vs-Turbo-P01-P06.jpg)
+
+![SeFi Base and Turbo P08–P11](SeFi-1B-Base-vs-Turbo-P08-P11.jpg)
+
+Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexpected off-domain redirect. Shared Qwen weight verified, no 2B generation outputs. The exact official ModelScope CN delivery host `cdn-lfs-cn-1.modelscope.cn` then returned a real HTTP206 range with valid safetensors header in Kaggle. Only this verified official delivery host and ModelScope.cn are permitted, with no Hugging Face requests or credentials. Base GPU staging is active. See [Kaggle delivery probe](modelscope-kaggle-delivery-check.json) and [restricted official-host continuation](sefi_kaggle_modelscope_cn_delivery.py); the earlier GPU notebook remains available as historical initial attempt. No new 2B outputs are claimed.
 
 ## Verified setup
 
@@ -156,6 +171,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** recognizable close-up red fox, snow at edges, dark pine forest and warm sunrise rim light; strong prompt adherence. High saturation and stylized-looking eye/ear edges make realism slightly less natural than reference A fox. Actual 512×512 original; 781.6299s generation (encode15.2929, 100 transformer velocity evaluations761.7943, decode+save4.2886, miscellaneous0.2541), peak5837.57MiB. First attempt was interrupted at 70 evaluations; restarted and succeeded uninterrupted, reported time only the successful run, not wasted attempt. Exact BF16 123 source tensor keys strict matched; 1,177,621,504 prior +1,720,574,976 text +84,046,115 VAE=2,982,242,595 loaded parameters, publisher config and pinned source. The local runner checkpoints completed scheduler steps so later transport disruptions can resume without losing whole images; resumed segment times disclosed.
 
 
+- **sefi-1b-turbo** — 49.51 seconds, seed 42, 4 steps, 497,429 bytes, SHA-256 `dbf12891d1428b951a6f9afd1cf15fa9595a3f5872dede93693570ddaa6fbcf0`. [Original PNG](results/sefi-1b-turbo/P01.png).
+![P01 sefi-1b-turbo](results/sefi-1b-turbo/P01.png)
+
+**Visual assessment:** snow, dark branches and golden highlights broadly present but animal is an extremely distorted metallic/ribbed mass rather than a recognizable photoreal fox; no faithful individual fur/face. Major prompt/realism failure. Actual native PNG, 49.5080s encode6.8293 denoise36.6382 decode+save5.9541, peak6071.03MiB. Base P01 actual 781.6299s, 15.79x slower; not a quality win for Turbo. SHA dbf12891d1428b951a6f9afd1cf15fa9595a3f5872dede93693570ddaa6fbcf0.
+
+
 ### P02 — counting
 
 **Exact input:** Exactly three red apples and exactly two green pears arranged on a plain white table, each fruit fully visible, studio product photography.
@@ -196,6 +217,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P02 sefi-1b-base](results/sefi-1b-base/P02.png)
 
 **Visual assessment:** exactly three apple-shaped fruits in front and two green pears behind; count matches. Pears are partly occluded and right apple is strongly green/red instead of uniformly red; fruits touch/crop at sides, so partial adherence to fully visible/color condition. Glossy exaggerated texture. Actual512, 726.3404s measured completed-step segments including text re-encoding after interruption, encode21.0893, denoise699.0800, decode+save5.9463, overhead0.2248, peak5850.45MiB. Resumed from step12/50 and completed, proving checkpoint recovery. No missing parts fabricated.
+
+
+- **sefi-1b-turbo** — 55.01 seconds, seed 42, 4 steps, 295,725 bytes, SHA-256 `ce18504f35028e5b0a9eacd54ffb371dc9206aaf14c4b7429c79c3c6e465d73d`. [Original PNG](results/sefi-1b-turbo/P02.png).
+![P02 sefi-1b-turbo](results/sefi-1b-turbo/P02.png)
+
+**Visual assessment:** five roughly fruit-like objects, three red round objects and one green round object plus a red-yellow form. Exact three-red-apple/two-green-pear semantics fail; crinkled metallic surface instead of realistic fruit. 55.0085s; major failure.
 
 
 ### P03 — spatial relations
@@ -240,6 +267,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** blue cube clearly left, yellow sphere right, red cone on blue cube, green cylindrical/block-like form behind sphere; all requested relative placements and colors are present (green top silhouette somewhat boxy rather than round). Strong spatial adherence, smooth glossy 3D render. Actual512, 731.9196s total (encode11.4550, denoise716.0955, decode/save4.1678), peak5897.69MiB, uninterrupted segment. Verified original SHA and image.
 
 
+- **sefi-1b-turbo** — 42.35 seconds, seed 42, 4 steps, 199,575 bytes, SHA-256 `a16a3759de1ebc89dc803a8e00c13550e43fe0b73ee87bcebc31c8b1a5ab88cc`. [Original PNG](results/sefi-1b-turbo/P03.png).
+![P03 sefi-1b-turbo](results/sefi-1b-turbo/P03.png)
+
+**Visual assessment:** recognizable blue objects, yellow sphere, green body and red cone, but extra blue cylinders/blocks, orange artifact, cone incorrectly placed; count and specified relations fail, stylized surface. 42.3493s; partial color/spatial cues, major geometry failure.
+
+
 ### P04 — portrait and hands
 
 **Exact input:** A natural editorial photograph of an adult woman in a teal sweater sitting at a wooden desk, holding a ceramic mug with both hands, smiling gently, window light, realistic hands and eyes.
@@ -280,6 +313,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P04 sefi-1b-base](results/sefi-1b-base/P04.png)
 
 **Visual assessment:** teal sweater, ceramic mug, two-handed hold, wooden surface and window lighting present. Major realism defect: distorted nose/eyes/mouth and unnaturally elongated/merged finger forms, face looks bent downward with no gentle smile. Composition adheres but realism/hand anatomy fails. Actual512, 724.3558s total (encode9.6147, denoise710.0939, decode/save4.4400), peak5907.65MiB. Original preserved and hash verified; no selective deletion of weak cases.
+
+
+- **sefi-1b-turbo** — 38.97 seconds, seed 42, 4 steps, 399,097 bytes, SHA-256 `cfcfa53c43f310e4ca7efb9e487a989e051cf88fecd9b27f2a9fda9296562cee`. [Original PNG](results/sefi-1b-turbo/P04.png).
+![P04 sefi-1b-turbo](results/sefi-1b-turbo/P04.png)
+
+**Visual assessment:** teal sweater, desk, window and a seated figure visible; no legible face, hands melted/duplicated, mug not recognizable, major realism/action failure. 38.9711s.
 
 
 ### P05 — text rendering
@@ -324,6 +363,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** blue sign with white border, but gibberish block shapes instead of legible "OPEN TODAY"; sign cropped at right and white background rather than clearly outdoor sky. Major exact typography failure. Actual512, 739.3700s total (encode9.9461, denoise724.0553, decode/save5.1301), peak5907.65MiB. Original hash verified.
 
 
+- **sefi-1b-turbo** — 43.17 seconds, seed 42, 4 steps, 283,937 bytes, SHA-256 `cf5163094a16134f04da0f55dc13c0d085c6f86b116a03ca81f02b0911107c23`. [Original PNG](results/sefi-1b-turbo/P05.png).
+![P05 sefi-1b-turbo](results/sefi-1b-turbo/P05.png)
+
+**Visual assessment:** blue sign and white frame, but dotted/warped glyphs, no readable OPEN TODAY. 43.1689s; exact text fail.
+
+
 ### P06 — complex landscape
 
 **Exact input:** A cinematic wide view of a small stone lighthouse on a rocky ocean cliff at night, storm clouds, breaking waves, a warm lantern beam cutting through sea mist, dramatic realistic lighting.
@@ -364,6 +409,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P06 sefi-1b-base](results/sefi-1b-base/P06.png)
 
 **Visual assessment:** small stone lighthouse on rocky cliff, storm clouds, dramatic breaking waves and a bright golden beam through mist all visible. Strong adherence; extremely contrasty/saturated cinematic look. Actual512, 711.1901s total (encode11.2922, denoise694.1128, decode/save5.5993), peak5907.65MiB. Verified original SHA.
+
+
+- **sefi-1b-turbo** — 46.36 seconds, seed 42, 4 steps, 387,043 bytes, SHA-256 `1565043c9a6106fbd209afa658c70cc5d83b8e86093c5a29b673376cc578d6ef`. [Original PNG](results/sefi-1b-turbo/P06.png).
+![P06 sefi-1b-turbo](results/sefi-1b-turbo/P06.png)
+
+**Visual assessment:** storm and dark ocean/cliff with light on right, tower-like form left and fragmented light structure right, no coherent lantern beam. Major image coherence/scene failure. 46.3581s.
 
 
 ### P07 — illustration
@@ -408,6 +459,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** paper texture and warm lit cottage windows present. Only one oversized cottage with rounded roof, no recognizable giant mushroom forest, two cottages or winding path; major count/scene failure. Resumed step32 after interrupted session; 769.8649s measured checkpoint-complete segments, encode31.6683s, denoise733.0901s, decode/save4.9169s, peak5839.04MiB. Original SHA verified.
 
 
+- **sefi-1b-turbo** — 49.17 seconds, seed 42, 4 steps, 539,454 bytes, SHA-256 `df6fd46f73440373a262860a9af5d605fb604bca8f4db8557e4a1d6438799dfb`. [Original PNG](results/sefi-1b-turbo/P07.png).
+![P07 sefi-1b-turbo](results/sefi-1b-turbo/P07.png)
+
+**Visual assessment:** beige/green textured mass with tiny cottage-like details; no recognizable village in clearly identifiable glass mushroom, inconsistent illustration and malformed organic surface. 49.1714s; major failure.
+
+
 ### P08 — architecture
 
 **Exact input:** A modern minimalist living room with large floor-to-ceiling windows, a cream sofa, a dark walnut coffee table, one olive tree in a terracotta pot, clean architectural photography.
@@ -448,6 +505,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P08 sefi-1b-base](results/sefi-1b-base/P08.png)
 
 **Visual assessment:** large floor-to-ceiling windows, cream sofa, dark walnut table, single terracotta potted olive-like tree; coherent minimalist interior. Strong requested elements, though tree unusually sits on tabletop and foliage stylized. Actual512, 720.2865s total (encode10.9187, denoise704.8990, decode/save4.2965), peak5984.30MiB. Original hash verified.
+
+
+- **sefi-1b-turbo** — 42.32 seconds, seed 42, 4 steps, 369,978 bytes, SHA-256 `8e8cea5abeda0612cba2df265b84f389d2156d3b1dc9ca72fd98408b36522fec`. [Original PNG](results/sefi-1b-turbo/P08.png).
+![P08 sefi-1b-turbo](results/sefi-1b-turbo/P08.png)
+
+**Visual assessment:** room, cream sofa, wood table, green plant and windows approximately present, but fused/dissolved furniture/plant detail and unnatural reflections/wall texture. Partial layout, poor photorealism; 42.3168s.
 
 
 ### P09 — multisubject action
@@ -492,6 +555,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** strong color and placement of bicycle, bench, umbrella/person, and wet street; no clearly identifiable black dog. Bicycle handlebar and bench overlap/merge, anatomy of the bicycle somewhat malformed. Partial adherence. Actual 512×512, 762.7773s (encode11.0661, denoise747.0457, decode/save4.4631), peak5841.71MiB; restarted after cloud snapshot rollback lost prior uncommitted P09 progress, reported successful uninterrupted generation only. Original SHA verified.
 
 
+- **sefi-1b-turbo** — 48.35 seconds, seed 42, 4 steps, 535,573 bytes, SHA-256 `2a334dd89f69b6acb609c568a7415aeb941bbe7e16710f53f4fcf840601977d7`. [Original PNG](results/sefi-1b-turbo/P09.png).
+![P09 sefi-1b-turbo](results/sefi-1b-turbo/P09.png)
+
+**Visual assessment:** yellow-bicycle/blue-bench colors but fragmented overlapping structure, missing clearly visible dog/person umbrella, distorted rainy street; 48.3537s, major visual failure.
+
+
 ### P10 — food macro
 
 **Exact input:** A detailed overhead food photograph of a bowl of ramen with two halves of a soft-boiled egg, sliced scallions, noodles, shiitake mushrooms and a pair of black chopsticks on the right.
@@ -532,6 +601,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P10 sefi-1b-base](results/sefi-1b-base/P10.png)
 
 **Visual assessment:** exactly two egg halves, visibly sliced green leaves/scallions, mushroom-like pieces, noodles, black chopsticks on right. Strong prompt adherence and correct count, though noodles look artificially uniform and extreme saturation creates stylized rather than natural food photography. Actual512, 828.7600s (encode11.9153, denoise812.0411, decode/save4.5571), peak5930.74MiB. Original verified.
+
+
+- **sefi-1b-turbo** — 39.66 seconds, seed 42, 4 steps, 521,118 bytes, SHA-256 `3627c57a2ef924093d928fc86d7937471b6d3931733f15bcec367cbdaf4ef0c2`. [Original PNG](results/sefi-1b-turbo/P10.png).
+![P10 sefi-1b-turbo](results/sefi-1b-turbo/P10.png)
+
+**Visual assessment:** approximate bowl, scallions, egg-like center and right dark cutlery; noodle/broth geometry tangled, egg count wrong and no photoreal texture; 39.6601s, major realism/count fail.
 
 
 ### P11 — material and light
@@ -576,6 +651,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 **Visual assessment:** clear reflective glass bottle, shiny silver cap, single pink rose, polished black reflective surface and dramatic lighting. No visible lettering (unlike Joint SFT). Strong material/light adherence; highlights exaggerated and the surface looks almost mirrored. Actual512, 763.0098s (encode11.5372, denoise745.7697, decode/save5.4588), peak5930.74MiB. Original verified.
 
 
+- **sefi-1b-turbo** — 43.85 seconds, seed 42, 4 steps, 273,407 bytes, SHA-256 `b0b8bd446bb5db954206f3de3dc46b8e16c9171c62f90e4cc531293ad171df75`. [Original PNG](results/sefi-1b-turbo/P11.png).
+![P11 sefi-1b-turbo](results/sefi-1b-turbo/P11.png)
+
+**Visual assessment:** recognizable pink rose and bottle-like glass shape on black; cap malformed, extraneous etched surface/glyphs and inconsistent reflection; partial product layout. 43.8467s.
+
+
 ### P12 — technical diagram
 
 **Exact input:** A clean educational vector diagram of the water cycle, with ocean at bottom, clouds at top, a mountain on the right, blue arrows rising from the ocean and falling from clouds as rain, labels EVAPORATION and PRECIPITATION.
@@ -616,6 +697,12 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 ![P12 sefi-1b-base](results/sefi-1b-base/P12.png)
 
 **Visual assessment:** ocean at bottom, cloud at top and green slope/mountain on right; blue waterfall-like plume descends but no correct upward evaporation arrow or distinct directional arrowheads. Both required English labels are unreadable pseudo-text (including vertical glyphs). Major scientific diagram failure. Actual512, 755.4339s (encode11.7552, denoise738.4943, decode/save4.9904), peak5930.74MiB. Original verified.
+
+
+- **sefi-1b-turbo** — 40.59 seconds, seed 42, 4 steps, 294,864 bytes, SHA-256 `31a015a1fb9813a2826dce8313048f97ae406fb31f453ca696b16718ebcf627e`. [Original PNG](results/sefi-1b-turbo/P12.png).
+![P12 sefi-1b-turbo](results/sefi-1b-turbo/P12.png)
+
+**Visual assessment:** clouds, blue water and dark slope cues but nonsensical rows of vertical marks, illegible labels, no recognizable directional water-cycle arrows; major diagram fail.
 
 
 ### P13 — animal anatomy
@@ -2990,3 +3077,19 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 - Official 1B Turbo, 2B Base and 2B Turbo large transformer files: all six authorized HEAD checks returned HTTP 302 redirecting to `us.aws.cdn.hf.co`, which the user expressly instructed us not to contact. The downloader stopped before any request to that host. 1B Turbo small config files and shared text encoder verified; no new transformer weight completed. This is not lack of authorization for the original gated models and does not establish a model quality or speed defect.
 - Official publisher's separate `-diffusers` distributions were found in the publisher's Hugging Face organization. The corresponding three transformer HEADs returned HTTP 403, no redirect, because access to these separate gated repositories is not granted. They were not downloaded or tested. User notified of concrete acceptance blocker and possible remaining redirect issue. No unverified third-party mirrors, proxy changes, alternate hosts, or substitutes used.
 - 1B Base original 20/20, GenFirst all ten checkpoint tests complete, unchanged. Remaining 60 primary cases await authorized accessible official weights. No fake output. Public publisher source: https://github.com/jmliu206/SeFi-Image and https://huggingface.co/SeFi-Image/models.
+
+### Official ModelScope resumption: SeFi 1B Turbo (4 steps)
+- ModelScope.cn actual file headers206 and complete weight shards verified against SHA-256; shared Qwen/VAE also verified. Publisher runner strict load all 123 tensors, total loaded 2,982,242,595 values, BF16 CPU, 8 threads, seed42, 512x512, four steps CFG1. ModelScope config files separately full hash checked. No HF access.
+- **1B Turbo P01**: snow, dark branches and golden highlights broadly present but animal is an extremely distorted metallic/ribbed mass rather than a recognizable photoreal fox; no faithful individual fur/face. Major prompt/realism failure. Actual native PNG, 49.5080s encode6.8293 denoise36.6382 decode+save5.9541, peak6071.03MiB. Base P01 actual 781.6299s, 15.79x slower; not a quality win for Turbo. SHA dbf12891d1428b951a6f9afd1cf15fa9595a3f5872dede93693570ddaa6fbcf0.
+- **1B Turbo P02:** five roughly fruit-like objects, three red round objects and one green round object plus a red-yellow form. Exact three-red-apple/two-green-pear semantics fail; crinkled metallic surface instead of realistic fruit. 55.0085s; major failure.
+- **1B Turbo P03:** recognizable blue objects, yellow sphere, green body and red cone, but extra blue cylinders/blocks, orange artifact, cone incorrectly placed; count and specified relations fail, stylized surface. 42.3493s; partial color/spatial cues, major geometry failure.
+- **1B Turbo P04:** teal sweater, desk, window and a seated figure visible; no legible face, hands melted/duplicated, mug not recognizable, major realism/action failure. 38.9711s.
+- **1B Turbo P05:** blue sign and white frame, but dotted/warped glyphs, no readable OPEN TODAY. 43.1689s; exact text fail.
+- **1B Turbo P06:** storm and dark ocean/cliff with light on right, tower-like form left and fragmented light structure right, no coherent lantern beam. Major image coherence/scene failure. 46.3581s.
+- **1B Turbo P07:** beige/green textured mass with tiny cottage-like details; no recognizable village in clearly identifiable glass mushroom, inconsistent illustration and malformed organic surface. 49.1714s; major failure.
+- **Scope warning:** publisher config training resolution 1024; these matched 512x512 runs use publisher-recommended 4 steps CFG1 but are not native 1024 quality benchmark. Do not extrapolate results to native resolution; consider separate native-resolution diagnostic if resources permit, never replace the primary outputs.
+- **Turbo P08:** room, cream sofa, wood table, green plant and windows approximately present, but fused/dissolved furniture/plant detail and unnatural reflections/wall texture. Partial layout, poor photorealism; 42.3168s.
+- **Turbo P09:** yellow-bicycle/blue-bench colors but fragmented overlapping structure, missing clearly visible dog/person umbrella, distorted rainy street; 48.3537s, major visual failure.
+- **Turbo P10:** approximate bowl, scallions, egg-like center and right dark cutlery; noodle/broth geometry tangled, egg count wrong and no photoreal texture; 39.6601s, major realism/count fail.
+- **Turbo P11:** recognizable pink rose and bottle-like glass shape on black; cap malformed, extraneous etched surface/glyphs and inconsistent reflection; partial product layout. 43.8467s.
+- **Turbo P12:** clouds, blue water and dark slope cues but nonsensical rows of vertical marks, illegible labels, no recognizable directional water-cycle arrows; major diagram fail.

@@ -358,3 +358,30 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 - Full native 1B Turbo weight download is in progress on the local CPU workspace. The Kaggle interactive GPU session for native 2B Base/Turbo is starting with independently pinned weight hashes and no off-domain redirects. [Official-only GPU notebook](SeFi-2B-native-GPU-20-each.ipynb) and [local ModelScope download helper](download_sefi_modelscope.py).
 - Evidence: [repository connectivity probes](modelscope-sefi-probe.json), [file-list metadata](modelscope-sefi-file-list.json), [native transformer range results](modelscope-sefi-delivery.json), [ModelScope.ai delivery sample](modelscope-ai-cdn-check.json).
 - There are still **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. No new generation results from 1B Turbo, 2B Base or 2B Turbo are claimed; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.
+
+### Official ModelScope resumption: SeFi 1B Turbo (4 steps)
+- ModelScope.cn actual file headers206 and complete weight shards verified against SHA-256; shared Qwen/VAE also verified. Publisher runner strict load all 123 tensors, total loaded 2,982,242,595 values, BF16 CPU, 8 threads, seed42, 512x512, four steps CFG1. ModelScope config files separately full hash checked. No HF access.
+- **1B Turbo P01**: snow, dark branches and golden highlights broadly present but animal is an extremely distorted metallic/ribbed mass rather than a recognizable photoreal fox; no faithful individual fur/face. Major prompt/realism failure. Actual native PNG, 49.5080s encode6.8293 denoise36.6382 decode+save5.9541, peak6071.03MiB. Base P01 actual 781.6299s, 15.79x slower; not a quality win for Turbo. SHA dbf12891d1428b951a6f9afd1cf15fa9595a3f5872dede93693570ddaa6fbcf0.
+- **1B Turbo P02:** five roughly fruit-like objects, three red round objects and one green round object plus a red-yellow form. Exact three-red-apple/two-green-pear semantics fail; crinkled metallic surface instead of realistic fruit. 55.0085s; major failure.
+- **1B Turbo P03:** recognizable blue objects, yellow sphere, green body and red cone, but extra blue cylinders/blocks, orange artifact, cone incorrectly placed; count and specified relations fail, stylized surface. 42.3493s; partial color/spatial cues, major geometry failure.
+- **1B Turbo P04:** teal sweater, desk, window and a seated figure visible; no legible face, hands melted/duplicated, mug not recognizable, major realism/action failure. 38.9711s.
+- **1B Turbo P05:** blue sign and white frame, but dotted/warped glyphs, no readable OPEN TODAY. 43.1689s; exact text fail.
+- **1B Turbo P06:** storm and dark ocean/cliff with light on right, tower-like form left and fragmented light structure right, no coherent lantern beam. Major image coherence/scene failure. 46.3581s.
+- **1B Turbo P07:** beige/green textured mass with tiny cottage-like details; no recognizable village in clearly identifiable glass mushroom, inconsistent illustration and malformed organic surface. 49.1714s; major failure.
+- **Scope warning:** publisher config training resolution 1024; these matched 512x512 runs use publisher-recommended 4 steps CFG1 but are not native 1024 quality benchmark. Do not extrapolate results to native resolution; consider separate native-resolution diagnostic if resources permit, never replace the primary outputs.
+- **Turbo P08:** room, cream sofa, wood table, green plant and windows approximately present, but fused/dissolved furniture/plant detail and unnatural reflections/wall texture. Partial layout, poor photorealism; 42.3168s.
+- **Turbo P09:** yellow-bicycle/blue-bench colors but fragmented overlapping structure, missing clearly visible dog/person umbrella, distorted rainy street; 48.3537s, major visual failure.
+- **Turbo P10:** approximate bowl, scallions, egg-like center and right dark cutlery; noodle/broth geometry tangled, egg count wrong and no photoreal texture; 39.6601s, major realism/count fail.
+- **Turbo P11:** recognizable pink rose and bottle-like glass shape on black; cap malformed, extraneous etched surface/glyphs and inconsistent reflection; partial product layout. 43.8467s.
+- **Turbo P12:** clouds, blue water and dark slope cues but nonsensical rows of vertical marks, illegible labels, no recognizable directional water-cycle arrows; major diagram fail.
+
+## SeFi 1B Turbo CPU continuation — 12/20 verified
+
+ModelScope official transformer full weights and shared Qwen/VAE SHA-256 verified before strict BF16 inference. The 12 actual Turbo PNGs use the same locked P01–P12 text, seed42, 512×512 and four steps CFG1. Median successful generation 43.51s/image, total539.30s, peak6071.0MiB. Important limitation: publisher training resolution 1024; this is the controlled matched 512-resolution test, not a native 1024 quality claim. Turbo is faster but its first 12 images are generally severely distorted, with major count, anatomy and text failures. Exact case notes below.
+
+![SeFi Base and Turbo P01–P06](SeFi-1B-Base-vs-Turbo-P01-P06.jpg)
+
+![SeFi Base and Turbo P08–P11](SeFi-1B-Base-vs-Turbo-P08-P11.jpg)
+
+Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexpected off-domain redirect. Shared Qwen weight verified, no 2B generation outputs. The exact official ModelScope CN delivery host `cdn-lfs-cn-1.modelscope.cn` then returned a real HTTP206 range with valid safetensors header in Kaggle. Only this verified official delivery host and ModelScope.cn are permitted, with no Hugging Face requests or credentials. Base GPU staging is active. See [Kaggle delivery probe](modelscope-kaggle-delivery-check.json) and [restricted official-host continuation](sefi_kaggle_modelscope_cn_delivery.py); the earlier GPU notebook remains available as historical initial attempt. No new 2B outputs are claimed.
+
