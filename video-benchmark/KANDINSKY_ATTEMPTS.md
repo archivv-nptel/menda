@@ -86,3 +86,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Water pours directly into soil from a black rounded can; blue pot and pastel scene recognizable, orange robot partially cropped. FastFrames has better full robot framing/detail but visibly increasing soil spills outside pot. Kandinsky preferred in observed pair for coherent interaction. Visual score FastFrames 3–2 after five pairs; five pending.
 
 ![V05 paired frames](kandinsky-6-lite-reduced/V05-contact.jpg)
+
+## V06 targeted continuation — independently verified original (18:26 IST)
+
+- [Original V06 MP4](kandinsky-6-lite-reduced/V06.mp4); [cumulative V01–V06 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `9bd85fbbdbf98cabfc73c7df872f681dee776dac9211a811db64b1719a2b3ac4`, 209,315 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 370.052123314s, file encoding 0.528547207s, combined 370.580670521s. Exact prompt and seed 47 match FastFrames. Prior five originals and rows unchanged.
+- Cropped side cars/morphing windows and only partial violet sky and roof; FastFrames clearer full silver train and wide stable composition, though entering direction is ambiguous. FastFrames preferred visually for observed pair. Visual score 4–2 after six pairs; four pending.
+
+![V06 paired frames](kandinsky-6-lite-reduced/V06-contact.jpg)
