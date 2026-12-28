@@ -1,0 +1,29 @@
+{
+  "tag": "sit-512-400ep",
+  "completed": 20,
+  "expected": 20,
+  "median_generation_seconds": 7.362540855500015,
+  "sum_generation_seconds": 147.42223927099974,
+  "verified_images": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "prior": {
+    "source": "class-conditional/imagenet512/eit-imagenet512-400ep.pt",
+    "publisher_full_archive_sha256_not_verified": "7086879e8cab5e15abb5b8a662064bdf7536fd5efa25693899d78475e0eb1de9",
+    "verification_scope": "CRC32 of selected original storage records only; full training archive not downloaded or SHA-verified",
+    "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+    "records_crc_verified": 298,
+    "source_selected_bytes": 2736656512,
+    "dtype": "float16; nonfloat unchanged",
+    "output_bytes": 1368423947,
+    "sha256": "f9229bedbc3cde37a44e40ab85c5a4c96769bfbf889485ebcb3dd4b34a3c3fd1",
+    "tensor_counts": {
+      "ema": 684164128
+    }
+  },
+  "vae": {
+    "source": "vae/e2e-f16d32-nodecft/e2e-f16d32-nodecft.pt",
+    "sha256": "4414ad26489985e950bd63b85e18c94fe974f7626aef33b11f5bc0e204743ebd",
+    "publisher_lfs_sha256": "4414ad26489985e950bd63b85e18c94fe974f7626aef33b11f5bc0e204743ebd",
+    "publisher_git_blob_sha1": "699339fb1aaedbe614cd89f5405db6aeec8c8975",
+    "bytes": 279466992
+  },
+  "latents_stats": {
+    "source": "vae/e2e-f16d32-nodecft/e2e-f16d32-nodecft-latents-stats.pt",
+    "sha256": "0dfdac01bcc40948b7d0a811ff2f10be87b6a2ab5b6b3284f1a3cf0dfa8d6544",
+    "publisher_lfs_sha256": "0dfdac01bcc40948b7d0a811ff2f10be87b6a2ab5b6b3284f1a3cf0dfa8d6544",
+    "publisher_git_blob_sha1": "334cb868dce6bccb2201fe31e684bd4706f36d0e",
+    "bytes": 1954
+  }
+}

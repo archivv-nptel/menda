@@ -1,0 +1,30 @@
+{
+  "prior": {
+    "source": "class-conditional/imagenet256/eit-imagenet256-800ep.pt",
+    "publisher_full_archive_sha256_not_verified": "8158e2e9266cd89701ee68ce377cb19d3449a2d37e28926d5edf4567f0678738",
+    "verification_scope": "CRC32 of selected original storage records only; full training archive not downloaded or SHA-verified",
+    "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+    "records_crc_verified": 298,
+    "source_selected_bytes": 2733117568,
+    "dtype": "float16; nonfloat unchanged",
+    "output_bytes": 1366654411,
+    "sha256": "e6dd8675c19b41e97a426b5cc3b54ed8e48fb4eb6ec45a7fe150d0b2e3114198",
+    "tensor_counts": {
+      "ema": 683279392
+    }
+  },
+  "vae": {
+    "source": "vae/e2e-f16d32/e2e-f16d32.pt",
+    "sha256": "fce3025c7c675d0682f9713081853fc9ce8ea7174ce59547032795a9e9e67890",
+    "publisher_lfs_sha256": "fce3025c7c675d0682f9713081853fc9ce8ea7174ce59547032795a9e9e67890",
+    "publisher_git_blob_sha1": "874c4f406680b235ce506e7afd8340485fc21370",
+    "bytes": 279469132
+  },
+  "latents_stats": {
+    "source": "vae/e2e-f16d32/e2e-f16d32-latents-stats.pt",
+    "sha256": "4c383ad155dff35e2d97d512ed0338814eb3b43417b1e4994d782655177a459a",
+    "publisher_lfs_sha256": "4c383ad155dff35e2d97d512ed0338814eb3b43417b1e4994d782655177a459a",
+    "publisher_git_blob_sha1": "1f1309bcd839276a7dce5c627e738f782b417102",
+    "bytes": 1990
+  }
+}

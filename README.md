@@ -1,10 +1,10 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T11:03:02.923310+00:00 UTC.
+Updated 2026-12-28T12:16:24.466538+00:00 UTC.
 
 ## Method
 
-The original 50 text prompts and 50 class IDs remain unchanged. Three completed EiT variants used all 50; on Dec 28 the user shortened VLM-NLL and every remaining checkpoint to the first 20 fixed cases. Compare P01–P20 within text models and S01–S20 within class models. Additional already-generated outputs are retained as supplemental results. Seed 42, target 512×512 where supported, original PNG, no prompt rewriting, no upscaling. SiT native resolution is 256 or 512 depending on checkpoint. Each architecture uses its published sampler settings; measured setup/load time is separated from inference. CPU results are **not** publisher GPU benchmarks. GenFirst SiT is class-conditional and must be reported separately, not as a text-to-image model.
+The original 50 text prompts and 50 class IDs remain unchanged. Three completed EiT variants used all 50; on Dec 28 the user shortened VLM-NLL and every remaining checkpoint to the first 20 fixed cases. Compare P01–P20 within text models and S01–S20 within class models. Additional already-generated outputs are retained as supplemental results. Seed 42, target 512×512 where supported, original PNG, no prompt rewriting, no upscaling. SiT native resolution is 256 or 512 depending on checkpoint. Each architecture uses its published sampler settings; measured setup/load time is separated from inference. CPU results are **not** publisher GPU benchmarks. Kaggle results explicitly use Tesla T4 FP16, synchronized generation timing; never treat GPU and CPU timings as same hardware. Original GPU rows and pinned verification metadata are preserved per checkpoint. GenFirst SiT is class-conditional and must be reported separately, not as a text-to-image model.
 
 ## Official release
 
@@ -13,17 +13,20 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 - Weight license CC BY-NC 4.0; code MIT. Raw prior+optimizer checkpoints are 21.368 GB (EiT T2I A/B), 23.684 GB (Joint SFT). The CPU evaluation extracts EMA tensor records only via HTTP ranges, verifies selected records with PyTorch ZIP CRC32, converts float weights to BF16. This does not verify the whole 21–24 GB archive SHA-256.
 - Published GenEval/DPG (not local scores): A 0.8987/82.60; B 0.8920/82.06; Joint SFT 86.57/72.68 on publisher scale.
 
-## Local result summary
+## Measured CPU and Kaggle GPU results
 
-| Model | Images | Total generation seconds | Median seconds/image | Peak RSS MiB |
-|---|---:|---:|---:|---:|
-| eit-a | 50 | 7456.02 | 149.64 | 4437.5 |
-| eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
-| eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
-| eit-shared-vlm-nll | 22 | 5207.89 | 213.47 | 4044.7 |
-| sefi-1b-base | 5 | 3703.62 | 731.92 | 5907.6 |
-| sit-256-480ep | 20 | 824.93 | 40.47 | 2059.8 |
-| sit-256-80ep | 20 | 899.21 | 45.03 | 2073.2 |
+| Model | Device | Images | Total generation seconds | Median seconds/image | Peak RSS MiB | Peak allocated GPU MiB |
+|---|---|---:|---:|---:|---:|---:|
+| eit-a | CPU | 50 | 7456.02 | 149.64 | 4437.5 | N/A |
+| eit-b | CPU | 50 | 8154.65 | 166.18 | 4406.9 | N/A |
+| eit-shared-siglip | CPU | 50 | 9496.81 | 188.64 | 4061.4 | N/A |
+| eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
+| sefi-1b-base | CPU | 9 | 6667.73 | 731.92 | 5984.3 | N/A |
+| sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
+| sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
+| sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
+| sit-512-400ep | Tesla T4 | 20 | 147.42 | 7.36 | 2102.0 | 2057.0 |
+| sit-512-80ep | Tesla T4 | 20 | 144.04 | 7.26 | 2102.0 | 2057.0 |
 
 ## Planned coverage (actual completed / expected)
 
@@ -35,22 +38,26 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
 | sit-256-80ep | class_id | 256 | 20/20 | complete |
 | sit-256-480ep | class_id | 256 | 20/20 | complete |
-| sit-256-800ep | class_id | 256 | 0/20 | pending |
-| sit-512-80ep | class_id | 512 | 0/20 | pending |
-| sit-512-400ep | class_id | 512 | 0/20 | pending |
+| sit-256-800ep | class_id | 256 | 20/20 | complete |
+| sit-512-80ep | class_id | 512 | 20/20 | complete |
+| sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 0/20 | pending |
-| sefi-1b-base | text | 512 | 5/20 | in progress |
+| sefi-1b-base | text | 512 | 9/20 | in progress |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 215/370. Total verified originals (including supplemental): 217. Active scope excludes 0 temporarily deferred cases; active coverage 215/370.
+Planned coverage: 279/370. Total verified originals (including supplemental): 281. Active scope excludes 0 temporarily deferred cases; active coverage 279/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
-## GPU continuation (prepared; not yet executed)
+## GPU continuation
 
-The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same official pinned public checkpoints and 20 fixed cases each for the three pending SiT variants and Joint SFT, 80 total outputs planned. Kaggle supports one active GPU session for this workflow, so this notebook is queued after the video test. SeFi continues separately on CPU. No GPU inference result is counted before independently verified output.
+The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same official pinned public checkpoints and 20 fixed cases per pending GenFirst model. The three SiT checkpoints have now produced 60 verified native images; Joint SFT is still running. Hardware-specific measurements are separated from CPU results. See [GPU import and independent verification helper](import_kaggle.py).
+
+![GPU SiT S01–S10](GPU-SiT-S01-S10.jpg)
+
+![GPU SiT S11–S20](GPU-SiT-S11-S20.jpg)
 
 ## Verified setup
 
@@ -276,6 +283,12 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** realistic dark stormy cliff and stone lighthouse with lit amber lamp and visible beam projecting through mist, turbulent waves. Strong atmosphere, beam less defined than SigLIP.
 
 
+- **sefi-1b-base** — 711.19 seconds, seed 42, 50 steps, 286,366 bytes, SHA-256 `6b7a7f94fd4ec54aa828c044e10e583a791f6a98a297401dd9584ab23dd2aa58`. [Original PNG](results/sefi-1b-base/P06.png).
+![P06 sefi-1b-base](results/sefi-1b-base/P06.png)
+
+**Visual assessment:** small stone lighthouse on rocky cliff, storm clouds, dramatic breaking waves and a bright golden beam through mist all visible. Strong adherence; extremely contrasty/saturated cinematic look. Actual512, 711.1901s total (encode11.2922, denoise694.1128, decode/save5.5993), peak5907.65MiB. Verified original SHA.
+
+
 ### P07 — illustration
 
 **Exact input:** A whimsical watercolor illustration of a tiny village inside a giant mushroom forest, two small cottages with warm windows, winding path, soft pastel colors, visible paper texture.
@@ -304,6 +317,12 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 ![P07 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P07.png)
 
 **Visual assessment:** warm pastel watercolor with two giant mushrooms and winding path, but four visible cottages rather than exactly two. Central count fails.
+
+
+- **sefi-1b-base** — 769.86 seconds, seed 42, 50 steps, 428,859 bytes, SHA-256 `92348e6e7a41efb279e37c027303cdd55c2c3a74f257ddf6f9d4197ae46e2954`. [Original PNG](results/sefi-1b-base/P07.png).
+![P07 sefi-1b-base](results/sefi-1b-base/P07.png)
+
+**Visual assessment:** paper texture and warm lit cottage windows present. Only one oversized cottage with rounded roof, no recognizable giant mushroom forest, two cottages or winding path; major count/scene failure. Resumed step32 after interrupted session; 769.8649s measured checkpoint-complete segments, encode31.6683s, denoise733.0901s, decode/save4.9169s, peak5839.04MiB. Original SHA verified.
 
 
 ### P08 — architecture
@@ -336,6 +355,12 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** cream sofa, dark wood rectangular table, floor-to-ceiling window and olive-like tree. Sofa is not sectional and tree pot is dark rather than clearly terracotta (separate smaller plant is in terracotta). Attractive partial match.
 
 
+- **sefi-1b-base** — 720.29 seconds, seed 42, 50 steps, 332,362 bytes, SHA-256 `0a5762478a53fb54952315ba67e700d1caacb01dec08709d0301eef42ddf5a75`. [Original PNG](results/sefi-1b-base/P08.png).
+![P08 sefi-1b-base](results/sefi-1b-base/P08.png)
+
+**Visual assessment:** large floor-to-ceiling windows, cream sofa, dark walnut table, single terracotta potted olive-like tree; coherent minimalist interior. Strong requested elements, though tree unusually sits on tabletop and foliage stylized. Actual512, 720.2865s total (encode10.9187, denoise704.8990, decode/save4.2965), peak5984.30MiB. Original hash verified.
+
+
 ### P09 — multisubject action
 
 **Exact input:** A yellow bicycle parked beside a blue bench on a quiet city street while a small black dog walks past, a person carrying a red umbrella in the background, rainy afternoon.
@@ -364,6 +389,12 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 ![P09 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P09.png)
 
 **Visual assessment:** yellow bicycle next to blue bench, black dog and walking person carrying red umbrella, wet street. Clear correct object binding, strong.
+
+
+- **sefi-1b-base** — 762.78 seconds, seed 42, 50 steps, 395,558 bytes, SHA-256 `686bfec4f6489bff382dfc52a7ceccf5d463ed86f3077fbed5147855c3911c5c`. [Original PNG](results/sefi-1b-base/P09.png).
+![P09 sefi-1b-base](results/sefi-1b-base/P09.png)
+
+**Visual assessment:** strong color and placement of bicycle, bench, umbrella/person, and wet street; no clearly identifiable black dog. Bicycle handlebar and bench overlap/merge, anatomy of the bicycle somewhat malformed. Partial adherence. Actual 512×512, 762.7773s (encode11.0661, denoise747.0457, decode/save4.4631), peak5841.71MiB; restarted after cloud snapshot rollback lost prior uncommitted P09 progress, reported successful uninterrupted generation only. Original SHA verified.
 
 
 ### P10 — food macro
@@ -1440,10 +1471,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** fox in snow facing camera over shoulder, recognizable red fur and bushy tail. Clearer facial class cue than 80ep; tiny pseudo-watermark top border. Strict official EMA298 CRC records, BF16 compact 1,366,654,587B SHA25d37cc72c5c0f5b57fa9b3a4a1f28a5a80deddf0c54a32486580276f9a67f15; same matched 256 VAE and parameters, Euler50 CFG1.5.
 
 
+- **sit-256-800ep** — 7.76 seconds, seed 42, 50 steps, 101,109 bytes, SHA-256 `f3f8465f7b8c66071b68e6cb3e0a90a2872dd45ba8c25d1c5a67b5d0293995b4`. [Original PNG](results/sit-256-800ep/S01.png).
+![S01 sit-256-800ep](results/sit-256-800ep/S01.png)
+
+**Visual assessment:** recognizable snowy side profile, washed colors.
+
+
 - **sit-256-80ep** — 50.19 seconds, seed 42, 50 steps, 99,950 bytes, SHA-256 `d2e99763d95abda36946b1277552429f293e50b4d3224ce42d94e7b383569770`. [Original PNG](results/sit-256-80ep/S01.png).
 ![S01 sit-256-80ep](results/sit-256-80ep/S01.png)
 
 **Visual assessment:** recognizable pale reddish fox seated in snow, side/back view, soft texture and snowy woodland. True class-only output, not the corresponding text prompt. 50.19s native 256×256. Exact official EMA 298 CRC32-verified tensors, compact BF16 SHA d7ce5e1efe3fe97ee2abac69d817f37e6d367c8fa06f1a2eef33719f5dbb1eb3; exact decoder-finetuned VAE SHA fce3025c7c675d0682f9713081853fc9ce8ea7174ce59547032795a9e9e67890 and matching stats strictly verified. Actual parameter counts prior 683,279,392 + VAE 69,836,067 = 753,115,459. 50-step local Euler CFG1.5 [.2,.7], no weak autoguidance. Not official 250-step SDE gFID.
+
+
+- **sit-512-400ep** — 7.67 seconds, seed 42, 50 steps, 489,925 bytes, SHA-256 `ceec792adb81eb57a6f912d6d38fc5d8b447289e3ded53a1d7a726f37555e54d`. [Original PNG](results/sit-512-400ep/S01.png).
+![S01 sit-512-400ep](results/sit-512-400ep/S01.png)
+
+**Visual assessment:** detailed close-up, muzzle cropped.
+
+
+- **sit-512-80ep** — 7.34 seconds, seed 42, 50 steps, 488,832 bytes, SHA-256 `853284c4ad52e511551c67f6e3682ed7a5eab741fa2ba16eef0a929de5967606`. [Original PNG](results/sit-512-80ep/S01.png).
+![S01 sit-512-80ep](results/sit-512-80ep/S01.png)
+
+**Visual assessment:** detailed face looking down.
 
 
 ### S02 — class-conditional
@@ -1458,10 +1507,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** striped gray tabby sitting indoors, clearer eyes and fur markings than 80ep; recognizable.
 
 
+- **sit-256-800ep** — 1.60 seconds, seed 42, 50 steps, 123,203 bytes, SHA-256 `90fbb9c4b1cfb6a77a2a3c8e707d5b457f919c25d208cf1ae9078fea876cb548`. [Original PNG](results/sit-256-800ep/S02.png).
+![S02 sit-256-800ep](results/sit-256-800ep/S02.png)
+
+**Visual assessment:** full seated striped cat, visible eyes.
+
+
 - **sit-256-80ep** — 60.65 seconds, seed 42, 50 steps, 108,678 bytes, SHA-256 `a82d792c146010876d778ad65adf6447dba99bda24da4f24cf2c85f7c3ce9b92`. [Original PNG](results/sit-256-80ep/S02.png).
 ![S02 sit-256-80ep](results/sit-256-80ep/S02.png)
 
 **Visual assessment:** recognizable gray striped tabby cat sitting indoors, soft/lower-resolution fur, greenish reflective eyes.
+
+
+- **sit-512-400ep** — 7.03 seconds, seed 42, 50 steps, 549,505 bytes, SHA-256 `f6f3869518e647a0647839888e7101cccfd6b2fe5f479cf309e2fa7bac98fa90`. [Original PNG](results/sit-512-400ep/S02.png).
+![S02 sit-512-400ep](results/sit-512-400ep/S02.png)
+
+**Visual assessment:** close-up closed eyes with clearer fur.
+
+
+- **sit-512-80ep** — 6.71 seconds, seed 42, 50 steps, 555,529 bytes, SHA-256 `6da9b00fc1a538810e93795f47aa50bd3343ed515032ab437bc84324656202b1`. [Original PNG](results/sit-512-80ep/S02.png).
+![S02 sit-512-80ep](results/sit-512-80ep/S02.png)
+
+**Visual assessment:** close-up closed eyes.
 
 
 ### S03 — class-conditional
@@ -1476,10 +1543,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** recognizably golden long-haired dog from the side/back; face hidden, breed cue mostly coat.
 
 
+- **sit-256-800ep** — 1.59 seconds, seed 42, 50 steps, 92,860 bytes, SHA-256 `18b5e46effe3bece651c6e75d8f909273a76f5951bcd841a43ef5310cbb36760`. [Original PNG](results/sit-256-800ep/S03.png).
+![S03 sit-256-800ep](results/sit-256-800ep/S03.png)
+
+**Visual assessment:** back-facing head.
+
+
 - **sit-256-80ep** — 44.48 seconds, seed 42, 50 steps, 97,670 bytes, SHA-256 `8b69c55259bf025d234a005f56a727f26e08858a83afa1c5dd09a7405093f93e`. [Original PNG](results/sit-256-80ep/S03.png).
 ![S03 sit-256-80ep](results/sit-256-80ep/S03.png)
 
 **Visual assessment:** recognizable broadly golden long-haired retriever-like dog facing away; face unavailable for precise breed confirmation.
+
+
+- **sit-512-400ep** — 7.09 seconds, seed 42, 50 steps, 507,065 bytes, SHA-256 `43d6b898cac6dcab2d730795702b3c579f39acbee7ad80abd0e5d3515e777653`. [Original PNG](results/sit-512-400ep/S03.png).
+![S03 sit-512-400ep](results/sit-512-400ep/S03.png)
+
+**Visual assessment:** clear expressive portrait.
+
+
+- **sit-512-80ep** — 6.77 seconds, seed 42, 50 steps, 513,209 bytes, SHA-256 `634a4b77132ab5b265cdc9261e42b46092e860c42063ea348cef66f80a66383a`. [Original PNG](results/sit-512-80ep/S03.png).
+![S03 sit-512-80ep](results/sit-512-80ep/S03.png)
+
+**Visual assessment:** clear portrait.
 
 
 ### S04 — class-conditional
@@ -1494,10 +1579,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** two recognizable black-white pandas climbing tree; clear class.
 
 
+- **sit-256-800ep** — 1.56 seconds, seed 42, 50 steps, 125,304 bytes, SHA-256 `f6ae5dccbd43025769865cde81a0fee5c0d8aa52b4c9f873f0a862f29574e45e`. [Original PNG](results/sit-256-800ep/S04.png).
+![S04 sit-256-800ep](results/sit-256-800ep/S04.png)
+
+**Visual assessment:** recognizable seated panda.
+
+
 - **sit-256-80ep** — 48.05 seconds, seed 42, 50 steps, 125,214 bytes, SHA-256 `5e35aca75f83da9db3b90e8a41f275b5820936c122830221a782fc3364ea8098`. [Original PNG](results/sit-256-80ep/S04.png).
 ![S04 sit-256-80ep](results/sit-256-80ep/S04.png)
 
 **Visual assessment:** recognizable black-white giant panda climbing a tree in enclosure, second pale animal/body sliver foreground.
+
+
+- **sit-512-400ep** — 7.15 seconds, seed 42, 50 steps, 488,389 bytes, SHA-256 `a670e85fdc609dd2730dcb0b2ae4cfc1bc755e58e1da772ac70a1fba53321664`. [Original PNG](results/sit-512-400ep/S04.png).
+![S04 sit-512-400ep](results/sit-512-400ep/S04.png)
+
+**Visual assessment:** coherent panda grasping bamboo.
+
+
+- **sit-512-80ep** — 6.82 seconds, seed 42, 50 steps, 455,892 bytes, SHA-256 `287ec5ad1c381485db8221ff72e838060100cf44e7f5f88c977e7df5bbbe5dc7`. [Original PNG](results/sit-512-80ep/S04.png).
+![S04 sit-512-80ep](results/sit-512-80ep/S04.png)
+
+**Visual assessment:** two paw/face structures slightly odd.
 
 
 ### S05 — class-conditional
@@ -1512,10 +1615,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** multiple colorful hot-air balloon envelopes, recognizable even folded foreground.
 
 
+- **sit-256-800ep** — 1.58 seconds, seed 42, 50 steps, 84,413 bytes, SHA-256 `a469ab8936a6fe24509a8040197a58f032bd7651c123e97a960062e72cbc5171`. [Original PNG](results/sit-256-800ep/S05.png).
+![S05 sit-256-800ep](results/sit-256-800ep/S05.png)
+
+**Visual assessment:** several hot-air balloons.
+
+
 - **sit-256-80ep** — 53.05 seconds, seed 42, 50 steps, 89,974 bytes, SHA-256 `4117e898062143654c856126d22c15092cfa886ab6af660cf7ab8a60c6ecd7a2`. [Original PNG](results/sit-256-80ep/S05.png).
 ![S05 sit-256-80ep](results/sit-256-80ep/S05.png)
 
 **Visual assessment:** overlapping blue/white partially inflated hot-air balloons; recognizable balloon class.
+
+
+- **sit-512-400ep** — 7.27 seconds, seed 42, 50 steps, 392,361 bytes, SHA-256 `abbdc9297d0f4eb9ffd2927773540dd032f8c4861740f49a531cde095facbdc1`. [Original PNG](results/sit-512-400ep/S05.png).
+![S05 sit-512-400ep](results/sit-512-400ep/S05.png)
+
+**Visual assessment:** coherent balloon and cleaner basket.
+
+
+- **sit-512-80ep** — 6.94 seconds, seed 42, 50 steps, 381,208 bytes, SHA-256 `48618a506abc7548d002a9bfe6cd8becb1f393c7b7130f8e30b120b64711474d`. [Original PNG](results/sit-512-80ep/S05.png).
+![S05 sit-512-80ep](results/sit-512-80ep/S05.png)
+
+**Visual assessment:** detailed navy-yellow balloon with busy basket.
 
 
 ### S06 — class-conditional
@@ -1530,10 +1651,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** two blue candles, one clearly illuminated flame, pseudo-watermark fragments.
 
 
+- **sit-256-800ep** — 1.57 seconds, seed 42, 50 steps, 72,270 bytes, SHA-256 `f415a0f83e9947b4e2de9c388613641a3463d17e9356f9a6d894aafe5e1d4471`. [Original PNG](results/sit-256-800ep/S06.png).
+![S06 sit-256-800ep](results/sit-256-800ep/S06.png)
+
+**Visual assessment:** two blue candles with pseudo-text.
+
+
 - **sit-256-80ep** — 37.58 seconds, seed 42, 50 steps, 73,360 bytes, SHA-256 `3a745e6b1f77206a1e8cd1eee87c47953649919f55bf5bec38f27552f5a4e518`. [Original PNG](results/sit-256-80ep/S06.png).
 ![S06 sit-256-80ep](results/sit-256-80ep/S06.png)
 
 **Visual assessment:** two blue pillar candles, one clearly lit; recognizable even with unreadable surface lettering.
+
+
+- **sit-512-400ep** — 7.36 seconds, seed 42, 50 steps, 339,096 bytes, SHA-256 `2e325fe4314fdb214256ade347bca459a8c9be03bc65bcaa13137232d2f73f68`. [Original PNG](results/sit-512-400ep/S06.png).
+![S06 sit-512-400ep](results/sit-512-400ep/S06.png)
+
+**Visual assessment:** light/flame fused to wax top.
+
+
+- **sit-512-80ep** — 7.01 seconds, seed 42, 50 steps, 380,480 bytes, SHA-256 `956b5f76190ebd01d2c232d654eb41e7ec3b5907ecdd3ff897a728164c8619d1`. [Original PNG](results/sit-512-80ep/S06.png).
+![S06 sit-512-80ep](results/sit-512-80ep/S06.png)
+
+**Visual assessment:** tall flame and melted top.
 
 
 ### S07 — class-conditional
@@ -1548,10 +1687,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** believable weathered stone fortress with battlements, gray cloudy sky.
 
 
+- **sit-256-800ep** — 1.57 seconds, seed 42, 50 steps, 130,508 bytes, SHA-256 `4367955e4c7e1bb8b7cbf3b35a9ba05df565daefbdf9f36ba2ddb9cba7b97863`. [Original PNG](results/sit-256-800ep/S07.png).
+![S07 sit-256-800ep](results/sit-256-800ep/S07.png)
+
+**Visual assessment:** stone fortress.
+
+
 - **sit-256-80ep** — 47.51 seconds, seed 42, 50 steps, 127,929 bytes, SHA-256 `4139bd2039dafba93efb1a1b7d1c79485326ca004482bfc71b96b7d83520b728`. [Original PNG](results/sit-256-80ep/S07.png).
 ![S07 sit-256-80ep](results/sit-256-80ep/S07.png)
 
 **Visual assessment:** recognizable historic gray stone castle/fortification, ruin-like walls, blue sky.
+
+
+- **sit-512-400ep** — 7.39 seconds, seed 42, 50 steps, 518,977 bytes, SHA-256 `e4eab73c4f12844b1466a76f567109f4636368a09160609a75f54be2e08e9295`. [Original PNG](results/sit-512-400ep/S07.png).
+![S07 sit-512-400ep](results/sit-512-400ep/S07.png)
+
+**Visual assessment:** grayscale fortress/turret.
+
+
+- **sit-512-80ep** — 6.99 seconds, seed 42, 50 steps, 543,922 bytes, SHA-256 `e0d104f5f5c1ed4cb87c29811c98f801e4631bb5057c23c16839afff5b27cd09`. [Original PNG](results/sit-512-80ep/S07.png).
+![S07 sit-512-80ep](results/sit-512-80ep/S07.png)
+
+**Visual assessment:** identifiable turreted castle, good colors.
 
 
 ### S08 — class-conditional
@@ -1566,10 +1723,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** two blue folding chairs, recognizable though pseudo-writing across seats.
 
 
+- **sit-256-800ep** — 1.59 seconds, seed 42, 50 steps, 81,579 bytes, SHA-256 `2368dea19f2db63003fa87d33f5f6cc613388f603950fd342d36d5d0eca0d478`. [Original PNG](results/sit-256-800ep/S08.png).
+![S08 sit-256-800ep](results/sit-256-800ep/S08.png)
+
+**Visual assessment:** blue chairs with pseudo-watermark.
+
+
 - **sit-256-80ep** — 50.29 seconds, seed 42, 50 steps, 82,058 bytes, SHA-256 `1598e0c32bfa85e67732148ee19fb1fd75ce7db2d08a754c79998c0820ea860e`. [Original PNG](results/sit-256-80ep/S08.png).
 ![S08 sit-256-80ep](results/sit-256-80ep/S08.png)
 
 **Visual assessment:** two blue fabric folding chairs with metal cross frames, recognizable.
+
+
+- **sit-512-400ep** — 7.55 seconds, seed 42, 50 steps, 429,126 bytes, SHA-256 `cbb2b3607a0ffbf9702662b445f2d3ceee829fc3559f599d75dbfcf2f0266793`. [Original PNG](results/sit-512-400ep/S08.png).
+![S08 sit-512-400ep](results/sit-512-400ep/S08.png)
+
+**Visual assessment:** black folding chair with angular structure.
+
+
+- **sit-512-80ep** — 7.09 seconds, seed 42, 50 steps, 349,225 bytes, SHA-256 `0877b100c8a6a8de4d326e841a4410c03cdb204282fcccc436748c035ad3a868`. [Original PNG](results/sit-512-80ep/S08.png).
+![S08 sit-512-80ep](results/sit-512-80ep/S08.png)
+
+**Visual assessment:** black folding chairs, crossed legs.
 
 
 ### S09 — class-conditional
@@ -1584,10 +1759,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** multiple cyclists and bikes in rocky snowy outdoor scene, recognizable; small foreground details soft.
 
 
+- **sit-256-800ep** — 1.62 seconds, seed 42, 50 steps, 113,407 bytes, SHA-256 `add293b4f8fe3cb9669fd144650077f542e3427b19f488f26fdcd63cfd3854ed`. [Original PNG](results/sit-256-800ep/S09.png).
+![S09 sit-256-800ep](results/sit-256-800ep/S09.png)
+
+**Visual assessment:** cyclists from far, believable environment.
+
+
 - **sit-256-80ep** — 55.34 seconds, seed 42, 50 steps, 120,185 bytes, SHA-256 `9869cf35ff42b41110a5b75d4ff47532b5b60e6937ab5858bcf4cfd1ce372fbc`. [Original PNG](results/sit-256-80ep/S09.png).
 ![S09 sit-256-80ep](results/sit-256-80ep/S09.png)
 
 **Visual assessment:** multiple cyclists and mountain bikes traversing rugged dusty trail, recognizable class; distant anatomy soft.
+
+
+- **sit-512-400ep** — 7.63 seconds, seed 42, 50 steps, 488,488 bytes, SHA-256 `47a4f74700fcaa0283c6c9f80c81b12a94fc401a87c68f7a2f672506e86fbae3`. [Original PNG](results/sit-512-400ep/S09.png).
+![S09 sit-512-400ep](results/sit-512-400ep/S09.png)
+
+**Visual assessment:** close-up cyclist recognizable, bike partial.
+
+
+- **sit-512-80ep** — 7.11 seconds, seed 42, 50 steps, 408,671 bytes, SHA-256 `878e05cdbf934609fe6b8ab1d7de158ea072e78813def69e20174a8b89b019b2`. [Original PNG](results/sit-512-80ep/S09.png).
+![S09 sit-512-80ep](results/sit-512-80ep/S09.png)
+
+**Visual assessment:** skewed rider and bicycle.
 
 
 ### S10 — class-conditional
@@ -1602,10 +1795,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** historic wooden sailing ship with masts and rigging; matches ImageNet pirate-ship class.
 
 
+- **sit-256-800ep** — 1.59 seconds, seed 42, 50 steps, 88,150 bytes, SHA-256 `614d59e4e395283f8062c8866bac8ed7d0755598ba448cc789978eb9fb8e34d8`. [Original PNG](results/sit-256-800ep/S10.png).
+![S10 sit-256-800ep](results/sit-256-800ep/S10.png)
+
+**Visual assessment:** ship in hazy harbor, class indirect.
+
+
 - **sit-256-80ep** — 31.98 seconds, seed 42, 50 steps, 95,960 bytes, SHA-256 `9d7b6ed7489c8bd3b1c8f37053c7d9e5ca4c6cfbf4ff7abbc9b871c2b4f9e0fe`. [Original PNG](results/sit-256-80ep/S10.png).
 ![S10 sit-256-80ep](results/sit-256-80ep/S10.png)
 
 **Visual assessment:** wooden sailing ship with rigging and masts, appropriate ImageNet pirate/pirate ship concept; no clear person.
+
+
+- **sit-512-400ep** — 7.64 seconds, seed 42, 50 steps, 436,974 bytes, SHA-256 `229cae7fe4cd24e12ed9d5050467b8b494a5b8b3c5e396bd7fb507575ac99346`. [Original PNG](results/sit-512-400ep/S10.png).
+![S10 sit-512-400ep](results/sit-512-400ep/S10.png)
+
+**Visual assessment:** monochrome sailing ship.
+
+
+- **sit-512-80ep** — 7.17 seconds, seed 42, 50 steps, 432,818 bytes, SHA-256 `fb5b4273ecb3c2366d82083376d101b682e726fdb85c07e785351a369407111e`. [Original PNG](results/sit-512-80ep/S10.png).
+![S10 sit-512-80ep](results/sit-512-80ep/S10.png)
+
+**Visual assessment:** monochrome sailing ship with pirate cues.
 
 
 ### S11 — class-conditional
@@ -1620,10 +1831,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** green apples recognizable, strong shape/color, fake watermark across apples.
 
 
+- **sit-256-800ep** — 1.58 seconds, seed 42, 50 steps, 73,405 bytes, SHA-256 `3a48d665aa90880a794397d4fe6d7d4a48ae2c93af3412997982763e87c88dba`. [Original PNG](results/sit-256-800ep/S11.png).
+![S11 sit-256-800ep](results/sit-256-800ep/S11.png)
+
+**Visual assessment:** two green apples with false text.
+
+
 - **sit-256-80ep** — 42.06 seconds, seed 42, 50 steps, 79,431 bytes, SHA-256 `d00b7b498210e83ee99dd01488687c69720d9f9490990c29f093808c170ce108`. [Original PNG](results/sit-256-80ep/S11.png).
 ![S11 sit-256-80ep](results/sit-256-80ep/S11.png)
 
 **Visual assessment:** two distinctly green apples on white plate; surface has stray red glyph-like texture, cultivar visually plausible but not independently identifiable.
+
+
+- **sit-512-400ep** — 7.46 seconds, seed 42, 50 steps, 464,804 bytes, SHA-256 `e3db2d23b2efd34a59652dc1e0ccc7237262758f89236f08cb9be454260c920c`. [Original PNG](results/sit-512-400ep/S11.png).
+![S11 sit-512-400ep](results/sit-512-400ep/S11.png)
+
+**Visual assessment:** macro green apple, odd stem hole.
+
+
+- **sit-512-80ep** — 7.22 seconds, seed 42, 50 steps, 426,034 bytes, SHA-256 `777006e3a1379fb23c3406d73c9268041eca6072ba9d52a17d2b7546dfb7a812`. [Original PNG](results/sit-512-80ep/S11.png).
+![S11 sit-512-80ep](results/sit-512-80ep/S11.png)
+
+**Visual assessment:** macro green apple.
 
 
 ### S12 — class-conditional
@@ -1638,10 +1867,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** speckled bananas on plate, recognizable form but nearly monochrome.
 
 
+- **sit-256-800ep** — 1.59 seconds, seed 42, 50 steps, 81,779 bytes, SHA-256 `6998c447b11077934dff587a93b9da64f2bf5a0c1cfa7a721814a90b36df3219`. [Original PNG](results/sit-256-800ep/S12.png).
+![S12 sit-256-800ep](results/sit-256-800ep/S12.png)
+
+**Visual assessment:** pale banana with false text.
+
+
 - **sit-256-80ep** — 33.97 seconds, seed 42, 50 steps, 90,351 bytes, SHA-256 `ad1cd123787abd3fe6495f2c3af97ff8922c24abdbc23c87a15940481e18d3d6`. [Original PNG](results/sit-256-80ep/S12.png).
 ![S12 sit-256-80ep](results/sit-256-80ep/S12.png)
 
 **Visual assessment:** spotted yellow bananas on plate, recognizable, one unusually broad/short.
+
+
+- **sit-512-400ep** — 7.42 seconds, seed 42, 50 steps, 399,324 bytes, SHA-256 `2f62aee142cc7afaae8c91af04e4180693aea300c2f84364d0240f464527b518`. [Original PNG](results/sit-512-400ep/S12.png).
+![S12 sit-512-400ep](results/sit-512-400ep/S12.png)
+
+**Visual assessment:** extreme close-up yellow-green fruit.
+
+
+- **sit-512-80ep** — 7.32 seconds, seed 42, 50 steps, 400,081 bytes, SHA-256 `68c43b21efb12e540c88a72b1b99ea25ca936efe1d952d53de1a468f5b3e7d43`. [Original PNG](results/sit-512-80ep/S12.png).
+![S12 sit-512-80ep](results/sit-512-80ep/S12.png)
+
+**Visual assessment:** green banana bunch clear.
 
 
 ### S13 — class-conditional
@@ -1656,10 +1903,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** clear rooster, red comb, plumage and recognizable profile.
 
 
+- **sit-256-800ep** — 1.58 seconds, seed 42, 50 steps, 119,794 bytes, SHA-256 `17a3f9fb63fa8f4c9a60f078ec62ba2f421b6bac408f0ddfaef6006997170fff`. [Original PNG](results/sit-256-800ep/S13.png).
+![S13 sit-256-800ep](results/sit-256-800ep/S13.png)
+
+**Visual assessment:** full rooster body.
+
+
 - **sit-256-80ep** — 43.31 seconds, seed 42, 50 steps, 119,061 bytes, SHA-256 `98db692947db6baa3aaf94eb334f15a2a840d0e254207d823b97f6723969d3be`. [Original PNG](results/sit-256-80ep/S13.png).
 ![S13 sit-256-80ep](results/sit-256-80ep/S13.png)
 
 **Visual assessment:** clear rooster with red comb/wattle, blue-black tail feathers, recognizable.
+
+
+- **sit-512-400ep** — 7.32 seconds, seed 42, 50 steps, 519,472 bytes, SHA-256 `606ecda19af32aff134363b2f0e0178fef35752157feee90a5b036c2c9fe0a1a`. [Original PNG](results/sit-512-400ep/S13.png).
+![S13 sit-512-400ep](results/sit-512-400ep/S13.png)
+
+**Visual assessment:** sharp rooster close-up.
+
+
+- **sit-512-80ep** — 7.36 seconds, seed 42, 50 steps, 504,549 bytes, SHA-256 `be381fe9b416798503f4cef23eb443d04a56906ef02a379671fff2d545ccef47`. [Original PNG](results/sit-512-80ep/S13.png).
+![S13 sit-512-80ep](results/sit-512-80ep/S13.png)
+
+**Visual assessment:** colorful rooster close-up.
 
 
 ### S14 — class-conditional
@@ -1674,10 +1939,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** blue bird perched among leaves, recognizable broad class; exact species unclear at 256px.
 
 
+- **sit-256-800ep** — 1.61 seconds, seed 42, 50 steps, 107,158 bytes, SHA-256 `e53c84cee55bb2158f87393554630c515f1fbe2fb64b299b17ef6b5f0c159667`. [Original PNG](results/sit-256-800ep/S14.png).
+![S14 sit-256-800ep](results/sit-256-800ep/S14.png)
+
+**Visual assessment:** blue bird partially obscured.
+
+
 - **sit-256-80ep** — 35.58 seconds, seed 42, 50 steps, 106,027 bytes, SHA-256 `360d3402f9d0eba8ce9db907eadda4d6ea7117a552e63a449541ed4c6d06b710`. [Original PNG](results/sit-256-80ep/S14.png).
 ![S14 sit-256-80ep](results/sit-256-80ep/S14.png)
 
 **Visual assessment:** small blue bird perched on a branch, plausible class but head/face partially obscured and blurry; exact bird species uncertain.
+
+
+- **sit-512-400ep** — 7.32 seconds, seed 42, 50 steps, 455,811 bytes, SHA-256 `338dbd2e6be60f0e10084e7e3d6b9ae9c01fe7d7798a5efa2ba5f22734a44f99`. [Original PNG](results/sit-512-400ep/S14.png).
+![S14 sit-512-400ep](results/sit-512-400ep/S14.png)
+
+**Visual assessment:** crisp blue bird with stable perch.
+
+
+- **sit-512-80ep** — 7.48 seconds, seed 42, 50 steps, 436,682 bytes, SHA-256 `b19c99af6886aee2763af614f2c10b9129f9f07a570f52b6937ed66d0dfbff63`. [Original PNG](results/sit-512-80ep/S14.png).
+![S14 sit-512-80ep](results/sit-512-80ep/S14.png)
+
+**Visual assessment:** vivid blue bird.
 
 
 ### S15 — class-conditional
@@ -1692,10 +1975,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** bird of prey flying with outstretched wings, recognizable broad class; exact species uncertain.
 
 
+- **sit-256-800ep** — 1.66 seconds, seed 42, 50 steps, 67,844 bytes, SHA-256 `2b66f03567c51877b99d5cf8967d60018498219ab9cad1caa44de99293b34fa9`. [Original PNG](results/sit-256-800ep/S15.png).
+![S15 sit-256-800ep](results/sit-256-800ep/S15.png)
+
+**Visual assessment:** recognizable flying raptor.
+
+
 - **sit-256-80ep** — 45.11 seconds, seed 42, 50 steps, 72,464 bytes, SHA-256 `6900c9af02a8ba3beb01bc49368ef7bc911ff54a6ce970da0a05507f5d13c854`. [Original PNG](results/sit-256-80ep/S15.png).
 ![S15 sit-256-80ep](results/sit-256-80ep/S15.png)
 
 **Visual assessment:** raptor in flight with long wings and slightly forked tail, plausible kite; species distinction uncertain.
+
+
+- **sit-512-400ep** — 7.30 seconds, seed 42, 50 steps, 412,248 bytes, SHA-256 `e1360ab3c8a8a9440554276fb0cc7fefca3d12f15ca877d904258042754a0ec4`. [Original PNG](results/sit-512-400ep/S15.png).
+![S15 sit-512-400ep](results/sit-512-400ep/S15.png)
+
+**Visual assessment:** detailed perched raptor.
+
+
+- **sit-512-80ep** — 7.59 seconds, seed 42, 50 steps, 401,961 bytes, SHA-256 `66a7b7e90cc9559b68acfb018fd0e925f63c864daa2ba09ca1a29e6a61c09b4d`. [Original PNG](results/sit-512-80ep/S15.png).
+![S15 sit-512-80ep](results/sit-512-80ep/S15.png)
+
+**Visual assessment:** perched raptor.
 
 
 ### S16 — class-conditional
@@ -1710,10 +2011,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** recognizable frog close-up with plausible mottled skin.
 
 
+- **sit-256-800ep** — 1.60 seconds, seed 42, 50 steps, 119,901 bytes, SHA-256 `6bcc73dd498e0ba86183712e9c042ba2d7eea0a45093f4d2092adf59826d606e`. [Original PNG](results/sit-256-800ep/S16.png).
+![S16 sit-256-800ep](results/sit-256-800ep/S16.png)
+
+**Visual assessment:** recognizable side view.
+
+
 - **sit-256-80ep** — 44.95 seconds, seed 42, 50 steps, 123,844 bytes, SHA-256 `b0c166209fff8508252ea733e37b4616421988ace6126a9c688cd0be8635580d`. [Original PNG](results/sit-256-80ep/S16.png).
 ![S16 sit-256-80ep](results/sit-256-80ep/S16.png)
 
 **Visual assessment:** large frog with prominent eye and crouched body, recognizable frog; species not certain.
+
+
+- **sit-512-400ep** — 7.27 seconds, seed 42, 50 steps, 531,506 bytes, SHA-256 `801e361af629c8a2f8b864c6d06956c3fbaa33454428c169b24da93093f59e11`. [Original PNG](results/sit-512-400ep/S16.png).
+![S16 sit-512-400ep](results/sit-512-400ep/S16.png)
+
+**Visual assessment:** plausible frog with odd eyes/mouth.
+
+
+- **sit-512-80ep** — 7.57 seconds, seed 42, 50 steps, 519,204 bytes, SHA-256 `be587b5ad6c6f776fdab3f70d27eb317c79c769a01cbdc3d2724c5c2a8e45785`. [Original PNG](results/sit-512-80ep/S16.png).
+![S16 sit-512-80ep](results/sit-512-80ep/S16.png)
+
+**Visual assessment:** heavily cropped frontal frog-like shape.
 
 
 ### S17 — class-conditional
@@ -1728,10 +2047,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** green lizard on branch, plausible chameleon shape, precise species unverified.
 
 
+- **sit-256-800ep** — 1.60 seconds, seed 42, 50 steps, 105,653 bytes, SHA-256 `814193df48ce495115250419322c4058779c30ffa4a46d0802043ef3ef97aa7c`. [Original PNG](results/sit-256-800ep/S17.png).
+![S17 sit-256-800ep](results/sit-256-800ep/S17.png)
+
+**Visual assessment:** identifiable pale chameleon.
+
+
 - **sit-256-80ep** — 51.00 seconds, seed 42, 50 steps, 99,051 bytes, SHA-256 `3399bd1f0d1a08b6df459afba80d8b9d260e9a68a8e09fc113f9ad75ba8b6d53`. [Original PNG](results/sit-256-80ep/S17.png).
 ![S17 sit-256-80ep](results/sit-256-80ep/S17.png)
 
 **Visual assessment:** pale green chameleon-like reptile with curled grasping limb and bulging eye, species identification uncertain.
+
+
+- **sit-512-400ep** — 7.31 seconds, seed 42, 50 steps, 461,306 bytes, SHA-256 `62da37324505d518bf70eba380ea78f10b43b102df2ade1b91311fb131cb4a0c`. [Original PNG](results/sit-512-400ep/S17.png).
+![S17 sit-512-400ep](results/sit-512-400ep/S17.png)
+
+**Visual assessment:** coherent green chameleon closeup.
+
+
+- **sit-512-80ep** — 7.49 seconds, seed 42, 50 steps, 498,722 bytes, SHA-256 `02b2a1f2325fdf8622998ba6de612ed432f3513eb8feb95df3b34e4fa7e1c9a0`. [Original PNG](results/sit-512-80ep/S17.png).
+![S17 sit-512-80ep](results/sit-512-80ep/S17.png)
+
+**Visual assessment:** green textured face.
 
 
 ### S18 — class-conditional
@@ -1746,10 +2083,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** coiled gray patterned snake on rocks, recognizably python-like; exact species uncertain.
 
 
+- **sit-256-800ep** — 1.61 seconds, seed 42, 50 steps, 151,687 bytes, SHA-256 `49999c649344895cdff379b95ff60fe191cedeaa0fb70b2f7ce151e888102de6`. [Original PNG](results/sit-256-800ep/S18.png).
+![S18 sit-256-800ep](results/sit-256-800ep/S18.png)
+
+**Visual assessment:** visibly coiled snake.
+
+
 - **sit-256-80ep** — 52.65 seconds, seed 42, 50 steps, 131,221 bytes, SHA-256 `66cd5afe467db3b02180e747fa0833753feebbb87b73982659940fe63e95488c`. [Original PNG](results/sit-256-80ep/S18.png).
 ![S18 sit-256-80ep](results/sit-256-80ep/S18.png)
 
 **Visual assessment:** coiled gray patterned snake, identifiable as snake/python-like; exact rock python species uncertain.
+
+
+- **sit-512-400ep** — 7.37 seconds, seed 42, 50 steps, 434,336 bytes, SHA-256 `962bfa29f79df0a96d56fd22192c5c17b1fbd5392ddef53af7067eaf6f2a22a6`. [Original PNG](results/sit-512-400ep/S18.png).
+![S18 sit-512-400ep](results/sit-512-400ep/S18.png)
+
+**Visual assessment:** close-up patterned coils, low clarity.
+
+
+- **sit-512-80ep** — 7.41 seconds, seed 42, 50 steps, 485,093 bytes, SHA-256 `d5e37a4283610ec37584b7005b4aeb531422499574b5ec947fece7a4ee60d227`. [Original PNG](results/sit-512-80ep/S18.png).
+![S18 sit-512-80ep](results/sit-512-80ep/S18.png)
+
+**Visual assessment:** close-up patterned coils, low clarity.
 
 
 ### S19 — class-conditional
@@ -1764,10 +2119,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** brown spider on light surface; exact species unclear.
 
 
+- **sit-256-800ep** — 1.60 seconds, seed 42, 50 steps, 88,951 bytes, SHA-256 `1f031c1c1b69d97ba186601f637bb5156274a826d8ace304f5d3b8c04455ead1`. [Original PNG](results/sit-256-800ep/S19.png).
+![S19 sit-256-800ep](results/sit-256-800ep/S19.png)
+
+**Visual assessment:** tiny spider on white field.
+
+
 - **sit-256-80ep** — 37.22 seconds, seed 42, 50 steps, 95,085 bytes, SHA-256 `77627861bedc14c23f7f0109846eee4832e506b8c6adbcf1b3bc9e3486e2ddc9`. [Original PNG](results/sit-256-80ep/S19.png).
 ![S19 sit-256-80ep](results/sit-256-80ep/S19.png)
 
 **Visual assessment:** brown spider on pale textured ground with several extended legs; unmistakably spider, wolf-spider species uncertain.
+
+
+- **sit-512-400ep** — 7.43 seconds, seed 42, 50 steps, 468,039 bytes, SHA-256 `e9c764b343a965e308b904cb207fc93a49dc232541057663986905543b64e4db`. [Original PNG](results/sit-512-400ep/S19.png).
+![S19 sit-512-400ep](results/sit-512-400ep/S19.png)
+
+**Visual assessment:** strong detailed macro, visible eyes.
+
+
+- **sit-512-80ep** — 7.35 seconds, seed 42, 50 steps, 469,925 bytes, SHA-256 `10d6bcc0568f348b8fe5f169e83cf4f9914a665b8bb80c1e4aecadd31713453d`. [Original PNG](results/sit-512-80ep/S19.png).
+![S19 sit-512-80ep](results/sit-512-80ep/S19.png)
+
+**Visual assessment:** detailed macro, central eyes.
 
 
 ### S20 — class-conditional
@@ -1782,10 +2155,28 @@ The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses th
 **Visual assessment:** blue/yellow macaw-like plumage; head buried/cropped, weaker class confirmation.
 
 
+- **sit-256-800ep** — 1.60 seconds, seed 42, 50 steps, 111,747 bytes, SHA-256 `bc1d0f3c7bbb16b990b70ab622b4c2df9e94f4ba7f9c7a09d4a840ce3632c8f2`. [Original PNG](results/sit-256-800ep/S20.png).
+![S20 sit-256-800ep](results/sit-256-800ep/S20.png)
+
+**Visual assessment:** colorful feathered side/back pose.
+
+
 - **sit-256-80ep** — 34.26 seconds, seed 42, 50 steps, 111,013 bytes, SHA-256 `99f8a9c97b2b9577eb08bfcaf14036f3ec6907ce1c6a1eefd1fbb5a1f3408434`. [Original PNG](results/sit-256-80ep/S20.png).
 ![S20 sit-256-80ep](results/sit-256-80ep/S20.png)
 
 **Visual assessment:** close cropped bright blue parrot plumage; head hidden, no clear beak, therefore macaw class only weakly identifiable.
+
+
+- **sit-512-400ep** — 7.44 seconds, seed 42, 50 steps, 502,386 bytes, SHA-256 `abb7e65d3b4816944ffed8eb0ffd484d3c6d8e5f2b6c3078ef4c2baaed37a6ab`. [Original PNG](results/sit-512-400ep/S20.png).
+![S20 sit-512-400ep](results/sit-512-400ep/S20.png)
+
+**Visual assessment:** crisp green macaw-like parrot head.
+
+
+- **sit-512-80ep** — 7.29 seconds, seed 42, 50 steps, 507,519 bytes, SHA-256 `9bb9df2c6c1212e1f7075a6cbf674c5aa1f60e311b9d464bcbabb600e3f65914`. [Original PNG](results/sit-512-80ep/S20.png).
+![S20 sit-512-80ep](results/sit-512-80ep/S20.png)
+
+**Visual assessment:** green parrot head.
 
 
 ### S21 — class-conditional
@@ -2294,3 +2685,33 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 - User restored the formerly deferred SiT-256 800-epoch checkpoint to the active target and requested remaining GenFirst models on Kaggle GPUs, while the four SeFi variants continue on the local CPU. Total active target returns to 370 primary images; hardware-specific latency is reported separately. GPU output is still pending and no result is counted until verified. Video reports and all legitimate outputs are published in the separate video-benchmark folder.
 - **SeFi-Image 1B Base / P05 (exact OPEN TODAY sign):** blue sign with white border, but gibberish block shapes instead of legible "OPEN TODAY"; sign cropped at right and white background rather than clearly outdoor sky. Major exact typography failure. Actual512, 739.3700s total (encode9.9461, denoise724.0553, decode/save5.1301), peak5907.65MiB. Original hash verified.
 - **First five SeFi 1B Base:** five real 512px originals, total3703.6157s (~61m44s), median731.9196s (~12m12s), peak5907.65MiB. P01 strong fox, P02 correct count but visibility/color partial, P03 strong spatial, P04 distorted anatomy, P05 exact typography failed. One resumed case P02; no fake results. This is CPU, not GPU publisher speed.
+- **SeFi-Image 1B Base / P06 (stormy lighthouse):** small stone lighthouse on rocky cliff, storm clouds, dramatic breaking waves and a bright golden beam through mist all visible. Strong adherence; extremely contrasty/saturated cinematic look. Actual512, 711.1901s total (encode11.2922, denoise694.1128, decode/save5.5993), peak5907.65MiB. Verified original SHA.
+- **SeFi-Image 1B Base / P07 (mushroom village):** paper texture and warm lit cottage windows present. Only one oversized cottage with rounded roof, no recognizable giant mushroom forest, two cottages or winding path; major count/scene failure. Resumed step32 after interrupted session; 769.8649s measured checkpoint-complete segments, encode31.6683s, denoise733.0901s, decode/save4.9169s, peak5839.04MiB. Original SHA verified.
+- **SeFi-Image 1B Base / P08 (minimalist living room):** large floor-to-ceiling windows, cream sofa, dark walnut table, single terracotta potted olive-like tree; coherent minimalist interior. Strong requested elements, though tree unusually sits on tabletop and foliage stylized. Actual512, 720.2865s total (encode10.9187, denoise704.8990, decode/save4.2965), peak5984.30MiB. Original hash verified.
+- **SeFi-Image 1B Base / P09 (yellow bicycle, blue bench, black dog, red umbrella, rainy afternoon):** strong color and placement of bicycle, bench, umbrella/person, and wet street; no clearly identifiable black dog. Bicycle handlebar and bench overlap/merge, anatomy of the bicycle somewhat malformed. Partial adherence. Actual 512×512, 762.7773s (encode11.0661, denoise747.0457, decode/save4.4631), peak5841.71MiB; restarted after cloud snapshot rollback lost prior uncommitted P09 progress, reported successful uninterrupted generation only. Original SHA verified.
+
+## Kaggle Tesla T4: three completed GenFirst SiT checkpoints (Dec 28, 17:46 IST)
+All 60 original PNGs directly downloaded from interactive Kaggle, independently verified by ZIP CRC, image dimensions/format, SHA256, exact class ID, seed42, 50-step schedule and pinned revision. The previously unreachable 256/800ep checkpoint ran on Kaggle's independent GPU environment using ordinary publisher URL redirects (no mirror, no disallowed host). The training archive was not fully SHA-verified; selected original EMA storage CRC32 checks and auxiliary full-file hashes are retained in per-model verification.json. FP16 prior and decoder autocast on Tesla T4, two visible devices, single device used for inference. 256/800ep: 20/20, 38.0465s total, median1.5946s, peak allocated1717.25MiB. 512/80ep: 20/20, 144.0441s total, median7.2571s, peak2057.01MiB. 512/400ep: 20/20, 147.4222s total, median7.3625s, peak2057.01MiB. First sample includes initialization; separate model loading and extraction excluded. No text conditioning: each subject is class-only, not a natural language prompt. Visual observations based on matching 3-column contact sheets; different native resolutions mean qualitative preferences are not a fair controlled native-size rank.
+
+| Case | 256/800ep observation | 512/80ep observation | 512/400ep observation | Subjective preference among these three |
+|---|---|---|---|---|
+| S01 red fox | recognizable snowy side profile, washed colors | detailed face looking down | detailed close-up, muzzle cropped | 512/80ep |
+| S02 tabby | full seated striped cat, visible eyes | close-up closed eyes | close-up closed eyes with clearer fur | 256/800ep for composition |
+| S03 golden retriever | back-facing head | clear portrait | clear expressive portrait | 512/400ep |
+| S04 giant panda | recognizable seated panda | two paw/face structures slightly odd | coherent panda grasping bamboo | 512/400ep |
+| S05 balloon | several hot-air balloons | detailed navy-yellow balloon with busy basket | coherent balloon and cleaner basket | 512/400ep |
+| S06 candle | two blue candles with pseudo-text | tall flame and melted top | light/flame fused to wax top | 512/80ep |
+| S07 castle | stone fortress | identifiable turreted castle, good colors | grayscale fortress/turret | 512/80ep |
+| S08 folding chair | blue chairs with pseudo-watermark | black folding chairs, crossed legs | black folding chair with angular structure | 512/400ep |
+| S09 mountain bike | cyclists from far, believable environment | skewed rider and bicycle | close-up cyclist recognizable, bike partial | 512/400ep |
+| S10 pirate | ship in hazy harbor, class indirect | monochrome sailing ship with pirate cues | monochrome sailing ship | 512/400ep; pirate person absent across three |
+| S11 Granny Smith | two green apples with false text | macro green apple | macro green apple, odd stem hole | 512/80ep |
+| S12 banana | pale banana with false text | green banana bunch clear | extreme close-up yellow-green fruit | 512/80ep |
+| S13 cock | full rooster body | colorful rooster close-up | sharp rooster close-up | 256/800ep for full subject |
+| S14 indigo bunting | blue bird partially obscured | vivid blue bird | crisp blue bird with stable perch | 512/400ep |
+| S15 kite | recognizable flying raptor | perched raptor | detailed perched raptor | 256/800ep for natural action |
+| S16 bullfrog | recognizable side view | heavily cropped frontal frog-like shape | plausible frog with odd eyes/mouth | 256/800ep |
+| S17 African chameleon | identifiable pale chameleon | green textured face | coherent green chameleon closeup | 512/400ep |
+| S18 rock python | visibly coiled snake | close-up patterned coils, low clarity | close-up patterned coils, low clarity | 256/800ep |
+| S19 wolf spider | tiny spider on white field | detailed macro, central eyes | strong detailed macro, visible eyes | 512/400ep |
+| S20 macaw | colorful feathered side/back pose | green parrot head | crisp green macaw-like parrot head | 512/400ep |
