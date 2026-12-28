@@ -1,0 +1,15 @@
+Using CPython 3.12.16 interpreter at: <python-3.12.16>
+Resolved 2 packages in 3.06s
+Downloading opencv-python-headless (60.8MiB)
+Downloading onnx (8.5MiB)
+ Downloaded onnx
+ Downloaded opencv-python-headless
+Prepared 2 packages in 5.48s
+Installed 2 packages in 35ms
+ + onnx==1.23.2
+ + opencv-python-headless==5.1.0.95
+Using CPython 3.12.16 interpreter at: <python-3.12.16>
+Resolved 1 package in 2.74s
+Prepared 1 package in 2.69s
+Installed 1 package in 5ms
+ + ml-dtypes==0.7.0

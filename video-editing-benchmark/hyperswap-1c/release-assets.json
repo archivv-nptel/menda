@@ -1,0 +1,101 @@
+{
+  "tag_name": "models-3.3.0",
+  "assets": [
+    {
+      "name": "edtalk_256.hash",
+      "size": 8,
+      "digest": "sha256:384558205153976e1aa6ecc4c8ee07b4b89c685277c9a48d47fc48cee44991e4",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/edtalk_256.hash"
+    },
+    {
+      "name": "edtalk_256.onnx",
+      "size": 270681365,
+      "digest": "sha256:c4dd933458814f280b9b4b94a6d6bd73a103ce8db9a531542831327c0a14d43e",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/edtalk_256.onnx"
+    },
+    {
+      "name": "hyperswap_1a_256.hash",
+      "size": 8,
+      "digest": "sha256:70b33d0a9d6044847d9b29f9d08ce7afc140a2cada5b4b5f532bbd6440ba48c1",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1a_256.hash"
+    },
+    {
+      "name": "hyperswap_1a_256.onnx",
+      "size": 402742682,
+      "digest": "sha256:c0e98a8a03a238f461ed3d2570e426b49f46745ee400854a60dceeb70c246add",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1a_256.onnx"
+    },
+    {
+      "name": "hyperswap_1b_256.hash",
+      "size": 8,
+      "digest": "sha256:62747589e4833db4d9f733185b90d08cef6baf7ed369b7a5d488d4bedce15514",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1b_256.hash"
+    },
+    {
+      "name": "hyperswap_1b_256.onnx",
+      "size": 402742682,
+      "digest": "sha256:5124031789c42f71b9558fb71954ef7aedb6da7ed9fac79293e23c61a792a73e",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1b_256.onnx"
+    },
+    {
+      "name": "hyperswap_1c_256.hash",
+      "size": 8,
+      "digest": "sha256:f499646be3fc50add42578c4cb6a550e399b431675f340f74f3aae33e24928c7",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1c_256.hash"
+    },
+    {
+      "name": "hyperswap_1c_256.onnx",
+      "size": 402742682,
+      "digest": "sha256:5528c2d76fe9986c99d829278987ef9f3a630cb606db7628d02b57b330f406a5",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1c_256.onnx"
+    },
+    {
+      "name": "nsfw_1.hash",
+      "size": 8,
+      "digest": "sha256:48c61a15ffcda1ae9e6d4c790224072c8e5648d4ba2f767cf4cfe0be7e282853",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_1.hash"
+    },
+    {
+      "name": "nsfw_1.onnx",
+      "size": 80414194,
+      "digest": "sha256:3debfd72763bc931dd308f57d1e9299ae13bb309d14ddbdc17ce8f1fd42f96af",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_1.onnx"
+    },
+    {
+      "name": "nsfw_2.hash",
+      "size": 8,
+      "digest": "sha256:64cbc0c1a4d72e181fae364281b6d2130be3b87d5784909c5a29adf436f09a01",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_2.hash"
+    },
+    {
+      "name": "nsfw_2.onnx",
+      "size": 22489928,
+      "digest": "sha256:5aae1806ce44e3c27fab0a7d44eed581dd25ca71a4387ff809a191c98239c1be",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_2.onnx"
+    },
+    {
+      "name": "nsfw_3.hash",
+      "size": 8,
+      "digest": "sha256:b15c591d8177511959174a0c6761827e3bf9c0aa1d63aaa79645d9fc9a4e774b",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_3.hash"
+    },
+    {
+      "name": "nsfw_3.onnx",
+      "size": 358188033,
+      "digest": "sha256:778139fb930240ac39812a1480295bfc5dc2cec8a8e46ee6b453481d600c0fa2",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_3.onnx"
+    },
+    {
+      "name": "ultra_sharp_2_x4.hash",
+      "size": 8,
+      "digest": "sha256:9738b46f8790e5878b3e92a47898562121b326977d3ce5694a7050d3868032b7",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/ultra_sharp_2_x4.hash"
+    },
+    {
+      "name": "ultra_sharp_2_x4.onnx",
+      "size": 51800517,
+      "digest": "sha256:6c0201e3403745f39a9aa5273c50ed084cf6c4af5a71a4654c30252cf19bf0a5",
+      "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/ultra_sharp_2_x4.onnx"
+    }
+  ]
+}

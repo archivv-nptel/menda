@@ -1,0 +1,194 @@
+[
+  {
+    "name": "nsfw_1.hash",
+    "size": 8,
+    "digest": "sha256:48c61a15ffcda1ae9e6d4c790224072c8e5648d4ba2f767cf4cfe0be7e282853",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_1.hash",
+    "verified_sha256": "48c61a15ffcda1ae9e6d4c790224072c8e5648d4ba2f767cf4cfe0be7e282853",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "nsfw_1.onnx",
+    "size": 80414194,
+    "digest": "sha256:3debfd72763bc931dd308f57d1e9299ae13bb309d14ddbdc17ce8f1fd42f96af",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_1.onnx",
+    "verified_sha256": "3debfd72763bc931dd308f57d1e9299ae13bb309d14ddbdc17ce8f1fd42f96af",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "nsfw_2.hash",
+    "size": 8,
+    "digest": "sha256:64cbc0c1a4d72e181fae364281b6d2130be3b87d5784909c5a29adf436f09a01",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_2.hash",
+    "verified_sha256": "64cbc0c1a4d72e181fae364281b6d2130be3b87d5784909c5a29adf436f09a01",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "nsfw_2.onnx",
+    "size": 22489928,
+    "digest": "sha256:5aae1806ce44e3c27fab0a7d44eed581dd25ca71a4387ff809a191c98239c1be",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_2.onnx",
+    "verified_sha256": "5aae1806ce44e3c27fab0a7d44eed581dd25ca71a4387ff809a191c98239c1be",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "nsfw_3.hash",
+    "size": 8,
+    "digest": "sha256:b15c591d8177511959174a0c6761827e3bf9c0aa1d63aaa79645d9fc9a4e774b",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_3.hash",
+    "verified_sha256": "b15c591d8177511959174a0c6761827e3bf9c0aa1d63aaa79645d9fc9a4e774b",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "nsfw_3.onnx",
+    "size": 358188033,
+    "digest": "sha256:778139fb930240ac39812a1480295bfc5dc2cec8a8e46ee6b453481d600c0fa2",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/nsfw_3.onnx",
+    "verified_sha256": "778139fb930240ac39812a1480295bfc5dc2cec8a8e46ee6b453481d600c0fa2",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "hyperswap_1c_256.hash",
+    "size": 8,
+    "digest": "sha256:f499646be3fc50add42578c4cb6a550e399b431675f340f74f3aae33e24928c7",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1c_256.hash",
+    "verified_sha256": "f499646be3fc50add42578c4cb6a550e399b431675f340f74f3aae33e24928c7",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "hyperswap_1c_256.onnx",
+    "size": 402742682,
+    "digest": "sha256:5528c2d76fe9986c99d829278987ef9f3a630cb606db7628d02b57b330f406a5",
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.3.0/hyperswap_1c_256.onnx",
+    "verified_sha256": "5528c2d76fe9986c99d829278987ef9f3a630cb606db7628d02b57b330f406a5",
+    "publisher_verification": "SHA256 + CRC32"
+  },
+  {
+    "name": "fairface.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/fairface.hash",
+    "verified_sha256": "e232c933114a6c9ce446195e4a96bf1c3327dd31c13165849cd00f9f19a2ea62",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "fairface.onnx",
+    "size": 85170772,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/fairface.onnx",
+    "verified_sha256": "b176b1e4b0739496e7943af7ba4ff306271fecf837bca5ec5d9a48201959db37",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "scrfd_2.5g.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/scrfd_2.5g.hash",
+    "verified_sha256": "7f2c1e82056b99590e751f06e7f54ee0535d4a0e8717bab08eaf7babddc546ea",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "scrfd_2.5g.onnx",
+    "size": 3295067,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/scrfd_2.5g.onnx",
+    "verified_sha256": "2c07342347cef21a619c49dd5664fb8c09570ae9eda5bff3e385c11eafc45ada",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "2dfan4.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/2dfan4.hash",
+    "verified_sha256": "e6a6ef99b10b9fdb790c790879ca201f7afbe52560e4379248922324a9d503e8",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "2dfan4.onnx",
+    "size": 97904803,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/2dfan4.onnx",
+    "verified_sha256": "678c6fa539d52335a31c980feefdf4a6e02d781d83dce00af8a894f114557285",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "fan_68_5.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/fan_68_5.hash",
+    "verified_sha256": "092d902410959b3ce01294d7c1ad157f1c602e3918238117e7ef87157be9534e",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "fan_68_5.onnx",
+    "size": 944321,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/fan_68_5.onnx",
+    "verified_sha256": "ea05f7d9d014ae1d9cdc6e9c72643d8f00d198b5db3fdd384148ddff499a613e",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "bisenet_resnet_34.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/bisenet_resnet_34.hash",
+    "verified_sha256": "bfca5e43ca55110701ab691d864cacfddccad324dc42043aea8c001a949ce1f8",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "bisenet_resnet_34.onnx",
+    "size": 93632546,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/bisenet_resnet_34.onnx",
+    "verified_sha256": "4a0b8c958a3c938913bd06a8365dbb3c8761afba6ecbf0d14b3b1f77eb230c96",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "arcface_w600k_r50.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/arcface_w600k_r50.hash",
+    "verified_sha256": "e3a6d709939a81fe09e71c7d36f96d54a0deede904e31a38c191a1904e808371",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "arcface_w600k_r50.onnx",
+    "size": 174388474,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/arcface_w600k_r50.onnx",
+    "verified_sha256": "f1f79dc3b0b79a69f94799af1fffebff09fbd78fd96a275fd8f0cbbea23270d1",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "kim_vocal_2.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/kim_vocal_2.hash",
+    "verified_sha256": "fcd81ca30adf430b697fe58d60183031173c8ab0ca82efef308d652b1afb4197",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "kim_vocal_2.onnx",
+    "size": 66766794,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.0.0/kim_vocal_2.onnx",
+    "verified_sha256": "fbde1fd7d35a6b1785add2225ce03255a01ccef6c8a5fb7b2ccd4e0c1e9097f7",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "xseg_1.hash",
+    "size": 8,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.1.0/xseg_1.hash",
+    "verified_sha256": "da3648ccecaa79f3be5ca0e1c3713f775504dd5c5dff716c095925132c02b08e",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  },
+  {
+    "name": "xseg_1.onnx",
+    "size": 70324286,
+    "digest": null,
+    "browser_download_url": "https://github.com/facefusion/facefusion-assets/releases/download/models-3.1.0/xseg_1.onnx",
+    "verified_sha256": "c4d1498b8a03b5fe2a3a5d2ef2a0402ab03bd51edaf5b2d8d5fb764702a97dd3",
+    "publisher_verification": "publisher exact bytes and CRC32 (older release no SHA256 metadata)"
+  }
+]

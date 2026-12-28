@@ -1,0 +1,10 @@
+{
+  "model": "hyperswap_1c_256",
+  "release": "FaceFusion models-3.3.0",
+  "source_revision": "816ece1dace81bb70ba670e35f5cc997dfb490a0",
+  "model_bytes": 402742682,
+  "model_sha": "5528c2d76fe9986c99d829278987ef9f3a630cb606db7628d02b57b330f406a5",
+  "assets_total_bytes": 1456261996,
+  "runtime": "publisher FaceFusion CLI, CPUExecutionProvider, 4 execution threads, full safety analyser and other official dependencies retained",
+  "license": "ResearchRAIL (publisher source metadata); research benchmark only"
+}

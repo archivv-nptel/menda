@@ -1,0 +1,202 @@
+[
+  {
+    "case": "H01",
+    "scenario": "static editorial portrait baseline",
+    "reference": "inputs/woman-b.png",
+    "reference_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "reference_original": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "target": "inputs/H01.mp4",
+    "target_sha256": "f9c10ab1b033a12f624f1598e8739f05a7eb1580d68196a9ec34988276a27f6d",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "static",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H02",
+    "scenario": "moving-camera zoom in/out",
+    "reference": "inputs/man-b.png",
+    "reference_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "reference_original": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "target": "inputs/H02.mp4",
+    "target_sha256": "dd2b71446df2a952d3950dcaca652a110d3ab881caf3613f662828bf149a81cf",
+    "target_original": "../genfirst-benchmark/results/eit-b/P17.png",
+    "target_original_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "zoom",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H03",
+    "scenario": "horizontal motion and face translation",
+    "reference": "inputs/woman-b.png",
+    "reference_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "reference_original": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "target": "inputs/H03.mp4",
+    "target_sha256": "c675da269510b1e01c38573cf2c6f275c165799dd3394887528eb5e478be1b3b",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "pan",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H04",
+    "scenario": "camera roll plus changing placement",
+    "reference": "inputs/man-b.png",
+    "reference_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "reference_original": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "target": "inputs/H04.mp4",
+    "target_sha256": "6f8e64ccaebeb6603035666661d1c7716432f80a5cccbaca4bdb4d3940e3eefa",
+    "target_original": "../genfirst-benchmark/results/eit-b/P17.png",
+    "target_original_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "roll",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H05",
+    "scenario": "low lighting changing exposure",
+    "reference": "inputs/woman-b.png",
+    "reference_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "reference_original": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "target": "inputs/H05.mp4",
+    "target_sha256": "1d9964ef42998fb9d028a0f0acd1353071f52058c28b760af94f0530d42514d3",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "dark",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H06",
+    "scenario": "hard alternating light, blur",
+    "reference": "inputs/man-b.png",
+    "reference_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "reference_original": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "target": "inputs/H06.mp4",
+    "target_sha256": "129bbaa40895af41a681e3538bc6b656b2883803b8154dd0d58210af9238335f",
+    "target_original": "../genfirst-benchmark/results/eit-b/P17.png",
+    "target_original_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "lighting",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H07",
+    "scenario": "partial face occlusion by moving foreground strip",
+    "reference": "inputs/woman-b.png",
+    "reference_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "reference_original": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "target": "inputs/H07.mp4",
+    "target_sha256": "87fff976e1508c7df33777cf370ebde7f21c9c753f84d93c1322a16248c00c2d",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "occlusion",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H08",
+    "scenario": "two synthetic adult faces, largest selected",
+    "reference": "inputs/man-b.png",
+    "reference_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "reference_original": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "target": "inputs/H08.mp4",
+    "target_sha256": "b1e6afd6075e3028879054add98d3b065a0f3d7ced6bcb74342c1954f4a29b0c",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "two",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H09",
+    "scenario": "face partially clipped by frame edge",
+    "reference": "inputs/woman-b.png",
+    "reference_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "reference_original": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "target": "inputs/H09.mp4",
+    "target_sha256": "d1856dc461e319535168f4a3d240da86b57474fe56c3026c06b268608e2951df",
+    "target_original": "../genfirst-benchmark/results/eit-a/P04.png",
+    "target_original_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "edge",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  },
+  {
+    "case": "H10",
+    "scenario": "low resolution/noise/compression stress",
+    "reference": "inputs/man-b.png",
+    "reference_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "reference_original": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "target": "inputs/H10.mp4",
+    "target_sha256": "ee3bcdd2451667477c417c5b6f02cae1d2b2acc736a31a5d2968b6637231f443",
+    "target_original": "../genfirst-benchmark/results/eit-b/P17.png",
+    "target_original_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "frames": 24,
+    "fps": 12,
+    "duration_seconds": 2.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "controlled_transform": "degrade",
+    "identity": "entirely synthetic adult images generated in previous benchmark; no real person; camera/lighting/occlusion transformations are controlled conventional media processing, not new generative video"
+  }
+]
