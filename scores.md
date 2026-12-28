@@ -212,3 +212,26 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 
 ### SiT 256 80-epoch: complete 20/20 class labels
 - Actual 20 unique native 256×256 PNGs; total 899.2086s (~14m59s), median45.0316s, range31.9813–60.6479s, peak2073.19MiB. Recognizable broad objects/animal classes across most examples, 256px softness/fine species limits; shared fixed seed repeats some indoor backdrop compositions. No text conditioning or text-adherence score. These are local manual observations, not official ImageNet classifier accuracy.
+- **SiT-256 480ep / S01 (red fox):** fox in snow facing camera over shoulder, recognizable red fur and bushy tail. Clearer facial class cue than 80ep; tiny pseudo-watermark top border. Strict official EMA298 CRC records, BF16 compact 1,366,654,587B SHA25d37cc72c5c0f5b57fa9b3a4a1f28a5a80deddf0c54a32486580276f9a67f15; same matched 256 VAE and parameters, Euler50 CFG1.5.
+- **SiT-256 480ep / S02 (tabby):** striped gray tabby sitting indoors, clearer eyes and fur markings than 80ep; recognizable.
+- **SiT-256 480ep / S03 (golden retriever):** recognizably golden long-haired dog from the side/back; face hidden, breed cue mostly coat.
+- **SiT-256 480ep / S04 (giant panda):** two recognizable black-white pandas climbing tree; clear class.
+- **SiT-256 480ep / S05 (balloon):** multiple colorful hot-air balloon envelopes, recognizable even folded foreground.
+- **SiT-256 480ep / S06 (candle):** two blue candles, one clearly illuminated flame, pseudo-watermark fragments.
+- **SiT-256 480ep / S07 (castle):** believable weathered stone fortress with battlements, gray cloudy sky.
+- **SiT-256 480ep / S08 (folding chair):** two blue folding chairs, recognizable though pseudo-writing across seats.
+- **SiT-256 480ep / S09 (mountain bike):** multiple cyclists and bikes in rocky snowy outdoor scene, recognizable; small foreground details soft.
+- **SiT-256 480ep / S10 (pirate):** historic wooden sailing ship with masts and rigging; matches ImageNet pirate-ship class.
+- **SiT-256 480ep / S11 (Granny Smith):** green apples recognizable, strong shape/color, fake watermark across apples.
+- **SiT-256 480ep / S12 (banana):** speckled bananas on plate, recognizable form but nearly monochrome.
+- **SiT-256 480ep / S13 (cock):** clear rooster, red comb, plumage and recognizable profile.
+- **SiT-256 480ep / S14 (indigo bunting):** blue bird perched among leaves, recognizable broad class; exact species unclear at 256px.
+- **SiT-256 480ep / S15 (kite):** bird of prey flying with outstretched wings, recognizable broad class; exact species uncertain.
+- **SiT-256 480ep / S16 (bullfrog):** recognizable frog close-up with plausible mottled skin.
+- **SiT-256 480ep / S17 (African chameleon):** green lizard on branch, plausible chameleon shape, precise species unverified.
+- **SiT-256 480ep / S18 (rock python):** coiled gray patterned snake on rocks, recognizably python-like; exact species uncertain.
+- **SiT-256 480ep / S19 (wolf spider):** brown spider on light surface; exact species unclear.
+- **SiT-256 480ep / S20 (macaw):** blue/yellow macaw-like plumage; head buried/cropped, weaker class confirmation.
+
+### SiT 256 480-epoch: complete 20/20 class labels
+- All originals native 256px, 824.9281s total (13m45s), median40.4669s range32.8993–58.1660s, peak2059.80MiB. More clearly rendered fox and cat facial cues than 80ep, yet some classes exhibit pseudo-watermarks or hidden faces. No official classifier or text-adherence score; same fixed labels and local Euler50 protocol.

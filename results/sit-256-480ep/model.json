@@ -1,0 +1,25 @@
+{
+  "tag": "sit-256-480ep",
+  "model": "SiT-XL/1",
+  "checkpoint": "weights/sit-256-480ep-bf16.pt",
+  "vae": "weights/e2e-f16d32.pt",
+  "stats": "weights/e2e-f16d32-latents-stats.pt",
+  "condition": "ImageNet class ID; NOT text",
+  "steps": 50,
+  "cfg": 1.5,
+  "guidance_interval": [
+    0.2,
+    0.7
+  ],
+  "sampler": "ode",
+  "seed": 42,
+  "resolution": 256,
+  "precision": "BF16 prior and CPU autocast; FP64 sampler update",
+  "device": "CPU",
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "load_seconds": 1.555941323999832,
+  "prior_params": 683279392,
+  "prior_buffers": 0,
+  "vae_params": 69836067
+}

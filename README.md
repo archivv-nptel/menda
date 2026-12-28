@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T08:35:55.263706+00:00 UTC.
+Updated 2026-12-28T08:54:28.761596+00:00 UTC.
 
 ## Method
 
@@ -21,6 +21,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
 | eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
 | eit-shared-vlm-nll | 22 | 5207.89 | 213.47 | 4044.7 |
+| sit-256-480ep | 20 | 824.93 | 40.47 | 2059.8 |
 | sit-256-80ep | 20 | 899.21 | 45.03 | 2073.2 |
 
 ## Planned coverage (actual completed / expected)
@@ -32,7 +33,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-siglip | text | 512 | 50/50 | complete |
 | eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
 | sit-256-80ep | class_id | 256 | 20/20 | complete |
-| sit-256-480ep | class_id | 256 | 0/20 | pending |
+| sit-256-480ep | class_id | 256 | 20/20 | complete |
 | sit-256-800ep | class_id | 256 | 0/20 | pending |
 | sit-512-80ep | class_id | 512 | 0/20 | pending |
 | sit-512-400ep | class_id | 512 | 0/20 | pending |
@@ -42,7 +43,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sefi-2b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
 | sefi-2b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
 
-Planned coverage: 190/370. Total verified originals (including supplemental): 192.
+Planned coverage: 210/370. Total verified originals (including supplemental): 212.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
@@ -1398,6 +1399,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class red fox recognizable.
 
+- **sit-256-480ep** — 53.53 seconds, seed 42, 50 steps, 100,580 bytes, SHA-256 `65b78a5d2494b6feaa7a428d9b26dad86ab11c5e9d6d84d192b6a3423a9931a8`. [Original PNG](results/sit-256-480ep/S01.png).
+![S01 sit-256-480ep](results/sit-256-480ep/S01.png)
+
+**Visual assessment:** fox in snow facing camera over shoulder, recognizable red fur and bushy tail. Clearer facial class cue than 80ep; tiny pseudo-watermark top border. Strict official EMA298 CRC records, BF16 compact 1,366,654,587B SHA25d37cc72c5c0f5b57fa9b3a4a1f28a5a80deddf0c54a32486580276f9a67f15; same matched 256 VAE and parameters, Euler50 CFG1.5.
+
+
 - **sit-256-80ep** — 50.19 seconds, seed 42, 50 steps, 99,950 bytes, SHA-256 `d2e99763d95abda36946b1277552429f293e50b4d3224ce42d94e7b383569770`. [Original PNG](results/sit-256-80ep/S01.png).
 ![S01 sit-256-80ep](results/sit-256-80ep/S01.png)
 
@@ -1409,6 +1416,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 281: tabby
 
 **Inspect:** Class tabby recognizable.
+
+- **sit-256-480ep** — 44.04 seconds, seed 42, 50 steps, 113,454 bytes, SHA-256 `f9e1d9d1cf1fa46e112561fc2b356eb509355a69fd3ed51925d7b20260085a0e`. [Original PNG](results/sit-256-480ep/S02.png).
+![S02 sit-256-480ep](results/sit-256-480ep/S02.png)
+
+**Visual assessment:** striped gray tabby sitting indoors, clearer eyes and fur markings than 80ep; recognizable.
+
 
 - **sit-256-80ep** — 60.65 seconds, seed 42, 50 steps, 108,678 bytes, SHA-256 `a82d792c146010876d778ad65adf6447dba99bda24da4f24cf2c85f7c3ce9b92`. [Original PNG](results/sit-256-80ep/S02.png).
 ![S02 sit-256-80ep](results/sit-256-80ep/S02.png)
@@ -1422,6 +1435,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class golden retriever recognizable.
 
+- **sit-256-480ep** — 44.47 seconds, seed 42, 50 steps, 102,708 bytes, SHA-256 `06084a5eb999b81af19c0b7caf4fbad37fa2ce0e4b7fd9817dc9e2f2dd969f37`. [Original PNG](results/sit-256-480ep/S03.png).
+![S03 sit-256-480ep](results/sit-256-480ep/S03.png)
+
+**Visual assessment:** recognizably golden long-haired dog from the side/back; face hidden, breed cue mostly coat.
+
+
 - **sit-256-80ep** — 44.48 seconds, seed 42, 50 steps, 97,670 bytes, SHA-256 `8b69c55259bf025d234a005f56a727f26e08858a83afa1c5dd09a7405093f93e`. [Original PNG](results/sit-256-80ep/S03.png).
 ![S03 sit-256-80ep](results/sit-256-80ep/S03.png)
 
@@ -1433,6 +1452,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 388: giant panda
 
 **Inspect:** Class giant panda recognizable.
+
+- **sit-256-480ep** — 37.57 seconds, seed 42, 50 steps, 132,988 bytes, SHA-256 `21de3dfa96b4d92f58f9487294cfea8596f9e9c0861b94698fed73d09244756b`. [Original PNG](results/sit-256-480ep/S04.png).
+![S04 sit-256-480ep](results/sit-256-480ep/S04.png)
+
+**Visual assessment:** two recognizable black-white pandas climbing tree; clear class.
+
 
 - **sit-256-80ep** — 48.05 seconds, seed 42, 50 steps, 125,214 bytes, SHA-256 `5e35aca75f83da9db3b90e8a41f275b5820936c122830221a782fc3364ea8098`. [Original PNG](results/sit-256-80ep/S04.png).
 ![S04 sit-256-80ep](results/sit-256-80ep/S04.png)
@@ -1446,6 +1471,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class balloon recognizable.
 
+- **sit-256-480ep** — 38.32 seconds, seed 42, 50 steps, 91,242 bytes, SHA-256 `367a71e65ac0188b726cc7d88634194ba1faaffb977c931118653192e12ea35d`. [Original PNG](results/sit-256-480ep/S05.png).
+![S05 sit-256-480ep](results/sit-256-480ep/S05.png)
+
+**Visual assessment:** multiple colorful hot-air balloon envelopes, recognizable even folded foreground.
+
+
 - **sit-256-80ep** — 53.05 seconds, seed 42, 50 steps, 89,974 bytes, SHA-256 `4117e898062143654c856126d22c15092cfa886ab6af660cf7ab8a60c6ecd7a2`. [Original PNG](results/sit-256-80ep/S05.png).
 ![S05 sit-256-80ep](results/sit-256-80ep/S05.png)
 
@@ -1457,6 +1488,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 470: candle
 
 **Inspect:** Class candle recognizable.
+
+- **sit-256-480ep** — 43.74 seconds, seed 42, 50 steps, 71,695 bytes, SHA-256 `0662820e657db020fa16139a568fb2520ee5a235777ad52bd810a63887b64cd8`. [Original PNG](results/sit-256-480ep/S06.png).
+![S06 sit-256-480ep](results/sit-256-480ep/S06.png)
+
+**Visual assessment:** two blue candles, one clearly illuminated flame, pseudo-watermark fragments.
+
 
 - **sit-256-80ep** — 37.58 seconds, seed 42, 50 steps, 73,360 bytes, SHA-256 `3a745e6b1f77206a1e8cd1eee87c47953649919f55bf5bec38f27552f5a4e518`. [Original PNG](results/sit-256-80ep/S06.png).
 ![S06 sit-256-80ep](results/sit-256-80ep/S06.png)
@@ -1470,6 +1507,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class castle recognizable.
 
+- **sit-256-480ep** — 41.04 seconds, seed 42, 50 steps, 127,777 bytes, SHA-256 `3fc851841b2530cf1a16f0872c04301fd4fe9e0a066858fa12e68389e3980cb0`. [Original PNG](results/sit-256-480ep/S07.png).
+![S07 sit-256-480ep](results/sit-256-480ep/S07.png)
+
+**Visual assessment:** believable weathered stone fortress with battlements, gray cloudy sky.
+
+
 - **sit-256-80ep** — 47.51 seconds, seed 42, 50 steps, 127,929 bytes, SHA-256 `4139bd2039dafba93efb1a1b7d1c79485326ca004482bfc71b96b7d83520b728`. [Original PNG](results/sit-256-80ep/S07.png).
 ![S07 sit-256-80ep](results/sit-256-80ep/S07.png)
 
@@ -1481,6 +1524,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 559: folding chair
 
 **Inspect:** Class folding chair recognizable.
+
+- **sit-256-480ep** — 34.32 seconds, seed 42, 50 steps, 79,323 bytes, SHA-256 `efffa24adcb060f3a2c667f1190212dfcfb88723eef2e2eb751c0cfcb413b908`. [Original PNG](results/sit-256-480ep/S08.png).
+![S08 sit-256-480ep](results/sit-256-480ep/S08.png)
+
+**Visual assessment:** two blue folding chairs, recognizable though pseudo-writing across seats.
+
 
 - **sit-256-80ep** — 50.29 seconds, seed 42, 50 steps, 82,058 bytes, SHA-256 `1598e0c32bfa85e67732148ee19fb1fd75ce7db2d08a754c79998c0820ea860e`. [Original PNG](results/sit-256-80ep/S08.png).
 ![S08 sit-256-80ep](results/sit-256-80ep/S08.png)
@@ -1494,6 +1543,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class mountain bike recognizable.
 
+- **sit-256-480ep** — 32.90 seconds, seed 42, 50 steps, 125,529 bytes, SHA-256 `b4d1908d07fd7f93024fd5f5909f33b0737bf398e6e94dbb17984c6427f27538`. [Original PNG](results/sit-256-480ep/S09.png).
+![S09 sit-256-480ep](results/sit-256-480ep/S09.png)
+
+**Visual assessment:** multiple cyclists and bikes in rocky snowy outdoor scene, recognizable; small foreground details soft.
+
+
 - **sit-256-80ep** — 55.34 seconds, seed 42, 50 steps, 120,185 bytes, SHA-256 `9869cf35ff42b41110a5b75d4ff47532b5b60e6937ab5858bcf4cfd1ce372fbc`. [Original PNG](results/sit-256-80ep/S09.png).
 ![S09 sit-256-80ep](results/sit-256-80ep/S09.png)
 
@@ -1505,6 +1560,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 724: pirate
 
 **Inspect:** Class pirate recognizable.
+
+- **sit-256-480ep** — 38.25 seconds, seed 42, 50 steps, 95,608 bytes, SHA-256 `25bf3f8c2f55ecb0f634b23fd8a64446ef26e965106f62a5cf18f6de0095a829`. [Original PNG](results/sit-256-480ep/S10.png).
+![S10 sit-256-480ep](results/sit-256-480ep/S10.png)
+
+**Visual assessment:** historic wooden sailing ship with masts and rigging; matches ImageNet pirate-ship class.
+
 
 - **sit-256-80ep** — 31.98 seconds, seed 42, 50 steps, 95,960 bytes, SHA-256 `9d7b6ed7489c8bd3b1c8f37053c7d9e5ca4c6cfbf4ff7abbc9b871c2b4f9e0fe`. [Original PNG](results/sit-256-80ep/S10.png).
 ![S10 sit-256-80ep](results/sit-256-80ep/S10.png)
@@ -1518,6 +1579,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class Granny Smith recognizable.
 
+- **sit-256-480ep** — 37.47 seconds, seed 42, 50 steps, 73,098 bytes, SHA-256 `fc0b761c196ff1c590ccb2a2235d0397cd5b787cee868ec0ab6d7878a99e0c6c`. [Original PNG](results/sit-256-480ep/S11.png).
+![S11 sit-256-480ep](results/sit-256-480ep/S11.png)
+
+**Visual assessment:** green apples recognizable, strong shape/color, fake watermark across apples.
+
+
 - **sit-256-80ep** — 42.06 seconds, seed 42, 50 steps, 79,431 bytes, SHA-256 `d00b7b498210e83ee99dd01488687c69720d9f9490990c29f093808c170ce108`. [Original PNG](results/sit-256-80ep/S11.png).
 ![S11 sit-256-80ep](results/sit-256-80ep/S11.png)
 
@@ -1529,6 +1596,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 954: banana
 
 **Inspect:** Class banana recognizable.
+
+- **sit-256-480ep** — 42.38 seconds, seed 42, 50 steps, 82,360 bytes, SHA-256 `1112a7e2cb9150d8bb66dfb95225e169e835a03c715b8cb98901c1772409e7a9`. [Original PNG](results/sit-256-480ep/S12.png).
+![S12 sit-256-480ep](results/sit-256-480ep/S12.png)
+
+**Visual assessment:** speckled bananas on plate, recognizable form but nearly monochrome.
+
 
 - **sit-256-80ep** — 33.97 seconds, seed 42, 50 steps, 90,351 bytes, SHA-256 `ad1cd123787abd3fe6495f2c3af97ff8922c24abdbc23c87a15940481e18d3d6`. [Original PNG](results/sit-256-80ep/S12.png).
 ![S12 sit-256-80ep](results/sit-256-80ep/S12.png)
@@ -1542,6 +1615,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class cock recognizable.
 
+- **sit-256-480ep** — 33.49 seconds, seed 42, 50 steps, 120,936 bytes, SHA-256 `34b64a8849528432e4c510371be44aa8ae5d5428f11ca81c6efd80350e026109`. [Original PNG](results/sit-256-480ep/S13.png).
+![S13 sit-256-480ep](results/sit-256-480ep/S13.png)
+
+**Visual assessment:** clear rooster, red comb, plumage and recognizable profile.
+
+
 - **sit-256-80ep** — 43.31 seconds, seed 42, 50 steps, 119,061 bytes, SHA-256 `98db692947db6baa3aaf94eb334f15a2a840d0e254207d823b97f6723969d3be`. [Original PNG](results/sit-256-80ep/S13.png).
 ![S13 sit-256-80ep](results/sit-256-80ep/S13.png)
 
@@ -1553,6 +1632,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 14: indigo bunting
 
 **Inspect:** Class indigo bunting recognizable.
+
+- **sit-256-480ep** — 39.90 seconds, seed 42, 50 steps, 103,776 bytes, SHA-256 `1d66788cf0265fb2738bb11b33abf0d7121970f7bbd61021ce59c1e078ec43ea`. [Original PNG](results/sit-256-480ep/S14.png).
+![S14 sit-256-480ep](results/sit-256-480ep/S14.png)
+
+**Visual assessment:** blue bird perched among leaves, recognizable broad class; exact species unclear at 256px.
+
 
 - **sit-256-80ep** — 35.58 seconds, seed 42, 50 steps, 106,027 bytes, SHA-256 `360d3402f9d0eba8ce9db907eadda4d6ea7117a552e63a449541ed4c6d06b710`. [Original PNG](results/sit-256-80ep/S14.png).
 ![S14 sit-256-80ep](results/sit-256-80ep/S14.png)
@@ -1566,6 +1651,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class kite recognizable.
 
+- **sit-256-480ep** — 42.57 seconds, seed 42, 50 steps, 67,382 bytes, SHA-256 `c4a490287139038883eb134885c60e02141e1d9ea9b5113e772a9e2dba66b119`. [Original PNG](results/sit-256-480ep/S15.png).
+![S15 sit-256-480ep](results/sit-256-480ep/S15.png)
+
+**Visual assessment:** bird of prey flying with outstretched wings, recognizable broad class; exact species uncertain.
+
+
 - **sit-256-80ep** — 45.11 seconds, seed 42, 50 steps, 72,464 bytes, SHA-256 `6900c9af02a8ba3beb01bc49368ef7bc911ff54a6ce970da0a05507f5d13c854`. [Original PNG](results/sit-256-80ep/S15.png).
 ![S15 sit-256-80ep](results/sit-256-80ep/S15.png)
 
@@ -1577,6 +1668,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 30: bullfrog
 
 **Inspect:** Class bullfrog recognizable.
+
+- **sit-256-480ep** — 58.17 seconds, seed 42, 50 steps, 116,084 bytes, SHA-256 `6976d42333c44b7e8f0a85e3cfc353b02f4b7e315260a7e7844d725427f96207`. [Original PNG](results/sit-256-480ep/S16.png).
+![S16 sit-256-480ep](results/sit-256-480ep/S16.png)
+
+**Visual assessment:** recognizable frog close-up with plausible mottled skin.
+
 
 - **sit-256-80ep** — 44.95 seconds, seed 42, 50 steps, 123,844 bytes, SHA-256 `b0c166209fff8508252ea733e37b4616421988ace6126a9c688cd0be8635580d`. [Original PNG](results/sit-256-80ep/S16.png).
 ![S16 sit-256-80ep](results/sit-256-80ep/S16.png)
@@ -1590,6 +1687,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class African chameleon recognizable.
 
+- **sit-256-480ep** — 48.52 seconds, seed 42, 50 steps, 111,922 bytes, SHA-256 `dd5b0b4df8a653b1b5463bc2d125dd3f4815c3b8d827b353f57be5dcedb8d44c`. [Original PNG](results/sit-256-480ep/S17.png).
+![S17 sit-256-480ep](results/sit-256-480ep/S17.png)
+
+**Visual assessment:** green lizard on branch, plausible chameleon shape, precise species unverified.
+
+
 - **sit-256-80ep** — 51.00 seconds, seed 42, 50 steps, 99,051 bytes, SHA-256 `3399bd1f0d1a08b6df459afba80d8b9d260e9a68a8e09fc113f9ad75ba8b6d53`. [Original PNG](results/sit-256-80ep/S17.png).
 ![S17 sit-256-80ep](results/sit-256-80ep/S17.png)
 
@@ -1601,6 +1704,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 62: rock python
 
 **Inspect:** Class rock python recognizable.
+
+- **sit-256-480ep** — 35.23 seconds, seed 42, 50 steps, 146,026 bytes, SHA-256 `93e4874c081346460a6cfcc8fcde57ee73e536032547b5df29d6ddef85a3b550`. [Original PNG](results/sit-256-480ep/S18.png).
+![S18 sit-256-480ep](results/sit-256-480ep/S18.png)
+
+**Visual assessment:** coiled gray patterned snake on rocks, recognizably python-like; exact species uncertain.
+
 
 - **sit-256-80ep** — 52.65 seconds, seed 42, 50 steps, 131,221 bytes, SHA-256 `66cd5afe467db3b02180e747fa0833753feebbb87b73982659940fe63e95488c`. [Original PNG](results/sit-256-80ep/S18.png).
 ![S18 sit-256-80ep](results/sit-256-80ep/S18.png)
@@ -1614,6 +1723,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 
 **Inspect:** Class wolf spider recognizable.
 
+- **sit-256-480ep** — 37.63 seconds, seed 42, 50 steps, 97,344 bytes, SHA-256 `f54b671094658928dcaf34e45c563f60ea358b63fc16fbd2a82d4097beae54bc`. [Original PNG](results/sit-256-480ep/S19.png).
+![S19 sit-256-480ep](results/sit-256-480ep/S19.png)
+
+**Visual assessment:** brown spider on light surface; exact species unclear.
+
+
 - **sit-256-80ep** — 37.22 seconds, seed 42, 50 steps, 95,085 bytes, SHA-256 `77627861bedc14c23f7f0109846eee4832e506b8c6adbcf1b3bc9e3486e2ddc9`. [Original PNG](results/sit-256-80ep/S19.png).
 ![S19 sit-256-80ep](results/sit-256-80ep/S19.png)
 
@@ -1625,6 +1740,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Exact input:** ImageNet class ID 88: macaw
 
 **Inspect:** Class macaw recognizable.
+
+- **sit-256-480ep** — 41.40 seconds, seed 42, 50 steps, 112,524 bytes, SHA-256 `905b7032d65b6b2d4104a45c4e814f047ad29ed8bf79a48a8e1e87eb27eae37a`. [Original PNG](results/sit-256-480ep/S20.png).
+![S20 sit-256-480ep](results/sit-256-480ep/S20.png)
+
+**Visual assessment:** blue/yellow macaw-like plumage; head buried/cropped, weaker class confirmation.
+
 
 - **sit-256-80ep** — 34.26 seconds, seed 42, 50 steps, 111,013 bytes, SHA-256 `99f8a9c97b2b9577eb08bfcaf14036f3ec6907ce1c6a1eefd1fbb5a1f3408434`. [Original PNG](results/sit-256-80ep/S20.png).
 ![S20 sit-256-80ep](results/sit-256-80ep/S20.png)
@@ -2093,3 +2214,26 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 
 ### SiT 256 80-epoch: complete 20/20 class labels
 - Actual 20 unique native 256×256 PNGs; total 899.2086s (~14m59s), median45.0316s, range31.9813–60.6479s, peak2073.19MiB. Recognizable broad objects/animal classes across most examples, 256px softness/fine species limits; shared fixed seed repeats some indoor backdrop compositions. No text conditioning or text-adherence score. These are local manual observations, not official ImageNet classifier accuracy.
+- **SiT-256 480ep / S01 (red fox):** fox in snow facing camera over shoulder, recognizable red fur and bushy tail. Clearer facial class cue than 80ep; tiny pseudo-watermark top border. Strict official EMA298 CRC records, BF16 compact 1,366,654,587B SHA25d37cc72c5c0f5b57fa9b3a4a1f28a5a80deddf0c54a32486580276f9a67f15; same matched 256 VAE and parameters, Euler50 CFG1.5.
+- **SiT-256 480ep / S02 (tabby):** striped gray tabby sitting indoors, clearer eyes and fur markings than 80ep; recognizable.
+- **SiT-256 480ep / S03 (golden retriever):** recognizably golden long-haired dog from the side/back; face hidden, breed cue mostly coat.
+- **SiT-256 480ep / S04 (giant panda):** two recognizable black-white pandas climbing tree; clear class.
+- **SiT-256 480ep / S05 (balloon):** multiple colorful hot-air balloon envelopes, recognizable even folded foreground.
+- **SiT-256 480ep / S06 (candle):** two blue candles, one clearly illuminated flame, pseudo-watermark fragments.
+- **SiT-256 480ep / S07 (castle):** believable weathered stone fortress with battlements, gray cloudy sky.
+- **SiT-256 480ep / S08 (folding chair):** two blue folding chairs, recognizable though pseudo-writing across seats.
+- **SiT-256 480ep / S09 (mountain bike):** multiple cyclists and bikes in rocky snowy outdoor scene, recognizable; small foreground details soft.
+- **SiT-256 480ep / S10 (pirate):** historic wooden sailing ship with masts and rigging; matches ImageNet pirate-ship class.
+- **SiT-256 480ep / S11 (Granny Smith):** green apples recognizable, strong shape/color, fake watermark across apples.
+- **SiT-256 480ep / S12 (banana):** speckled bananas on plate, recognizable form but nearly monochrome.
+- **SiT-256 480ep / S13 (cock):** clear rooster, red comb, plumage and recognizable profile.
+- **SiT-256 480ep / S14 (indigo bunting):** blue bird perched among leaves, recognizable broad class; exact species unclear at 256px.
+- **SiT-256 480ep / S15 (kite):** bird of prey flying with outstretched wings, recognizable broad class; exact species uncertain.
+- **SiT-256 480ep / S16 (bullfrog):** recognizable frog close-up with plausible mottled skin.
+- **SiT-256 480ep / S17 (African chameleon):** green lizard on branch, plausible chameleon shape, precise species unverified.
+- **SiT-256 480ep / S18 (rock python):** coiled gray patterned snake on rocks, recognizably python-like; exact species uncertain.
+- **SiT-256 480ep / S19 (wolf spider):** brown spider on light surface; exact species unclear.
+- **SiT-256 480ep / S20 (macaw):** blue/yellow macaw-like plumage; head buried/cropped, weaker class confirmation.
+
+### SiT 256 480-epoch: complete 20/20 class labels
+- All originals native 256px, 824.9281s total (13m45s), median40.4669s range32.8993–58.1660s, peak2059.80MiB. More clearly rendered fox and cat facial cues than 80ep, yet some classes exhibit pseudo-watermarks or hidden faces. No official classifier or text-adherence score; same fixed labels and local Euler50 protocol.

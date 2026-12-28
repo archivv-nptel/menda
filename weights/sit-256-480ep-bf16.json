@@ -1,0 +1,12 @@
+{
+  "source": "class-conditional/imagenet256/eit-imagenet256-480ep.pt",
+  "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+  "records_crc_verified": 298,
+  "source_selected_bytes": 2733117568,
+  "dtype": "BF16; nonfloat unchanged",
+  "output_bytes": 1366654587,
+  "sha256": "25d37cc72c5c0f5b57fa9b3a4a1f28a5a80deddf0c54a32486580276f9a67f15",
+  "tensor_counts": {
+    "ema": 683279392
+  }
+}
