@@ -1,6 +1,6 @@
 # Video benchmark: FastFrames-S vs Kandinsky 6.0 Lite
 
-**Interim checkpoint — 10 FastFrames-S originals and one actual reduced-resolution Kandinsky V01 rerun are verified.** FastFrames-S visually wins this one observed pair; nine cases have no verified pair yet. This folder is independent of the image benchmark in the repository root.
+**Interim checkpoint — 10 FastFrames-S originals and two actual reduced-resolution Kandinsky originals are verified.** FastFrames-S visually wins V01; Kandinsky visually wins V02. Eight cases have no verified pair yet. This folder is independent of the image benchmark in the repository root.
 
 ## Matched protocol
 
@@ -53,13 +53,16 @@ Sampled at 0.0, 1.5, 3.0 and 4.9 seconds; this is qualitative visual inspection,
 
 ## Kandinsky 6.0 Lite
 
-The original native-resolution attempts did not complete a clip. A reduced-resolution 352×192, 121-frame, FP16 rerun of V01 was recovered via Quick Save and independently SHA-256 and FFprobe verified. Actual measured generation 402.993 s (includes 6.720 s text encoding), MP4 encoding 0.873 s, combined 403.866 s. The prior 365.3845 s generation log is from a separate unretained attempt; the original file below is from the measured rerun. FastFrames retains the fox through four sampled frames, while Kandinsky loses it after the initial frame; FastFrames wins V01 visually (unequal resolution). V02 was last observed at 28/50 steps in the earlier attempt. No other verified Kandinsky output exists yet.
+The original native-resolution attempts did not complete a clip. A reduced-resolution 352×192, 121-frame, FP16 rerun of V01 was recovered via Quick Save and independently SHA-256 and FFprobe verified. Actual measured generation 402.993 s (includes 6.720 s text encoding), MP4 encoding 0.873 s, combined 403.866 s. The prior 365.3845 s generation log is from a separate unretained attempt; the original file below is from the measured rerun. FastFrames retains the fox through four sampled frames, while Kandinsky loses it after the initial frame; FastFrames wins V01 visually (unequal resolution). V02 was last observed at 28/50 steps in the earlier attempt; a subsequent completed V02 now has an independently verified original at 352×192, 121 frames, 24 FPS, 5.041667 seconds. Generation 401.467s plus file encoding 0.435s = 401.902s. Kandinsky better matches teal sweater and mug lift-to-mouth action, although upper face is cropped; it visually wins the observed V02 pair. Eight other cases are pending.
 
 - [Kandinsky V01 original reduced MP4](kandinsky-6-lite-reduced/V01.mp4)
+- [Kandinsky V02 original reduced MP4](kandinsky-6-lite-reduced/V02.mp4)
 - [Verified output JSONL and hash](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
 - [Observed Kandinsky attempt history and rerun](KANDINSKY_ATTEMPTS.md)
 - [Reduced-resolution T4 feasibility notebook](Kandinsky-Lite-reduced-T4.ipynb)
 
 ![Kandinsky V01 sampled frames](kandinsky-6-lite-reduced/V01-contact.jpg)
 
-See [detailed comparison](COMPARISON.md) for the observed V01 winner; remaining paired rankings require verified outputs. 
+![Kandinsky V02 sampled frames](kandinsky-6-lite-reduced/V02-contact.jpg)
+
+See [detailed comparison](COMPARISON.md) for the observed visual score (1–1); eight paired rankings require verified outputs. 

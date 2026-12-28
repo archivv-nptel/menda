@@ -41,3 +41,12 @@ After the earlier unretained attempt, an interactive reduced-resolution rerun co
 ![Kandinsky original sampled frames](kandinsky-6-lite-reduced/V01-contact.jpg)
 
 Visual comparison: lateral pan and forest/sunrise are recognizable, but fox crops/exits left by 1.5s and is absent at 3 and 4.9s. FastFrames preserves the animal throughout the four sampled frames and has the stronger overall observed prompt adherence. See [per-prompt comparison](COMPARISON.md). No fair speed or native-quality comparison across unequal configurations.
+
+## V02 — independently verified original (16:48 IST)
+
+- [Original V02 MP4](kandinsky-6-lite-reduced/V02.mp4); [cumulative V01–V02 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `55ce0bbf07a1724a0e6f96eec62f54341e537fb117b105629c8cd9a5b2a099fc`, 102,961 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 401.467313476s, file encoding 0.434994551s, combined 401.902308027s. Exact prompt and seed 43 match the FastFrames V02. V01 original and row remain unchanged.
+- Teal sweater and two-handed lift of ceramic cup to mouth are clearer than FastFrames, though face is partly cropped and actual sip difficult to verify. Kandinsky preferred visually for observed pair only.
+
+![V02 sampled frames](kandinsky-6-lite-reduced/V02-contact.jpg)
