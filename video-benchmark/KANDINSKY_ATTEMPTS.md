@@ -95,3 +95,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Cropped side cars/morphing windows and only partial violet sky and roof; FastFrames clearer full silver train and wide stable composition, though entering direction is ambiguous. FastFrames preferred visually for observed pair. Visual score 4–2 after six pairs; four pending.
 
 ![V06 paired frames](kandinsky-6-lite-reduced/V06-contact.jpg)
+
+## V07 targeted continuation — independently verified original (18:32 IST)
+
+- [Original V07 MP4](kandinsky-6-lite-reduced/V07.mp4); [cumulative V01–V07 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `b5e20960966ccd69e331e3c082792da9da45bf7844617e756f9c65dcd741fe9a`, 80,161 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 370.171283841s, file encoding 0.389548377s, combined 370.560832218s. Exact prompt and seed 48 match FastFrames. Prior six originals and rows unchanged.
+- Extreme close copper crop; green background and warm reflection visible, but kettle spout and lid mostly offscreen and dolly insufficient. FastFrames clearer full polished kettle, emerald silk folds and stable reflection despite non-monotonic camera motion. FastFrames preferred in observed pair. Visual score 5–2 after seven pairs; three pending.
+
+![V07 paired frames](kandinsky-6-lite-reduced/V07-contact.jpg)
