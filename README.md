@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T12:26:14.706474+00:00 UTC.
+Updated 2026-12-28T13:33:13.829547+00:00 UTC.
 
 ## Method
 
@@ -22,7 +22,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-siglip | CPU | 50 | 9496.81 | 188.64 | 4061.4 | N/A |
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
 | joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
-| sefi-1b-base | CPU | 10 | 7496.49 | 735.64 | 5984.3 | N/A |
+| sefi-1b-base | CPU | 15 | 11497.02 | 762.78 | 5984.3 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
 | sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
@@ -43,12 +43,12 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-80ep | class_id | 512 | 20/20 | complete |
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
-| sefi-1b-base | text | 512 | 10/20 | in progress |
+| sefi-1b-base | text | 512 | 15/20 | in progress |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 300/370. Total verified originals (including supplemental): 302. Active scope excludes 0 temporarily deferred cases; active coverage 300/370.
+Planned coverage: 305/370. Total verified originals (including supplemental): 307. Active scope excludes 0 temporarily deferred cases; active coverage 305/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
@@ -64,9 +64,11 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 
 ![GPU Joint P11–P20](GPU-Joint-P11-P20.jpg)
 
-## SeFi 1B Base CPU continuation — first 10/20 verified
+## SeFi 1B Base CPU continuation — first 15/20 verified
 
 ![SeFi P06–P10](SeFi-1B-Base-P06-P10.jpg)
+
+![SeFi P11–P15](SeFi-1B-Base-P11-P15.jpg)
 
 All completed GenFirst original evidence was retained and archived before obsolete local weight copies were removed to recover space. [Final GenFirst weight-eviction manifest](genfirst-final-weight-evictions.json) records their sizes and verification hashes, not model weights.
 
@@ -540,6 +542,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** glass perfume bottle, silver cap, pink rose, dark reflections; unwanted gibberish lettering on bottle. Partial.
 
 
+- **sefi-1b-base** — 763.01 seconds, seed 42, 50 steps, 237,163 bytes, SHA-256 `0e5f3a36abf2a4e4db00f3c25402efc8aa2792a9108c0507eb74cc775a12e305`. [Original PNG](results/sefi-1b-base/P11.png).
+![P11 sefi-1b-base](results/sefi-1b-base/P11.png)
+
+**Visual assessment:** clear reflective glass bottle, shiny silver cap, single pink rose, polished black reflective surface and dramatic lighting. No visible lettering (unlike Joint SFT). Strong material/light adherence; highlights exaggerated and the surface looks almost mirrored. Actual512, 763.0098s (encode11.5372, denoise745.7697, decode/save5.4588), peak5930.74MiB. Original verified.
+
+
 ### P12 — technical diagram
 
 **Exact input:** A clean educational vector diagram of the water cycle, with ocean at bottom, clouds at top, a mountain on the right, blue arrows rising from the ocean and falling from clouds as rain, labels EVAPORATION and PRECIPITATION.
@@ -574,6 +582,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 ![P12 joint-sft](results/joint-sft/P12.png)
 
 **Visual assessment:** vector ocean, clouds, right mountain; gibberish labels and no clear correctly directed evaporation/precipitation arrows. Major diagram failure.
+
+
+- **sefi-1b-base** — 755.43 seconds, seed 42, 50 steps, 189,398 bytes, SHA-256 `6cc45116148889747be0fb40023383c2deb59ff071cbc2961f0ef7b4412fd703`. [Original PNG](results/sefi-1b-base/P12.png).
+![P12 sefi-1b-base](results/sefi-1b-base/P12.png)
+
+**Visual assessment:** ocean at bottom, cloud at top and green slope/mountain on right; blue waterfall-like plume descends but no correct upward evaporation arrow or distinct directional arrowheads. Both required English labels are unreadable pseudo-text (including vertical glyphs). Major scientific diagram failure. Actual512, 755.4339s (encode11.7552, denoise738.4943, decode/save4.9904), peak5930.74MiB. Original verified.
 
 
 ### P13 — animal anatomy
@@ -612,6 +626,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** clear blue/orange kingfisher perched by river; no fish in beak. Partial.
 
 
+- **sefi-1b-base** — 791.64 seconds, seed 42, 50 steps, 406,294 bytes, SHA-256 `85e657b9bc9166cfb3760b0bb0e3ff6041a1713668f48bf0269b5eed7fa25e1c`. [Original PNG](results/sefi-1b-base/P13.png).
+![P13 sefi-1b-base](results/sefi-1b-base/P13.png)
+
+**Visual assessment:** recognizable blue/orange kingfisher, branch, river and soft forest background. The supposed fish is an ambiguous dangling double-ring artifact near the beak; oversized dark eye, intensely saturated geometric plumage, and distorted beak/feet make wildlife realism weak. Partial subject adherence with major fish/realism failure. Actual512, 791.6440s (encode11.0374, denoise775.5766, decode/save4.7870), peak5930.74MiB. Original verified.
+
+
 ### P14 — macro nature
 
 **Exact input:** An extreme macro photograph of a dew-covered rose petal with a small ladybug near its edge, soft morning light, shallow depth of field.
@@ -648,6 +668,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** dew-covered red rose and bokeh, ladybug absent. Partial.
 
 
+- **sefi-1b-base** — 797.24 seconds, seed 42, 50 steps, 436,233 bytes, SHA-256 `cff79864716d79b1d527e63d5e674205d89d17bf782fd88ddc250029e8c5119e`. [Original PNG](results/sefi-1b-base/P14.png).
+![P14 sefi-1b-base](results/sefi-1b-base/P14.png)
+
+**Visual assessment:** close-up pink petals and droplet-like highlights, strongly shallow macro composition; dark black-and-yellow blob is not anatomically recognizable as a normal ladybug (no clear legs/head). Strong color/detail but unrealistic over-textured dew and major insect failure. Actual512, 797.2357s (encode11.3568, denoise780.6690, decode/save5.0104), peak5930.74MiB. Original verified.
+
+
 ### P15 — urban night
 
 **Exact input:** A rainy Tokyo alley at night with glowing neon shop signs, reflections in puddles, two pedestrians with umbrellas, documentary street photography.
@@ -682,6 +708,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 ![P15 joint-sft](results/joint-sft/P15.png)
 
 **Visual assessment:** convincing neon rainy alley with puddles and umbrellas; people count not clear, neon labels gibberish. Partial.
+
+
+- **sefi-1b-base** — 893.20 seconds, seed 42, 50 steps, 365,167 bytes, SHA-256 `168a52ec110de10a5fb10427ab3fc21e3ee44ba0a8384099e183de98b4ce28ae`. [Original PNG](results/sefi-1b-base/P15.png).
+![P15 sefi-1b-base](results/sefi-1b-base/P15.png)
+
+**Visual assessment:** vivid neon storefront, dark rainy setting and strong wet reflections, but central dark figure is barely identifiable and second distinct pedestrian with umbrella is not visible; no definite umbrellas. Neon lettering is unreadable, high contrast overly stylized. Partial setting adherence and pedestrian count/action failure. Actual512, 893.2029s (encode15.9031, denoise871.6053, decode/save5.3753), peak5930.74MiB. Original verified.
 
 
 ### P16 — daylight documentary
@@ -2879,3 +2911,10 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 
 - **SeFi-Image 1B Base / P10 (ramen overhead):** exactly two egg halves, visibly sliced green leaves/scallions, mushroom-like pieces, noodles, black chopsticks on right. Strong prompt adherence and correct count, though noodles look artificially uniform and extreme saturation creates stylized rather than natural food photography. Actual512, 828.7600s (encode11.9153, denoise812.0411, decode/save4.5571), peak5930.74MiB. Original verified.
 - **First ten SeFi Base cases:** 10/20 actual PNGs, total 7496.4946s, median 735.6448s, peak 5984.30MiB. CPU only. Five strong (P01/P03/P06/P08/P10), two partial (P02/P09), three major failures (P04/P05/P07).
+- **SeFi-Image 1B Base / P11 (perfume bottle and rose):** clear reflective glass bottle, shiny silver cap, single pink rose, polished black reflective surface and dramatic lighting. No visible lettering (unlike Joint SFT). Strong material/light adherence; highlights exaggerated and the surface looks almost mirrored. Actual512, 763.0098s (encode11.5372, denoise745.7697, decode/save5.4588), peak5930.74MiB. Original verified.
+- **SeFi-Image 1B Base / P12 (water-cycle diagram):** ocean at bottom, cloud at top and green slope/mountain on right; blue waterfall-like plume descends but no correct upward evaporation arrow or distinct directional arrowheads. Both required English labels are unreadable pseudo-text (including vertical glyphs). Major scientific diagram failure. Actual512, 755.4339s (encode11.7552, denoise738.4943, decode/save4.9904), peak5930.74MiB. Original verified.
+- **SeFi-Image 1B Base / P13 (kingfisher on branch):** recognizable blue/orange kingfisher, branch, river and soft forest background. The supposed fish is an ambiguous dangling double-ring artifact near the beak; oversized dark eye, intensely saturated geometric plumage, and distorted beak/feet make wildlife realism weak. Partial subject adherence with major fish/realism failure. Actual512, 791.6440s (encode11.0374, denoise775.5766, decode/save4.7870), peak5930.74MiB. Original verified.
+- **SeFi-Image 1B Base / P14 (dew and ladybug macro):** close-up pink petals and droplet-like highlights, strongly shallow macro composition; dark black-and-yellow blob is not anatomically recognizable as a normal ladybug (no clear legs/head). Strong color/detail but unrealistic over-textured dew and major insect failure. Actual512, 797.2357s (encode11.3568, denoise780.6690, decode/save5.0104), peak5930.74MiB. Original verified.
+
+- **SeFi-Image 1B Base / P15 (rainy Tokyo alley):** vivid neon storefront, dark rainy setting and strong wet reflections, but central dark figure is barely identifiable and second distinct pedestrian with umbrella is not visible; no definite umbrellas. Neon lettering is unreadable, high contrast overly stylized. Partial setting adherence and pedestrian count/action failure. Actual512, 893.2029s (encode15.9031, denoise871.6053, decode/save5.3753), peak5930.74MiB. Original verified.
+- **First 15 SeFi Base:** 15/20 actual, total 11497.0208s, median 762.7773s, peak 5984.30MiB. 5 remaining before next model.
