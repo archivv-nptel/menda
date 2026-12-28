@@ -1,0 +1,44 @@
+# Video editing benchmark — verified status (28 December 2026)
+
+Ten cases per requested variant; nine variants, 90 target cases. **20/90 completed** through actual inference. 50 cases across five models are blocked on permitted exact weights/hardware, and 20 paired VidDub cases are prepared awaiting a viable GPU/runtime. Results are not fabricated or equated across unrelated tasks.
+
+| Model / variant | Requested task | Actual tests | Status | Result / next requirement |
+|---|---|---:|---|---|
+| [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
+| GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/10 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
+| DreamID-V 1.3B DWPose | Face replacement | 0/10 | Weight source blocked | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. |
+| DirectSwap VACE / JoyAI | Head replacement | 0/10 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
+| [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
+| CorridorKey 2.0 | Green/blue screen keying | 0/10 | Weights and hardware blocked | Exact weights plus C-RADIO, MoGe-2, RVM. Publisher requires RTX30-series+ GPU. |
+| Kiwi-Edit 5B | Reference-guided video editing | 0/10 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
+| VidDub 2-step | Audio-driven mouth edit | 0/10 | Inputs ready; GPU pending | ModelScope community-mirror exact file manifest and package checksums examined. |
+| VidDub-SFT 48-step | Audio-driven mouth edit | 0/10 | Inputs ready; GPU pending | Same inputs; teacher override 48 steps and audio CFG 2.0. |
+
+## Source and access findings
+
+Owner requested no use of Hugging Face or its delivery domains. Official GitHub source and permitted ModelScope endpoints used. No revoked credentials, unauthorized substitutes, deployment, or weights published.
+
+- [GRNEdit](https://github.com/Foxerity/GRNEdit), exact revision `25835faed7d7a94477b70a01d1c873e2abd10999`: official code MIT. GitHub Releases API 200 with no releases; `debugg/GRNEdit` both ModelScope .cn/.ai file-list APIs 404. Required `checkpoints/GRNEdit-2B-Stage-LoRA.pth` (full checkpoint or publisher split parts + SHA256SUMS), `weights/HBQ_image_video_tokenizer_64dim_M4_20260626.ckpt`, `weights/umt5-xxl/models_t5_umt5-xxl-enc-bf16.pth` and `weights/umt5-xxl/umt5-xxl/` tokenizer files. Do not infer code license covers weights.
+- [DreamID-V](https://github.com/bytedance/DreamID-V): GitHub releases 200 empty, `XuGuo699/DreamID-V` ModelScope .cn/.ai 404. DWPose-specific run requires `dreamidv.pth`, matching Wan2.1 VAE/text encoder and DWPose estimates. No real person used in planned comparisons.
+- [DirectSwap](https://github.com/Yanan-Wang-cs/DirectSwap): GitHub releases 200 empty, `yananwang-MBZUAI/DirectSwap` .cn/.ai 404. Publisher explicitly separates Apache-2.0 code from research-only weights. Exact VACE adaptation `vace-1.3b-ft/dit.pt` and matching Wan2.1-VACE-1.3B, or `joyai-ft/lora.pt` and matching JoyAI weights, are required.
+- [CorridorKey 2.0](https://github.com/nikopueringer/CorridorKey2.0) master README and official downloader available; releases 200 empty; `nikopueringer/CorridorKey2.0` both ModelScope .cn/.ai 404. Publisher requires NVIDIA RTX30-series or newer, ≥4GB VRAM up to 1440p or 6GB for 4K; the current Kaggle T4 is not that hardware. Exact model and three frozen foundation models preserved as requirements; no substitute or invented test. 
+- [Kiwi-Edit](https://github.com/showlab/Kiwi-Edit): Releases 200 empty; publisher lists `linyq/kiwi-edit-5b-reference-only-diffusers` and `linyq/kiwi-edit-5b-instruct-reference-diffusers`, both exact ModelScope .cn/.ai 404. No runnable authorized full model found.
+- [VidDub](https://github.com/LAW1223/VidDub), code pinned `175ec80a7b02292c0d374f2c9cdc4374cc1efea8`: ModelScope.cn file listings 200 for `AIPeanutman/VidDub` and `AIPeanutman/VidDub-SFT`; .ai 404. The namespace is explicitly identified as an unclaimed community mirror on ModelScope, not publisher-operated. README, license, config and checksum JSONs downloaded from ModelScope.cn and exact bytes/SHA checked against its metadata. Component SHA values listed by the mirror match the release checksum files in the same archive; not independently verified against a separate publisher source. No model weights downloaded or inference run yet.
+  - Student: full-context DMD, 2 steps, 2,440,958,285 trained parameters; external VAE/T5/Whisper excluded. Teacher: SFT default 30, target override 48 and audio CFG 2.0. Both require matching 5.456 GB trained components plus Wan VAE and UMT5 encoder/tokenizer and Whisper-small. `Wan-AI/Wan2.1-VACE-1.3B` and `openai-mirror/whisper-small` ModelScope.cn file lists 200. Publisher uses hard-coded BF16 and documents 16–20 GB+ CUDA VRAM. Current local CPU has no GPU; Kaggle T4 per-card memory/native BF16 are constraints, and current SeFi work is pending. No hosted functionality permitted by VidDub's individual/research license; only isolated research evaluation intended.
+
+## Agreed paired VidDub scenarios (inputs ready, no results yet)
+
+Fixed 81 frames, 24 fps, 512×512 synthetic fictional adult portraits, 3.375 seconds of speech/negative control. English original flite speech and prior generated multilingual speech inputs (Hindi Phonon, Bengali/Spanish/French MMS). Exact prompts, source hashes, transforms and audio resampling stored in prepared evidence archive. No real likeness, copyrighted music or unauthorized audio.
+
+1. English clear static portrait.
+2. English fast consonants and camera zoom.
+3. Hindi, horizontal camera pan.
+4. Bengali, camera roll.
+5. Spanish, mild moving occlusion.
+6. French, glasses.
+7. English pause and low lighting.
+8. English synthetic additive noise and camera pan.
+9. English with two fictional faces.
+10. Silence negative control.
+
+No head-to-head winner determined when models solve different problems. These measured CPU results do not validate GPU timing or long-video and 4K claims. 
