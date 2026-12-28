@@ -122,3 +122,16 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Largely static-looking live-action aerial town with no identifiable sailboat, water or lighthouse and wrong pixel style. FastFrames shows an animated colorful seaside, lighthouse, water and one moving boat, but fails sailboat type and crisp pixel style. FastFrames wins observed pair. Visual score 7–2 after nine pairs; V10 pending.
 
 ![V09 paired frames](kandinsky-6-lite-reduced/V09-contact.jpg)
+
+## V10 targeted continuation — final independently verified original (18:51 IST)
+
+- [Original V10 MP4](kandinsky-6-lite-reduced/V10.mp4); [cumulative V01–V10 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `a7bf1688473fc041d36d0e7e71757b998a6c6e3c67c623a3feedf230e9c0bdd3`, 123,363 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 370.272071396s, file encoding 0.440679868s, combined 370.712751264s. Exact prompt and seed 51 match FastFrames. Prior nine originals and rows unchanged.
+- One coherent jellyfish and visible upward tilt. The jellyfish crops at end, tentacle framing partial. FastFrames vivid detail but duplicate ring/second bell artifact and largely static frame. Kandinsky wins observed pair; final subjective visual score FastFrames 7–3 Kandinsky.
+
+![V10 paired sampled frames](kandinsky-6-lite-reduced/V10-contact.jpg)
+
+## Final completion
+
+All ten reduced Kandinsky originals and ten FastFrames originals are recovered and independently verified. Earlier inaccessible V01/V03 logs are historical, excluded from final totals. The original native-resolution Kandinsky attempts remained incomplete; the final results represent reduced resolution only. See [complete comparison](COMPARISON.md) for all actual outputs, exact prompts, timings, visual judgements, and the unequal-resolution caveat.

@@ -1,42 +1,63 @@
 # FastFrames-S vs Kandinsky 6.0 Lite — detailed per-prompt comparison
 
-**Evidence status:** FastFrames-S: 10/10 original MP4s independently hash-verified. Kandinsky: 9/10 independently verified reduced 352×192 MP4s (V01–V09), with V03–V09 recovered from the new targeted interactive continuation. Availability is tied for those nine. Visual winners: FastFrames-S V01, V03, V04, V06, V07, V08, V09; Kandinsky V02, V05. V10 has only FastFrames output verified and visual comparison is N/A. No fair native-resolution speed ranking is claimed.
+**Final evidence status — 20/20 originals:** All ten FastFrames-S and ten Kandinsky reduced 352×192 MP4s independently SHA-256 and FFprobe verified. The same prompt/seed was used for each pair. Visual wins: FastFrames-S 7, Kandinsky 3; observed elapsed-time wins: FastFrames-S 10, Kandinsky 0. These are qualitative preferences and timings for actual unequal-resolution configurations, not a fair native-quality or controlled same-resolution ranking.
 
 ## Configuration and comparison rules
 
-| Item | FastFrames-S (actual files) | Kandinsky 6.0 Lite (verified reduced V01–V09 + notebook observations) |
+| Item | FastFrames-S (actual files) | Kandinsky 6.0 Lite (verified reduced V01–V10) |
 |---|---|---|
 | Model | apple/FastFrames-S | kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers, revision 8ec017692475fd8e7908d8e75442bba0737649af |
 | Runtime | Kaggle dual NVIDIA T4; FP16, auto-SDPA; CPU BF16 T5 text encoding; GPU0 rollout/refiner; GPU1 decoding | Kaggle dual NVIDIA T4, staged FP16; Diffusers commit 0fe91f0368fa636e43701120873fd4270a2e0915 |
 | Resolution | 832×480 native | Publisher configuration tested at 864×480 without completed output; reduced feasibility 352×192 |
-| Frames/fps | 81 / 16 FPS, 5.0625 s | 121 / 24 FPS, 5.041667 s verified for V01–V09 |
+| Frames/fps | 81 / 16 FPS, 5.0625 s | 121 / 24 FPS, 5.041667 s verified for V01–V10 |
 | Sampling | 2 steps per latent, 4 first-latent steps | 50 steps, CFG 5; video-only, no prompt expansion, no audio/SR |
-| Prompts / seed | Ten exact prompts below / 42–51 | Same exact V01–V09 prompts/seeds independently verified; V10 pending |
-| Output status | 10 original H.264 silent MP4s | Nine original H.264 silent MP4s (V01–V09); one unverified |
+| Prompts / seed | Ten exact prompts below / 42–51 | Same exact V01–V10 prompts/seeds independently verified |
+| Output status | 10 original H.264 silent MP4s | Ten original H.264 silent MP4s (V01–V10) |
 
 Timing: FastFrames generation includes CPU text encoding but excludes cold model load and MP4 encoding. Combined time includes MP4 encoding. The GPU-only estimate is per-row generation minus measured CPU text encode, which also includes decoding and transfer. No comparison to publisher GPU throughput is claimed. Visual assessments are manual observations from frames sampled at 0, 1.5, 3 and 4.9 s, not independent calibrated VBench or motion-quality scores.
 
 - [Raw per-output FFprobe metadata, configuration, SHA-256 and timings](fastframes-s/fastframes-s.jsonl)
 - [FastFrames prompt-level review and original evidence](fastframes-s/FASTFRAMES_REPORT.md)
-- [Kandinsky execution attempts, historical log and verified V01–V09](KANDINSKY_ATTEMPTS.md)
+- [Kandinsky execution attempts, historical log and verified V01–V10](KANDINSKY_ATTEMPTS.md)
 - [Kandinsky reduced original metadata and SHA-256](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
 - [Original interactive notebook](FastFrames-S-vs-Kandinsky-Lite.ipynb)
 - [Reduced-resolution Kandinsky T4 notebook](Kandinsky-Lite-reduced-T4.ipynb)
 
+## Final aggregate measurements (all ten cases per model)
+
+| Metric | FastFrames-S | Kandinsky 6.0 Lite reduced |
+|---|---:|---:|
+| Independently verified original outputs | 10/10 | 10/10 |
+| Subjective visual wins (observed unequal-resolution pairs) | 7/10 | 3/10 |
+| Measured generation + MP4 encode faster cases | 10/10 | 0/10 |
+| Native per-clip resolution | 832×480 | 352×192 |
+| Frames / FPS / clip duration | 81 / 16 / 5.0625 s | 121 / 24 / 5.041667 s |
+| Total original playback duration | 50.625 s | 50.41667 s |
+| Generation-only total (excludes file encode and cold load) | 1420.153645 s | 3773.505578 s |
+| Generation-only median | 141.682461 s | 370.588567 s |
+| Generation + file encode total | 1439.513951 s | 3778.491823 s |
+| Generation + file encode median | 143.938322 s | 371.103876 s |
+| Generation + file encode mean | 143.951395 s | 377.849182 s |
+| Peak GPU0 / GPU1 allocated (MiB) | 10273.65 / 1903.05 | 6492.27 / 9.125 (post staging) |
+
+**Observed speed:** FastFrames-S median combined elapsed time was 2.578× faster (lower duration) and was faster on all ten cases in these actual configurations, despite its larger output dimensions. The models, frame counts, precision/offload paths, and sampling differ; the earlier 864×480 Kandinsky attempts did not complete a clip. Therefore this is an observed configuration comparison, not a controlled same-resolution benchmark or claim that the native-quality Kandinsky model is inferior. Allocation peaks likewise reflect different execution stages.
+
+**Visual judgement:** FastFrames-S 7–3 Kandinsky on sampled observed pairs. FastFrames wins V01, V03, V04, V06, V07, V08, V09; Kandinsky wins V02, V05, V10. The visual preference is a task-adherence opinion (not calibrated VBench or blind human evaluation), not an assertion of superior native model quality. Both models completed all ten requested prompts and neither is penalized for the earlier unretained runs when evaluating this final set.
+
 ## Result matrix: all ten prompts
 
-| Case | Seed | FastFrames generation + encode (s) | FastFrames observed adherence | Kandinsky completion | Availability winner | Visual winner |
-|---|---:|---:|---|---|---|---|
-| V01 | 42 | 144.079 | Partial | Verified reduced clip; 403.866 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V02 | 43 | 141.162 | Major | Verified reduced clip; 401.902 s combined | Both verified | Kandinsky (observed pair; unequal resolution) |
-| V03 | 44 | 142.518 | Major | Verified reduced clip; 376.071 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V04 | 45 | 143.413 | Partial | Verified reduced clip; 372.507 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V05 | 46 | 145.937 | Strong/partial | Verified reduced clip; 371.124 s combined | Both verified | Kandinsky (observed pair; unequal resolution) |
-| V06 | 47 | 145.500 | Partial | Verified reduced clip; 370.581 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V07 | 48 | 145.072 | Partial | Verified reduced clip; 370.561 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V08 | 49 | 144.583 | Strong | Verified reduced clip; 371.084 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V09 | 50 | 143.454 | Major | Verified reduced clip; 370.084 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
-| V10 | 51 | 143.798 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| Case | Seed | FastFrames generation + encode (s) | FastFrames observed adherence | Kandinsky completion | Availability winner | Visual winner | Observed combined-time winner |
+|---|---|---|---|---|---|---|---|
+| V01 | 42 | 144.079 | Partial | Verified reduced clip; 403.866 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V02 | 43 | 141.162 | Major | Verified reduced clip; 401.902 s combined | Both verified | Kandinsky (observed pair; unequal resolution) | FastFrames-S |
+| V03 | 44 | 142.518 | Major | Verified reduced clip; 376.071 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V04 | 45 | 143.413 | Partial | Verified reduced clip; 372.507 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V05 | 46 | 145.937 | Strong/partial | Verified reduced clip; 371.124 s combined | Both verified | Kandinsky (observed pair; unequal resolution) | FastFrames-S |
+| V06 | 47 | 145.500 | Partial | Verified reduced clip; 370.581 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V07 | 48 | 145.072 | Partial | Verified reduced clip; 370.561 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V08 | 49 | 144.583 | Strong | Verified reduced clip; 371.084 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V09 | 50 | 143.454 | Major | Verified reduced clip; 370.084 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) | FastFrames-S |
+| V10 | 51 | 143.798 | Partial | Verified reduced clip; 370.713 s combined | Both verified | Kandinsky (observed pair; unequal resolution) | FastFrames-S |
 
 ## Per-prompt originals, measurements, successes and failures
 
@@ -250,9 +271,15 @@ Timing: FastFrames generation includes CPU text encoding but excludes cold model
 - Generation (including CPU text): 141.863 s; CPU text encoding: 105.237 s; GPU rollout + decode/transfer: 36.626 s; MP4 encoding: 1.935 s; generation + file encoding: 143.798 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
 - Manual visual assessment — **Partial**: Glowing blue jellyfish, stars and warm town windows; tentacles shift, but oversized repeated ring/body-like shape enters frame and top crops; camera tilt not definitive.
 
-**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+**Kandinsky 6.0 Lite output:** [Original reduced targeted continuation MP4](kandinsky-6-lite-reduced/V10.mp4), 352×192, 121 frames, 24 FPS, 5.041667 s, H.264, no audio, 123,363 bytes.
 
-**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+- SHA-256: `a7bf1688473fc041d36d0e7e71757b998a6c6e3c67c623a3feedf230e9c0bdd3`
+- Generation including text encoding: 370.272 s; text encoding: 1.817 s; MP4 encoding: 0.441 s; generation + file encoding: 370.713 s; peak GPU0/GPU1 after staging: 6492.27/9.125 MiB.
+- Manual visual assessment (0, 1.5, 3 and 4.9 s): single coherent luminous jellyfish and visible upward camera tilt from the town toward the stars. Jellyfish moves/crops by the end and tentacle framing is partial. FastFrames has vivid detail and luminous jellyfish/town, but an extra luminous ring/second bell artifact appears and almost static framing misses the intended tilt.
+
+![V10 paired sampled frames](kandinsky-6-lite-reduced/V10-contact.jpg)
+
+**Availability winner:** Tie (both verified). **Head-to-head visual winner:** Kandinsky for a single coherent jellyfish and the visible upward tilt, despite partial final framing. **Measured elapsed time:** FastFrames 143.798 s vs Kandinsky 370.713 s generation + MP4 encoding (2.58× observed elapsed-time ratio); unequal resolution/frame count and execution path, no fair native speed ranking.
 
 ## Sampled FastFrames frames
 
@@ -260,8 +287,8 @@ Timing: FastFrames generation includes CPU text encoding but excludes cold model
 
 ![V06–V10 sampled frames](fastframes-s/FastFrames-V06-V10.png)
 
-## Summary and limitations
+## Final verdict and limitations
 
-FastFrames-S median generation 141.682 s, median generation + MP4 encoding 143.938 s, median CPU text 105.157 s; 10/10 actual files. Manual adherence grades comprise 1 strong, 1 strong/partial, 5 partial and 3 major misses. Its strength is coherent scene identity and several natural motions; misses include exact count, object/color binding, precise camera movement and boat type. These grades are qualitative, not numeric model rankings. Kandinsky's native-resolution attempts did not finish a clip. Nine verified reduced clips are available: V01 loses the fox; V02 better follows teal clothing and mug-lifting; V03 crops fruit; V04 crops the lighthouse and misses a sweeping beam; V05 shows coherent water-to-soil action; V06 crops and morphs train cars; V07 crops the kettle; V08 misses clean anime style; V09 shows an aerial town without discernible boat, water, lighthouse or pixel style. Visual verdicts are 7–2 for FastFrames-S across nine observed pairs (FastFrames V01, V03, V04, V06, V07, V08, V09; Kandinsky V02 and V05). V10 remains unavailable for visual comparison. The earlier video session was listed as Cancelled at 17:34 IST; after all 80 GenFirst GPU cases finished, the targeted V03–V10 continuation generated the verified V03 shown here. The earlier V03 log was unretained and has different timings.
+FastFrames-S is the practical winner for these ten actual configured pairs: it was faster on all ten, and preferred on seven for observed prompt adherence and scene stability. Its strengths are detailed imagery, coherent subject identity, anime style, scene composition, and identifiable environment. Its failures include inaccurate fruit count and type, exact camera motions, object/color binding, missing sweep, physical soil leakage, and duplicated jellyfish artifact. Kandinsky's three wins are teal sweater and mug lift, coherent watering without soil leakage, and single jellyfish plus upward camera tilt. Its major misses include wrong visual style, extreme cropping, disappearing subject, omitted essential scene elements and intermittent deformation.
 
-To declare a visual winner for each remaining prompt, both original clips and timing evidence must be retrieved, validated, and reviewed for temporal coherence, prompt adherence, motion and artifacts. Native-resolution and reduced-resolution tests should be labeled separately, rather than upscaling or substituting output. No missing Kandinsky clips are fabricated.
+The original Kandinsky 864×480 native-resolution attempts did not complete; all ten retained Kandinsky originals are reduced-resolution 352×192. Earlier historical V01/V03 log-only measurements are preserved separately and are not included in aggregate timings. The final ten Kandinsky results are the independently verified rerun/continuation originals, not reconstructed outcomes. No fair same-resolution speed or native-quality conclusion is justified by this benchmark. The FastFrames 7–3 preference and 10–0 measured runtime advantage therefore apply to this specific local visual review and measured Kaggle T4 configurations. No fabricated evidence.
