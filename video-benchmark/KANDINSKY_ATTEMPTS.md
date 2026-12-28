@@ -57,3 +57,14 @@ Visual comparison: lateral pan and forest/sunrise are recognizable, but fox crop
 - Kaggle Active Events listed the Kandinsky 6 Lite reduced T4 interactive GPU T4 ×2 session as **Cancelled**. This was not a manual cancellation by the benchmark operator; no cause is inferred.
 - Latest Quick Save v3 displayed Output Data but no downloadable bundle. V03 MP4 and matching JSONL row/hash were not recovered, so this is log-only evidence and no visual quality is assessed. The cumulative original evidence remains V01 and V02 only.
 - FastFrames remains 10 verified outputs; Kandinsky 2 verified originals. Visual winner count 1–1 across the two verified pairs; eight unpaired cases remain N/A. The separate GenFirst GPU interactive notebook was started after the GPU slot became free.
+
+## V03 targeted continuation — independently verified original (18:07 IST)
+
+This is a newly generated original, distinct from the earlier 400.271864501s combined SUCCESS log whose MP4 could not be retrieved.
+
+- [Original V03 MP4](kandinsky-6-lite-reduced/V03.mp4); [cumulative V01–V03 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `905afcc8a1ececa32e1ac98e762bf7e688dea249c9f18f0063e4b58760034ce9`, 127,568 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 375.367978560s, file encoding 0.702594897s, combined 376.070573457s. Exact prompt and seed 44 match FastFrames. Prior two original files and rows are unchanged.
+- Heavy crop reveals only two red apples and one pear at times; greater camera motion than FastFrames, but worsens framing and count. FastFrames retains three red apples and one pear, still missing second pear; visual winner FastFrames for observed pair only. Visual score 2–1 across three pairs; seven pending.
+
+![V03 paired frames](kandinsky-6-lite-reduced/V03-contact.jpg)
