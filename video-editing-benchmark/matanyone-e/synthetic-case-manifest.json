@@ -1,0 +1,114 @@
+[
+  {
+    "case": "M03",
+    "source": "input-videos/V01.mp4",
+    "source_sha256": "59eda9485bcceb7a2f062789eabb740aabff06931b88e503a410c2b0bfe67d7f",
+    "first_frame": "first-frames/V01.png",
+    "mask": "first-masks/V01.png",
+    "mask_sha256": "1eff7f13ac54c912b956b4e4dea43ddee8e85cfa54e3d42c6209ab153cbbe097",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "fox fur on snowy forest"
+  },
+  {
+    "case": "M04",
+    "source": "input-videos/V02.mp4",
+    "source_sha256": "0de3fafb81aee2ccd8c18079ba6deaa0a74bcb5c6268f6bb09ce84549bacecc8",
+    "first_frame": "first-frames/V02.png",
+    "mask": "first-masks/V02.png",
+    "mask_sha256": "979b0256c8395afd5527fa74a7f44f7fc837a1f907ad4330cb48281014685deb",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "woman torso, hair, hands and cup"
+  },
+  {
+    "case": "M05",
+    "source": "input-videos/V05.mp4",
+    "source_sha256": "de0ed3ee5212423e82f8593509b27d03e59c5b7498c830dc92bc2dac63bc7928",
+    "first_frame": "first-frames/V05.png",
+    "mask": "first-masks/V05.png",
+    "mask_sha256": "8ed2bedd19287fe998ad8555ec817a6f2a90728c16d4ee4474e6241ea5e4bfcd",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "orange clay robot and watering can"
+  },
+  {
+    "case": "M06",
+    "source": "input-videos/V06.mp4",
+    "source_sha256": "f568149661291db1641a39eae7b3b9b656f3a9bc0c990077bbbf3702ebe9e5a1",
+    "first_frame": "first-frames/V06.png",
+    "mask": "first-masks/V06.png",
+    "mask_sha256": "4a544d8fe1362e0b8ce80b6e43397a44e29e37e3b4cab2d8c7a851a657bbc19c",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "moving train"
+  },
+  {
+    "case": "M07",
+    "source": "input-videos/V07.mp4",
+    "source_sha256": "766f141199bc8d369075a579595eb5bff71495548cc6e046ae1906e36616769f",
+    "first_frame": "first-frames/V07.png",
+    "mask": "first-masks/V07.png",
+    "mask_sha256": "03c4ed832f1c30364a1f4494b5482048cea10bce17ab0a5f991539cc9cacaade",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "reflective kettle and thin handle"
+  },
+  {
+    "case": "M08",
+    "source": "input-videos/V08.mp4",
+    "source_sha256": "334760a28915dbecbdd82204c4df658570d32e9c191b2fbb0a6e2c7d78c36487",
+    "first_frame": "first-frames/V08.png",
+    "mask": "first-masks/V08.png",
+    "mask_sha256": "36a061433c782836b34577f04f6cbefb695e7b4fe986dd2b833040dab966222b",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "anime violinist + violin/bow, cape and hair"
+  },
+  {
+    "case": "M09",
+    "source": "input-videos/V09.mp4",
+    "source_sha256": "a22b515472adbd058dcd8e962f51f70292ac25bcaf89a84c3a07f26f46b8e9bc",
+    "first_frame": "first-frames/V09.png",
+    "mask": "first-masks/V09.png",
+    "mask_sha256": "cd385a9f4d4b57cc2fc10873926cd85da7ae25ce020530fa39ab0c10a2331b0d",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "moving small boat on animated sea"
+  },
+  {
+    "case": "M10",
+    "source": "input-videos/V10.mp4",
+    "source_sha256": "773ebca980349c14140c0c77f71f142178fa01c6eb36947bf7ab1100032aac4b",
+    "first_frame": "first-frames/V10.png",
+    "mask": "first-masks/V10.png",
+    "mask_sha256": "bb5e85cbcc5453042f58b48ac16997da19184142b11066c0e8109ebb3339f0e5",
+    "mask_type": "manual coarse polygon; not ground-truth alpha",
+    "original_resolution": [
+      832,
+      480
+    ],
+    "subject": "transparent glowing jellyfish/tentacles"
+  }
+]

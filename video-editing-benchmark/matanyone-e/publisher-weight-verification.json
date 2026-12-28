@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/Shuyun-Wang/MatAnyone-E/releases/download/v1.0.0/matanyone_e.pth",
+  "delivery_host": "release-assets.githubusercontent.com",
+  "size": 125662094,
+  "sha256": "196faa531f16065e1033e2a1b68996cbda10e9543f891e870d77b0d3a7055c8f",
+  "publisher_digest": "sha256:196faa531f16065e1033e2a1b68996cbda10e9543f891e870d77b0d3a7055c8f",
+  "source_revision": "25b0562ffb199fda1579ec272386ac99ece29ed7"
+}

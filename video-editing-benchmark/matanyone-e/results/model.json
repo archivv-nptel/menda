@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "196faa531f16065e1033e2a1b68996cbda10e9543f891e870d77b0d3a7055c8f",
+  "source_revision": "25b0562ffb199fda1579ec272386ac99ece29ed7",
+  "params": 31322379,
+  "torch": "2.16.0+cpu",
+  "device": "cpu",
+  "precision": "BF16 autocast",
+  "runtime": "eager, strict official publisher weight load, pretrained encoder download disabled because full weights loaded",
+  "load_seconds": 0.6216288670000267,
+  "max_short_side": 480,
+  "threads": 8,
+  "warmup": 10,
+  "erode": 10,
+  "dilate": 10
+}

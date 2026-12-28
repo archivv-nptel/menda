@@ -1,0 +1,88 @@
+{
+  "case": "M01",
+  "source": "publisher-source/inputs/video/test-sample1",
+  "source_type": "publisher demonstration input (use under source license)",
+  "source_frames": 30,
+  "mask": "publisher-source/inputs/mask/test-sample1.png",
+  "mask_sha256": "22e1b3530076b619811aba20f7434eb89e92a69df94748315f1bb90b72506440",
+  "mask_type": "publisher first-frame mask",
+  "source_revision": "25b0562ffb199fda1579ec272386ac99ece29ed7",
+  "frame_count": 30,
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "processed_resolution": [
+    852,
+    480
+  ],
+  "fps": 24,
+  "duration_seconds": 1.25,
+  "warmup_seconds": 5.0450832109999055,
+  "model_frame_seconds": [
+    0.38340730099992015,
+    0.4499529080000002,
+    0.47221832200000335,
+    0.39552885000000515,
+    0.45756407799990484,
+    0.5625433960000237,
+    0.5196238339999582,
+    0.4029435149999472,
+    0.37648968599989985,
+    0.36983052900006896,
+    0.466893536999919,
+    0.4394771420001007,
+    0.43454385400002593,
+    0.4751344239999753,
+    0.41105194200008555,
+    0.5045836609999697,
+    0.4519892719999916,
+    0.4257847239999819,
+    0.41193685000007463,
+    0.5284754030000158,
+    0.44893770400005906,
+    0.41175972200005617,
+    0.42008737100002236,
+    0.45287227000005714,
+    0.47680404199991244,
+    0.505663770999945,
+    0.4936687690000099,
+    0.44477225200000703,
+    0.4122085750000224,
+    0.4367271849999952
+  ],
+  "model_median_ms": 446.85497800003304,
+  "model_total_seconds": 13.443474888999958,
+  "model_fps": 2.2315658896010078,
+  "end_to_end_seconds": 19.76970259399991,
+  "peak_rss_mib": 1262.9296875,
+  "alpha_coverage_avg": 0.2556269923845927,
+  "artifacts": [
+    {
+      "name": "replacement-background.png",
+      "bytes": 38618,
+      "sha256": "b23f856cc5f96180ecf52d45a55cc432c7fbe17580464bc24fb2d20f3c750a4f"
+    },
+    {
+      "name": "foreground-green.mp4",
+      "bytes": 75956,
+      "sha256": "37200108b8d1900120328b1f87f944ff2b14eba9fe79d0df4a08065b45ed0233"
+    },
+    {
+      "name": "alpha-preview.mp4",
+      "bytes": 45778,
+      "sha256": "e99b07307a80bb652529bb23e1af08198e35e94d3f3d249208356c38de56d11b"
+    },
+    {
+      "name": "replacement.mp4",
+      "bytes": 84265,
+      "sha256": "7bc3b536ebcc9b9244200cc920180928658f94d6b761690c4b7c0c4b0562934d"
+    },
+    {
+      "name": "alpha-frames.zip",
+      "bytes": 365817,
+      "sha256": "f6dd69bb10cd67b0f5220fee92e62fc5e48db2d884df1e10bc8a92564fe81c23"
+    }
+  ],
+  "compositing": "Actual publisher alpha with original input RGB, foreground color not separately decontaminated; synthetic gradient replacement"
+}
