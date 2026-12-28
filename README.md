@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T13:33:13.829547+00:00 UTC.
+Updated 2026-12-28T14:50:24.325492+00:00 UTC.
 
 ## Method
 
@@ -22,7 +22,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-siglip | CPU | 50 | 9496.81 | 188.64 | 4061.4 | N/A |
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
 | joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
-| sefi-1b-base | CPU | 15 | 11497.02 | 762.78 | 5984.3 | N/A |
+| sefi-1b-base | CPU | 20 | 15247.60 | 759.11 | 5984.3 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
 | sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
@@ -43,12 +43,12 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-80ep | class_id | 512 | 20/20 | complete |
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
-| sefi-1b-base | text | 512 | 15/20 | in progress |
+| sefi-1b-base | text | 512 | 20/20 | complete |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 305/370. Total verified originals (including supplemental): 307. Active scope excludes 0 temporarily deferred cases; active coverage 305/370.
+Planned coverage: 310/370. Total verified originals (including supplemental): 312. Active scope excludes 0 temporarily deferred cases; active coverage 310/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
@@ -64,11 +64,13 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 
 ![GPU Joint P11–P20](GPU-Joint-P11-P20.jpg)
 
-## SeFi 1B Base CPU continuation — first 15/20 verified
+## SeFi 1B Base CPU continuation — 20/20 complete
 
 ![SeFi P06–P10](SeFi-1B-Base-P06-P10.jpg)
 
 ![SeFi P11–P15](SeFi-1B-Base-P11-P15.jpg)
+
+![SeFi P16–P20](SeFi-1B-Base-P16-P20.jpg)
 
 All completed GenFirst original evidence was retained and archived before obsolete local weight copies were removed to recover space. [Final GenFirst weight-eviction manifest](genfirst-final-weight-evictions.json) records their sizes and verification hashes, not model weights.
 
@@ -752,6 +754,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** vivid crowded market with tomatoes and leafy greens, stalls and people. Strong.
 
 
+- **sefi-1b-base** — 768.42 seconds, seed 42, 50 steps, 558,749 bytes, SHA-256 `4df7a638696ea0eb836084b0f95f078e1843c70c7e359143923e814c9c8f713d`. [Original PNG](results/sefi-1b-base/P16.png).
+![P16 sefi-1b-base](results/sefi-1b-base/P16.png)
+
+**Visual assessment:** colorful tomatoes, leafy greens, stall awnings and multiple shoppers clearly present. Major realism failure: many facial features are melted or duplicated, overlapping body/hand anatomies visually confused; midday cue partly present but heavily saturated/high contrast. Actual512, 768.4229s (encode12.7088, denoise751.4988, decode/save3.9973), peak5836.81MiB. First attempt lost on cloud snapshot rollback; successful measured run only, original hash verified.
+
+
 ### P17 — portrait expression
 
 **Exact input:** A close-up editorial portrait of an elderly man with silver hair and round spectacles, thoughtful expression, soft side lighting, neutral textured backdrop.
@@ -786,6 +794,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 ![P17 joint-sft](results/joint-sft/P17.png)
 
 **Visual assessment:** strong elderly silver-haired thoughtful portrait with natural skin; round spectacles absent. Partial.
+
+
+- **sefi-1b-base** — 729.53 seconds, seed 42, 50 steps, 518,041 bytes, SHA-256 `ee9c75d2c4f9ea0f1ed311ef9bb70d1b4b854e2a8c4686f611260eb3ffdc57c0`. [Original PNG](results/sefi-1b-base/P17.png).
+![P17 sefi-1b-base](results/sefi-1b-base/P17.png)
+
+**Visual assessment:** silver hair, round spectacles and textured backdrop present; extreme crop, unnatural repeating scale-like skin texture, right eye/mouth region poorly rendered and glasses asymmetric. Major natural-face realism failure despite matching requested age/hair/accessory cues. Actual512,729.5256s (encode10.2433,denoise714.1739,decode/save4.8872), peak5962.02MiB. Original hash verified.
 
 
 ### P18 — full-body anatomy
@@ -824,6 +838,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
 
 
+- **sefi-1b-base** — 724.03 seconds, seed 42, 50 steps, 305,136 bytes, SHA-256 `ed44a49d879e8e83e5562bcbd95afdf70335f147418f7b0ca82798f23aa521fc`. [Original PNG](results/sefi-1b-base/P18.png).
+![P18 sefi-1b-base](results/sefi-1b-base/P18.png)
+
+**Visual assessment:** pale blue dress, empty studio and mirror on left, extended arms and one-foot balance all broadly present. Major anatomy failure: raised leg ends in an apparent hand-like shape rather than a foot, face distorted, right hand cropped, and supporting foot malformed. Not a realistic full-body photograph. Actual512,724.0321s (encode12.2068,denoise706.8529,decode/save4.7497), peak5962.02MiB. Original verified.
+
+
 ### P19 — object interaction
 
 **Exact input:** A child's hands carefully folding a bright yellow paper crane on a wooden table, with three sheets of colored origami paper nearby, close-up photography.
@@ -860,6 +880,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 **Visual assessment:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
 
 
+- **sefi-1b-base** — 736.02 seconds, seed 42, 50 steps, 345,943 bytes, SHA-256 `537bc9bea8d5a19e75e380a25c5b18964b85fdcbf5c5d2179584a5415e2c01e6`. [Original PNG](results/sefi-1b-base/P19.png).
+![P19 sefi-1b-base](results/sefi-1b-base/P19.png)
+
+**Visual assessment:** two hands fold bright yellow paper on a wooden table, nearby red/blue/green paper and apparent extra yellow scrap. Depicts an in-progress angular paper fold, not a recognizable crane; fingers unusually thick/distorted and crop prevents child-age verification. Partial action and color adherence, crane identity and precise number not confirmed. Actual512,736.0217s (encode11.6632,denoise719.5473,decode/save4.5493), peak5962.02MiB. Original verified.
+
+
 ### P20 — counting and color
 
 **Exact input:** Exactly four blue coffee mugs arranged in a straight row, and exactly one orange mug at the far right, clean white background, each handle visible.
@@ -894,6 +920,12 @@ All completed GenFirst original evidence was retained and archived before obsole
 ![P20 joint-sft](results/joint-sft/P20.png)
 
 **Visual assessment:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.
+
+
+- **sefi-1b-base** — 792.58 seconds, seed 42, 50 steps, 179,886 bytes, SHA-256 `1bdc08d15d73eb37336ac1abb6a0d11ee427ac3ff940dc571935890600589e2f`. [Original PNG](results/sefi-1b-base/P20.png).
+![P20 sefi-1b-base](results/sefi-1b-base/P20.png)
+
+**Visual assessment:** three blue cup-like forms with visible handles, first two appear fused; zero orange mugs. White background/row broadly present but counts, orange far right and separate mug shapes failed. Actual512,792.5800s (encode11.4469,denoise776.4001,save4.4382), peak5962.02MiB. Original verified.
 
 
 ### P21 — nested spatial relations
@@ -2918,3 +2950,12 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 
 - **SeFi-Image 1B Base / P15 (rainy Tokyo alley):** vivid neon storefront, dark rainy setting and strong wet reflections, but central dark figure is barely identifiable and second distinct pedestrian with umbrella is not visible; no definite umbrellas. Neon lettering is unreadable, high contrast overly stylized. Partial setting adherence and pedestrian count/action failure. Actual512, 893.2029s (encode15.9031, denoise871.6053, decode/save5.3753), peak5930.74MiB. Original verified.
 - **First 15 SeFi Base:** 15/20 actual, total 11497.0208s, median 762.7773s, peak 5984.30MiB. 5 remaining before next model.
+- **SeFi-Image 1B Base / P16 (crowded midday market):** colorful tomatoes, leafy greens, stall awnings and multiple shoppers clearly present. Major realism failure: many facial features are melted or duplicated, overlapping body/hand anatomies visually confused; midday cue partly present but heavily saturated/high contrast. Actual512, 768.4229s (encode12.7088, denoise751.4988, decode/save3.9973), peak5836.81MiB. First attempt lost on cloud snapshot rollback; successful measured run only, original hash verified.
+- **SeFi-Image 1B Base / P17 (elderly man portrait):** silver hair, round spectacles and textured backdrop present; extreme crop, unnatural repeating scale-like skin texture, right eye/mouth region poorly rendered and glasses asymmetric. Major natural-face realism failure despite matching requested age/hair/accessory cues. Actual512,729.5256s (encode10.2433,denoise714.1739,decode/save4.8872), peak5962.02MiB. Original hash verified.
+- **SeFi-Image 1B Base / P18 (ballet dancer):** pale blue dress, empty studio and mirror on left, extended arms and one-foot balance all broadly present. Major anatomy failure: raised leg ends in an apparent hand-like shape rather than a foot, face distorted, right hand cropped, and supporting foot malformed. Not a realistic full-body photograph. Actual512,724.0321s (encode12.2068,denoise706.8529,decode/save4.7497), peak5962.02MiB. Original verified.
+- **SeFi-Image 1B Base / P19 (origami crane):** two hands fold bright yellow paper on a wooden table, nearby red/blue/green paper and apparent extra yellow scrap. Depicts an in-progress angular paper fold, not a recognizable crane; fingers unusually thick/distorted and crop prevents child-age verification. Partial action and color adherence, crane identity and precise number not confirmed. Actual512,736.0217s (encode11.6632,denoise719.5473,decode/save4.5493), peak5962.02MiB. Original verified.
+
+- **SeFi-Image 1B Base / P20 (mug count and color):** three blue cup-like forms with visible handles, first two appear fused; zero orange mugs. White background/row broadly present but counts, orange far right and separate mug shapes failed. Actual512,792.5800s (encode11.4469,denoise776.4001,save4.4382), peak5962.02MiB. Original verified.
+
+### Completed SeFi 1B Base 20/20
+- All 20 native 512×512 originals SHA-verified; total 15247.6033s (4.24 hours of successful measured generation), median 759.1056s, minimum 711.1901s, maximum 893.2029s, peak 5984.30MiB. Exact BF16 CPU 50 steps CFG4, no upscaling. Visual strengths: spatial geometry, lighthouse, interior, ramen and perfume; recurring proxy-text, count, hand/face realism and action failures. Note partial lost attempts omitted; resumed complete-step times retained. Next 1B Turbo, four steps at CFG1.
