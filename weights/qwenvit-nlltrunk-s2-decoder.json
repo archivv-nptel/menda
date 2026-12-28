@@ -1,0 +1,12 @@
+{
+  "source": "vae/qwenvit-nlltrunk-s2/qwenvit-nlltrunk-s2.pt",
+  "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+  "records_crc_verified": 155,
+  "source_selected_bytes": 609097612,
+  "dtype": "Original decoder tensor dtypes; no conversion",
+  "output_bytes": 609147613,
+  "sha256": "5a1546bc0da735980f5c0af47cb996da6c8c01cda3b04a14e889870c8a180968",
+  "tensor_counts": {
+    "decoder": 152274403
+  }
+}

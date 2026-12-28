@@ -1,0 +1,24 @@
+{
+  "tag": "eit-a",
+  "checkpoint": "weights/eit-a-bf16.pt",
+  "vae": "weights/e2e-flux-vae-sit-imagenet-s2.pt",
+  "stats": "weights/e2e-flux-vae-sit-imagenet-s2-latents-stats.pt",
+  "steps": 50,
+  "cfg": 7.0,
+  "guidance_interval": [
+    0.35,
+    1.0
+  ],
+  "sampler": "Euler",
+  "seed": 42,
+  "precision": "BF16 prior and CPU autocast, FP32 VAE and CLIP; FP64 Euler update",
+  "resolution": 512,
+  "device": "CPU",
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "load_seconds": 5.867256582999971,
+  "prior_params": 1334871360,
+  "prior_buffers": 1179648,
+  "vae_params": 83819683,
+  "clip_params": 123060480
+}

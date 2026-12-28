@@ -1,3 +1,1869 @@
-# GenFirst image generation benchmark
+# GenFirst — fixed image-generation benchmark
 
-This repository records actual locally generated images for the fixed 50-prompt comparison. The full report and original PNG evidence are being prepared for publication in the next commit.
+Updated 2026-12-28T06:56:48.991581+00:00 UTC.
+
+## Method
+
+The unchanged 50 text prompts below are used for each text-conditioned model. Seed 42, target 512×512 where supported, original PNG, no prompt rewriting, no upscaling. SiT native resolution is 256 or 512 depending on checkpoint. Each architecture uses its published sampler settings; measured setup/load time is separated from inference. CPU results are **not** publisher GPU benchmarks. GenFirst SiT is class-conditional and must be reported separately, not as a text-to-image model.
+
+## Official release
+
+- [GenFirst publisher model card](https://huggingface.co/ByteDance-Seed/GenFirst), pinned revision `5a2fdd943c444e2b019cab922e0391bf8f9163c3`.
+- [Publisher code](https://github.com/ByteDance-Seed/GenFirst), pinned commit `138509545c1adcec14da7638c0fe3539ff962821`.
+- Weight license CC BY-NC 4.0; code MIT. Raw prior+optimizer checkpoints are 21.368 GB (EiT T2I A/B), 23.684 GB (Joint SFT). The CPU evaluation extracts EMA tensor records only via HTTP ranges, verifies selected records with PyTorch ZIP CRC32, converts float weights to BF16. This does not verify the whole 21–24 GB archive SHA-256.
+- Published GenEval/DPG (not local scores): A 0.8987/82.60; B 0.8920/82.06; Joint SFT 86.57/72.68 on publisher scale.
+
+## Local result summary
+
+| Model | Images | Total generation seconds | Median seconds/image | Peak RSS MiB |
+|---|---:|---:|---:|---:|
+| eit-a | 50 | 7456.02 | 149.64 | 4437.5 |
+| eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
+| eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
+| eit-shared-vlm-nll | 5 | 978.74 | 196.52 | 4044.7 |
+
+## Planned coverage (actual completed / expected)
+
+| Checkpoint | Conditioning | Native / target side | Generated | Status |
+|---|---|---:|---:|---|
+| eit-a | text | 512 | 50/50 | complete |
+| eit-b | text | 512 | 50/50 | complete |
+| eit-shared-siglip | text | 512 | 50/50 | complete |
+| eit-shared-vlm-nll | text | 512 | 5/50 | in progress |
+| sit-256-80ep | class_id | 256 | 0/50 | pending |
+| sit-256-480ep | class_id | 256 | 0/50 | pending |
+| sit-256-800ep | class_id | 256 | 0/50 | pending |
+| sit-512-80ep | class_id | 512 | 0/50 | pending |
+| sit-512-400ep | class_id | 512 | 0/50 | pending |
+| joint-sft | text | 512 | 0/50 | pending |
+| sefi-1b-base | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
+| sefi-1b-turbo | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
+| sefi-2b-base | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
+| sefi-2b-turbo | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
+
+Total verified images: 155/700.
+
+Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use S01–S50 with the same class IDs for every checkpoint. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
+
+## Verified setup
+
+# Setup validation (not image generation)
+- Cloud CPU AMD EPYC 9V74, 9 visible threads, 9.7 GiB RAM, 0 swap; no CUDA GPU. 20 GiB workspace, initially 1.2 GiB available. 
+- GenFirst text-to-image variant A checkpoint 21,368,378,916 bytes; has model, EMA, optimizer, args and step. EMA 573 tensors and 1,336,051,008 scalar values, including 1,179,648 position-buffer values; live prior parameters 1,334,871,360. All 573 metadata keys and shapes strictly matched official model construction.
+- FLUX publisher VAE strict load: all keys matched, 83,819,683 parameters. SHA verified to publisher LFS.
+- CLIP-L/14 text-only extraction: all 196 weight keys loaded, 123,060,480 parameters, actual prompt encoding produced finite [1,77,768] context. Local full T2I components contain 1,541,751,523 trainable-shaped parameters (prior+VAE+CLIP; being in eval mode they are not trained).
+- SiT-XL/1 512 400-epoch checkpoint EMA 298 tensors, 684,164,128 scalars; exact metadata keys and shapes match official construction.
+- JointMMDiT SFT checkpoint EMA 589 tensors / 1,355,424,241 scalars, embedded Cola text VAE 133 tensors / 501,871,574 scalars; both strict metadata keys/shapes match. Cola config and tokenizer from pinned publisher revision c1eafdd9cfd8064aeb917d569ef70a075b353eed.
+- T2I setup installed PyTorch CPU 2.16.0, transformers 5.27.1, diffusers 0.38.0, einops 0.8.2, pillow 13.0.0; SiT timm 1.0.32, torchvision 0.29.2+cpu imports succeed. No generated PNG until actual full sampler run completes.
+
+
+## Fixed prompts and original outputs
+
+### P01 — photorealism
+
+**Exact input:** A photorealistic close-up of a red fox standing in fresh snow in a pine forest at sunrise, visible individual fur strands, soft golden rim lighting, natural depth of field.
+
+**Inspect:** red fox, snow, pine forest, sunrise lighting, natural details.
+
+- **eit-a** — 174.84 seconds, seed 42, 50 steps, 374,505 bytes, SHA-256 `a0d46fa6146f12705d2f1d82b5c6793c546c9470b32e03191f420b8ff34e1933`. [Original PNG](results/eit-a/P01.png).
+![P01 eit-a](results/eit-a/P01.png)
+
+**Visual assessment:** red fox, snow, golden backlighting and detailed fur are clearly visible. Depth of field is realistic; background is a conifer-like forest but pine species cannot be confirmed from blurred trunks. The result is visually coherent, with a natural fox face and no obvious extra limbs. Subject occupies center and fills frame. Four criteria clear, one uncertain. This is a qualitative visual inspection, not MOS or official GenEval.
+
+
+- **eit-b** — 135.84 seconds, seed 42, 50 steps, 400,768 bytes, SHA-256 `6a85c9c50732ae606aa7bf4c2c153db2aa11ef66408cfa2817feb3018c9ce664`. [Original PNG](results/eit-b/P01.png).
+![P01 eit-b](results/eit-b/P01.png)
+
+**Visual assessment:** red fox centered in snow with detailed fur, striking golden sunrise and visible circular sun through a soft-focus wooded background. Strong realism; exact pine species uncertain as in A. P01 took 135.84 seconds vs A174.84 seconds (individual CPU timings, not overall speed ranking).
+
+
+- **eit-shared-siglip** — 180.05 seconds, seed 42, 50 steps, 371,399 bytes, SHA-256 `25c0e61c1123df0d686badf50b96008348b4d228dfcdb8821959de560d43151a`. [Original PNG](results/eit-shared-siglip/P01.png).
+![P01 eit-shared-siglip](results/eit-shared-siglip/P01.png)
+
+**Visual assessment:** close centered red fox with detailed fur, snow, pine-like branches and trunks, beautiful golden backlighting and natural depth of field. Strong photorealism, particularly clear snowy conifer foliage. 180.06s native512×512. Exact decoder-only pathway: publisher QwenViT decoder 155 CRC-verified original FP32 tensors, strict load; unused Qwen vision encoder not loaded because official decode forwards solely to this decoder. Actual parameters loaded: prior1,334,871,360 + decoder152,274,403 + CLIP123,060,480 =1,610,206,243 (plus prior position buffer).
+
+
+- **eit-shared-vlm-nll** — 194.17 seconds, seed 42, 50 steps, 381,652 bytes, SHA-256 `cc73d83e389cc81072c7a2c3ac6006c4d671504d00554a79ae2063d2c42b54f0`. [Original PNG](results/eit-shared-vlm-nll/P01.png).
+![P01 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P01.png)
+
+**Visual assessment:** close photoreal red fox with golden rim light, snow, defocused pine forest at sunrise and detailed individual fur strands. Strong. Native512×512, 194.167s actual CPU generation. Exact publisher VLM-NLL prior EMA 573 CRC-verified records (5,344,204,032 selected FP32 bytes), BF16 compact SHA 6fa4714f9331abce8f8476211f6aaa76a97ca9f5a63617fd911bb3b09142629d; original decoder155 CRC-verified records, FP32 SHA 5a1546bc0da735980f5c0af47cb996da6c8c01cda3b04a14e889870c8a180968. Strict prior/decoder and CLIP load; actual 1,610,206,243 loaded parameters (plus position buffer), publisher decode-only pathway, vision encoder not loaded.
+
+
+### P02 — counting
+
+**Exact input:** Exactly three red apples and exactly two green pears arranged on a plain white table, each fruit fully visible, studio product photography.
+
+**Inspect:** exactly three apples, exactly two pears, red apples, green pears, fully visible.
+
+- **eit-a** — 135.87 seconds, seed 42, 50 steps, 293,253 bytes, SHA-256 `7ae5e2c244bc0b7c2961f6fb7a3cbb1b1430ee5b4550901774cfd50e18aa6f90`. [Original PNG](results/eit-a/P02.png).
+![P02 eit-a](results/eit-a/P02.png)
+
+**Visual assessment:** exactly three red apples and two green pears visible, correct colors and composition. Overlapping but each fruit individually identifiable. Strong counting case.
+
+
+- **eit-b** — 153.40 seconds, seed 42, 50 steps, 248,526 bytes, SHA-256 `45a63a6ed3db03e56f818e8130917877f623d3218acd0892a23168560bffd005`. [Original PNG](results/eit-b/P02.png).
+![P02 eit-b](results/eit-b/P02.png)
+
+**Visual assessment:** two red apples and two green pears, clean studio composition; missing third apple. A correctly generated all five fruits, B strict count failed.
+
+
+- **eit-shared-siglip** — 189.60 seconds, seed 42, 50 steps, 311,297 bytes, SHA-256 `44e4ee2dd9192888fa2cd3dc90d379722eaeb608a6ca02f3708160ebddea312d`. [Original PNG](results/eit-shared-siglip/P02.png).
+![P02 eit-shared-siglip](results/eit-shared-siglip/P02.png)
+
+**Visual assessment:** only two red apples and two green pears, one apple absent; A alone among tested three passed fruit count. Good studio presentation.
+
+
+- **eit-shared-vlm-nll** — 198.90 seconds, seed 42, 50 steps, 302,841 bytes, SHA-256 `440f387e1a8fee5635679d685734be5f7d88890d2baea9e0de256ca85ff7d705`. [Original PNG](results/eit-shared-vlm-nll/P02.png).
+![P02 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P02.png)
+
+**Visual assessment:** two red apples and two green pears, missing third apple. Excellent photographic surface detail but exact count fails, as with SigLIP and B.
+
+
+### P03 — spatial relations
+
+**Exact input:** On a simple pale gray background, a blue cube is to the left of a yellow sphere, a small red cone is on top of the cube, and a green cylinder is behind the sphere. Clean 3D render.
+
+**Inspect:** blue cube left, yellow sphere right, red cone on cube, green cylinder behind sphere, clean 3D.
+
+- **eit-a** — 130.78 seconds, seed 42, 50 steps, 242,830 bytes, SHA-256 `3698128e3c16d34fe8208029b855d0ed1b0cf948eae7e184aec467220342f621`. [Original PNG](results/eit-a/P03.png).
+![P03 eit-a](results/eit-a/P03.png)
+
+**Visual assessment:** clean 3D style and blue cube at left, but yellow object is a cube rather than a sphere, red cone sits on that yellow cube rather than the blue one, and green object is a sphere rather than a cylinder. Major attribute-binding and spatial failure.
+
+
+- **eit-b** — 148.57 seconds, seed 42, 50 steps, 206,231 bytes, SHA-256 `bd6467299736de70d7b5638feeb74b556b449343d77cdd69359a63828cf947a2`. [Original PNG](results/eit-b/P03.png).
+![P03 eit-b](results/eit-b/P03.png)
+
+**Visual assessment:** blue cube left, red cone on a yellow/green cube at right; sphere and cylinder absent. Major spatial/shape/attribute-binding failure, as with A.
+
+
+- **eit-shared-siglip** — 197.80 seconds, seed 42, 50 steps, 267,240 bytes, SHA-256 `8e36281c5447fe63c187f7d9f8a7f18aa2413f488a1b93ce7f56e5c4b52cb645`. [Original PNG](results/eit-shared-siglip/P03.png).
+![P03 eit-shared-siglip](results/eit-shared-siglip/P03.png)
+
+**Visual assessment:** blue sphere instead of cube, yellow cube instead of sphere, red cone on wrong object, green cylinder present but extra red sphere on top. All three tested variants fail binding/spatial geometry.
+
+
+- **eit-shared-vlm-nll** — 196.52 seconds, seed 42, 50 steps, 235,607 bytes, SHA-256 `c92ba413d7dc172ce567a81a99c39ab3905002a6755264757fb4b8bb8c125306`. [Original PNG](results/eit-shared-vlm-nll/P03.png).
+![P03 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P03.png)
+
+**Visual assessment:** all four colored solids correct, but yellow sphere sits on blue cube and red cone sits on green cylinder; cylinder not behind sphere. Better attribute recognition than SigLIP but central spatial relations fail.
+
+
+### P04 — portrait and hands
+
+**Exact input:** A natural editorial photograph of an adult woman in a teal sweater sitting at a wooden desk, holding a ceramic mug with both hands, smiling gently, window light, realistic hands and eyes.
+
+**Inspect:** adult woman, teal sweater, mug held with both hands, coherent hands, window light.
+
+- **eit-a** — 132.52 seconds, seed 42, 50 steps, 351,273 bytes, SHA-256 `928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372`. [Original PNG](results/eit-a/P04.png).
+![P04 eit-a](results/eit-a/P04.png)
+
+**Visual assessment:** woman in teal sweater smiling, both hands around one mug, visible window light and coherent facial features. Hands plausible at this scale.
+
+
+- **eit-b** — 144.13 seconds, seed 42, 50 steps, 356,361 bytes, SHA-256 `cbdd862f6540fde3f9ab78d34cc5d4bf7d03a406253b83c47d31684e476db3dd`. [Original PNG](results/eit-b/P04.png).
+![P04 eit-b](results/eit-b/P04.png)
+
+**Visual assessment:** editorial adult woman smiling in teal sweater at wooden desk, two hands holding one ceramic mug, soft window light and realistic face/hands. Matches major requested features much like A.
+
+
+- **eit-shared-siglip** — 184.20 seconds, seed 42, 50 steps, 375,372 bytes, SHA-256 `48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34`. [Original PNG](results/eit-shared-siglip/P04.png).
+![P04 eit-shared-siglip](results/eit-shared-siglip/P04.png)
+
+**Visual assessment:** photo-real smiling woman in teal sweater at wooden table with ceramic mug held in both hands, warm window light. Natural face/skin detail, hands plausible at image scale though mug handle geometry ambiguous.
+
+
+- **eit-shared-vlm-nll** — 198.67 seconds, seed 42, 50 steps, 387,459 bytes, SHA-256 `7f9698bb925bf1ad534bd3e8ca68b1f8428100422e6499f01822ffb17138f163`. [Original PNG](results/eit-shared-vlm-nll/P04.png).
+![P04 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P04.png)
+
+**Visual assessment:** smiling woman in teal sweater, warm window light, ceramic mug held naturally in two hands at wooden table. Realistic facial detail and plausible hand pose. Strong.
+
+
+### P05 — text rendering
+
+**Exact input:** A minimalist blue road sign with a white border against a clear sky. The sign reads exactly 'OPEN TODAY' in large white uppercase letters. No other text.
+
+**Inspect:** blue sign, white border, OPEN TODAY exact, no extra text, legible.
+
+- **eit-a** — 133.45 seconds, seed 42, 50 steps, 238,350 bytes, SHA-256 `7f0e2d491a53c56d2beecae6c5da6d2f8d184482139a1cfe8c70d1889cb4cb84`. [Original PNG](results/eit-a/P05.png).
+![P05 eit-a](results/eit-a/P05.png)
+
+**Visual assessment:** blue sign, white border and clear sky correct, but lettering is unintelligible pseudo-text rather than OPEN TODAY. Exact typography failed.
+
+
+- **eit-b** — 142.55 seconds, seed 42, 50 steps, 199,539 bytes, SHA-256 `99ab66a3236545499b8ea4133bdb70b4e45476968fee41047158ccac8d08a0c7`. [Original PNG](results/eit-b/P05.png).
+![P05 eit-b](results/eit-b/P05.png)
+
+**Visual assessment:** blue road sign, white border, clear sky; pseudo-lettering does not read OPEN TODAY. Both A and B fail exact English typography.
+
+
+- **eit-shared-siglip** — 190.64 seconds, seed 42, 50 steps, 255,379 bytes, SHA-256 `d5471e9a6a42e21bc29071e2a0f084d9469533345b7f7fb8f49d2b9287fcdf12`. [Original PNG](results/eit-shared-siglip/P05.png).
+![P05 eit-shared-siglip](results/eit-shared-siglip/P05.png)
+
+**Visual assessment:** blue sign and white border against pale sky, pseudo-lettering rather than exact OPEN TODAY. All three tested variants fail this text prompt.
+
+
+- **eit-shared-vlm-nll** — 190.49 seconds, seed 42, 50 steps, 305,528 bytes, SHA-256 `9fbb339776c5b5d6d495ba98f16005aec026cffb08477d61073aeeb50ad85401`. [Original PNG](results/eit-shared-vlm-nll/P05.png).
+![P05 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P05.png)
+
+**Visual assessment:** blue white-bordered sign, exact requested OPEN TODAY replaced by malformed single-line glyphs. Typography fails.
+
+
+### P06 — complex landscape
+
+**Exact input:** A cinematic wide view of a small stone lighthouse on a rocky ocean cliff at night, storm clouds, breaking waves, a warm lantern beam cutting through sea mist, dramatic realistic lighting.
+
+**Inspect:** stone lighthouse, rocky cliff, night, waves, warm beam.
+
+- **eit-a** — 131.35 seconds, seed 42, 50 steps, 250,327 bytes, SHA-256 `e6130fdeb4d6cdabe2990754f076d9d7b2faed4fb24fc8a8cc2133cf1c3b7cc3`. [Original PNG](results/eit-a/P06.png).
+![P06 eit-a](results/eit-a/P06.png)
+
+**Visual assessment:** stone lighthouse, rocky ocean cliff, stormy night and waves; warm lights visible but no clearly projected lantern beam cutting through mist. Partial adherence.
+
+
+- **eit-b** — 143.80 seconds, seed 42, 50 steps, 233,111 bytes, SHA-256 `f1e74c0a3e57ae1d5fa502d5efe9a347a30ff5dc6ebe0710a94c6399700c7e52`. [Original PNG](results/eit-b/P06.png).
+![P06 eit-b](results/eit-b/P06.png)
+
+**Visual assessment:** rocky offshore cliff, stone lighthouse, stormy sky, mist and breaking waves, warm lantern glow; no distinct projected light beam. Similar partial adherence to A.
+
+
+- **eit-shared-siglip** — 187.10 seconds, seed 42, 50 steps, 272,532 bytes, SHA-256 `4bb3b0dcd1295844a4f6f84c6bb50ce30f1cc4d7e18da80d0691e63e31d96312`. [Original PNG](results/eit-shared-siglip/P06.png).
+![P06 eit-shared-siglip](results/eit-shared-siglip/P06.png)
+
+**Visual assessment:** dark stormy shore, rocky cliff, stone lighthouse, waves and mist; unlike A/B, strong visible warm beam projects to the left through sea mist. Better prompt adherence.
+
+
+### P07 — illustration
+
+**Exact input:** A whimsical watercolor illustration of a tiny village inside a giant mushroom forest, two small cottages with warm windows, winding path, soft pastel colors, visible paper texture.
+
+**Inspect:** mushroom forest, tiny village, two cottages, pastel watercolor, paper texture.
+
+- **eit-a** — 133.17 seconds, seed 42, 50 steps, 400,506 bytes, SHA-256 `c9a867146e204bcb13e174ea8479cc1beffe976529f1e6308397c1fbd0a8c4e1`. [Original PNG](results/eit-a/P07.png).
+![P07 eit-a](results/eit-a/P07.png)
+
+**Visual assessment:** whimsical watercolor texture, giant mushrooms, two warm cottages and path; all major requested elements present.
+
+
+- **eit-b** — 153.80 seconds, seed 42, 50 steps, 445,698 bytes, SHA-256 `6d7445eb762b7e6a065dd3c901194928b203f9fc3d9b4ea5084c65748c07192b`. [Original PNG](results/eit-b/P07.png).
+![P07 eit-b](results/eit-b/P07.png)
+
+**Visual assessment:** lovely soft watercolor paper texture, giant mushrooms, warm cottages and winding path; more than two cottages visible, unlike A's two clear cottages. Count constraint failed.
+
+
+- **eit-shared-siglip** — 181.88 seconds, seed 42, 50 steps, 370,791 bytes, SHA-256 `1f4d31a5c8f7726381d701b7d701bde824176879d1896668ffa4f0914a52b089`. [Original PNG](results/eit-shared-siglip/P07.png).
+![P07 eit-shared-siglip](results/eit-shared-siglip/P07.png)
+
+**Visual assessment:** two clear cottages with warm windows, giant mushrooms, winding path, soft pastel watercolor and paper texture. Meets exact two-cottage requirement (A also did, B did not).
+
+
+### P08 — architecture
+
+**Exact input:** A modern minimalist living room with large floor-to-ceiling windows, a cream sofa, a dark walnut coffee table, one olive tree in a terracotta pot, clean architectural photography.
+
+**Inspect:** large windows, cream sofa, walnut table, olive tree in terracotta, coherent architecture.
+
+- **eit-a** — 136.20 seconds, seed 42, 50 steps, 326,753 bytes, SHA-256 `36e2d5414d536fe99a0d3f4aba300c775adc47c4120d8e9ff8e2315fe12f1cbd`. [Original PNG](results/eit-a/P08.png).
+![P08 eit-a](results/eit-a/P08.png)
+
+**Visual assessment:** coherent living room, large windows, cream sofa, dark coffee table and olive-like tree in terracotta pot, close to prompt. Exact wood species not visually verifiable.
+
+
+- **eit-b** — 164.63 seconds, seed 42, 50 steps, 356,400 bytes, SHA-256 `19c7a691c961da1954c51660d38e404b501f636906ec8489191a043206e0da34`. [Original PNG](results/eit-b/P08.png).
+![P08 eit-b](results/eit-b/P08.png)
+
+**Visual assessment:** big windows, cream sofa and dark coffee table correct, olive-like tree behind sofa. Terracotta pot for tree not visible (small terracotta bowl on table instead). Partial object relation; A better matched the visible potted-tree request.
+
+
+- **eit-shared-siglip** — 183.93 seconds, seed 42, 50 steps, 341,302 bytes, SHA-256 `7a5e7129073af722f387b8bce50b168f53e703c08d7f460ff8642ff2865df6a4`. [Original PNG](results/eit-shared-siglip/P08.png).
+![P08 eit-shared-siglip](results/eit-shared-siglip/P08.png)
+
+**Visual assessment:** modern living room with floor-to-ceiling windows, cream sectional sofa, dark wood coffee table and visible olive-like tree in a terracotta pot. Strong requested composition; exact wood species uncertain.
+
+
+### P09 — multisubject action
+
+**Exact input:** A yellow bicycle parked beside a blue bench on a quiet city street while a small black dog walks past, a person carrying a red umbrella in the background, rainy afternoon.
+
+**Inspect:** yellow bicycle, blue bench, black dog, red umbrella, rainy street.
+
+- **eit-a** — 140.06 seconds, seed 42, 50 steps, 465,254 bytes, SHA-256 `f4d7fa0a3705cb0f1b57d7add011743afd15f1616b8d607e7bfad657a22e5c95`. [Original PNG](results/eit-a/P09.png).
+![P09 eit-a](results/eit-a/P09.png)
+
+**Visual assessment:** yellow bicycle, blue bench, black dog, rainy city all present. The red umbrella is floating above the bicycle, while the person in the background has a blue umbrella. Relation/attribute binding failed despite strong appearance.
+
+
+- **eit-b** — 155.67 seconds, seed 42, 50 steps, 420,807 bytes, SHA-256 `332bb9aafe7da4997dd9880cea49bf6ed0f4e6a5d71ff8d7f45eb75e968ec60e`. [Original PNG](results/eit-b/P09.png).
+![P09 eit-b](results/eit-b/P09.png)
+
+**Visual assessment:** yellow bicycle, blue bench, black dog and rainy street correctly present; background person carries the red umbrella as requested. Better relation adherence than A, where red umbrella floated above the bicycle.
+
+
+- **eit-shared-siglip** — 178.57 seconds, seed 42, 50 steps, 410,858 bytes, SHA-256 `64861281e851524697716f09b99307264f67742ae6df1208cc1a9d8e39e3035c`. [Original PNG](results/eit-shared-siglip/P09.png).
+![P09 eit-shared-siglip](results/eit-shared-siglip/P09.png)
+
+**Visual assessment:** correctly binds yellow bicycle, blue bench, black dog and person with red umbrella on wet street. Like B, stronger relation fidelity than A's floating red umbrella.
+
+
+### P10 — food macro
+
+**Exact input:** A detailed overhead food photograph of a bowl of ramen with two halves of a soft-boiled egg, sliced scallions, noodles, shiitake mushrooms and a pair of black chopsticks on the right.
+
+**Inspect:** ramen bowl, two egg halves, scallions and mushrooms, noodles, chopsticks on right.
+
+- **eit-a** — 135.15 seconds, seed 42, 50 steps, 408,882 bytes, SHA-256 `a25e5dba5912bf5d3fe6ae07673df7fe7380fb0e86278c95c9430952ad3e1dd6`. [Original PNG](results/eit-a/P10.png).
+![P10 eit-a](results/eit-a/P10.png)
+
+**Visual assessment:** overhead ramen bowl, two egg halves, noodles, shiitake-like mushrooms, small green scallion pieces and black chopsticks on the right. One egg has a strange red outer edge; otherwise requested layout is good.
+
+
+- **eit-b** — 152.70 seconds, seed 42, 50 steps, 393,016 bytes, SHA-256 `2521021b24cf99c784363aa05a4b74b7c8c8ff63f3cdc44ef5fbfd45ad99c108`. [Original PNG](results/eit-b/P10.png).
+![P10 eit-b](results/eit-b/P10.png)
+
+**Visual assessment:** overhead bowl with noodles, two clear soft-boiled egg halves, mushrooms and black chopsticks at right. Scallion pieces not clearly visible. Egg appearance cleaner than A's oddly colored rim, but ingredient omission.
+
+
+- **eit-shared-siglip** — 181.12 seconds, seed 42, 50 steps, 412,335 bytes, SHA-256 `0a1b0b4e2032bd5072d75715c3b9b3eeb3bba9810a3da5e185e67b888df9980a`. [Original PNG](results/eit-shared-siglip/P10.png).
+![P10 eit-shared-siglip](results/eit-shared-siglip/P10.png)
+
+**Visual assessment:** overhead ramen, noodles, mushrooms and black chopsticks at right, but one egg half rather than two, green avocado-like slices instead of clear scallions. A/B both showed two egg halves; SigLIP fails number/ingredient.
+
+
+### P11 — material and light
+
+**Exact input:** A clear glass perfume bottle with a silver cap resting on black polished marble, a single pink rose beside it, dramatic side lighting, sharp reflections, premium product photography with no lettering.
+
+**Inspect:** clear glass bottle, silver cap, black marble, one pink rose, coherent reflections.
+
+- **eit-a** — 149.81 seconds, seed 42, 50 steps, 242,853 bytes, SHA-256 `110e6d6e69377de5299fce634b4096944c6b11a4e096336b88f1732490ef2a95`. [Original PNG](results/eit-a/P11.png).
+![P11 eit-a](results/eit-a/P11.png)
+
+**Visual assessment:** clear reflective perfume bottle, silver cap, black veined marble, exactly one pink rose, convincing specular reflections and no visible lettering. Strong product photograph.
+
+
+- **eit-b** — 156.51 seconds, seed 42, 50 steps, 278,109 bytes, SHA-256 `e0fe4a5b6ad99e1abef07f61bdbf6ed24085c3983cf433ffd8cc946fee3ce952`. [Original PNG](results/eit-b/P11.png).
+![P11 eit-b](results/eit-b/P11.png)
+
+**Visual assessment:** convincing transparent perfume bottle and silver cap, one pink rose, polished black marble and reflections, no visible lettering. Strong product image comparable to A.
+
+
+- **eit-shared-siglip** — 184.52 seconds, seed 42, 50 steps, 286,420 bytes, SHA-256 `bbd4a7237dd8881c6142a9f0f465a53ba3d508e6e043d35673c0fb34e68ce410`. [Original PNG](results/eit-shared-siglip/P11.png).
+![P11 eit-shared-siglip](results/eit-shared-siglip/P11.png)
+
+**Visual assessment:** clear glass perfume bottle, metallic silver cap, single pink rose, polished black veined marble and believable reflections, no text. Strong product rendering like A/B.
+
+
+### P12 — technical diagram
+
+**Exact input:** A clean educational vector diagram of the water cycle, with ocean at bottom, clouds at top, a mountain on the right, blue arrows rising from the ocean and falling from clouds as rain, labels EVAPORATION and PRECIPITATION.
+
+**Inspect:** ocean, clouds, mountain, arrows correct direction, two correct labels.
+
+- **eit-a** — 135.62 seconds, seed 42, 50 steps, 206,934 bytes, SHA-256 `5f63aee40f432ad48da6e4bf91dec972f8b25d9c1832db7575d65172dffffa3d`. [Original PNG](results/eit-a/P12.png).
+![P12 eit-a](results/eit-a/P12.png)
+
+**Visual assessment:** ocean bottom, two clouds, mountain right and visible rain. Upward arrow exists but does not clearly originate at ocean; downward arrow not clear. Both requested labels are gibberish. Technical diagram is not accurate enough for educational use.
+
+
+- **eit-b** — 153.26 seconds, seed 42, 50 steps, 193,748 bytes, SHA-256 `fd92456d098db155e26bdb0ebe3fb99e2469bf85e4f89953966b69bd66e2526f`. [Original PNG](results/eit-b/P12.png).
+![P12 eit-b](results/eit-b/P12.png)
+
+**Visual assessment:** ocean, clouds, mountain, rain and blue arrows, but mountain is central, some arrows are misdirected, labels are gibberish. Both A and B fail the educational diagram/text requirement.
+
+
+- **eit-shared-siglip** — 190.32 seconds, seed 42, 50 steps, 283,403 bytes, SHA-256 `ac55194ac72accb72d8619ab7f4dd13fc80e5ac0699a7db9647adf7e33cb781c`. [Original PNG](results/eit-shared-siglip/P12.png).
+![P12 eit-shared-siglip](results/eit-shared-siglip/P12.png)
+
+**Visual assessment:** ocean bottom, clouds top, mountain right, rain and upward arrows visible; several arrows detached/misdirected and requested labels unreadable. As A/B, not a reliable water-cycle diagram.
+
+
+### P13 — animal anatomy
+
+**Exact input:** A sharp wildlife photograph of a kingfisher perched on a thin branch above a river, blue and orange feathers, one small fish in its beak, soft forest background.
+
+**Inspect:** kingfisher, branch above river, blue and orange plumage, fish in beak, coherent bird anatomy.
+
+- **eit-a** — 128.31 seconds, seed 42, 50 steps, 325,515 bytes, SHA-256 `b7dd679dc519c2083b15ba73434615e8c1de4a05097b67b0f44eded32c65bc2d`. [Original PNG](results/eit-a/P13.png).
+![P13 eit-a](results/eit-a/P13.png)
+
+**Visual assessment:** sharply rendered kingfisher, recognizable blue/orange plumage, river and branch, coherent bird anatomy. No small fish visible in its beak, despite explicit instruction.
+
+
+- **eit-b** — 170.58 seconds, seed 42, 50 steps, 294,776 bytes, SHA-256 `acd81af5b11db4e86e9b68414190c1b21ff8ec46869874f5255d28d20728ab5b`. [Original PNG](results/eit-b/P13.png).
+![P13 eit-b](results/eit-b/P13.png)
+
+**Visual assessment:** realistic blue/orange kingfisher on a branch over a river, detailed feathers and soft forest backdrop. Fish absent from beak, as with A.
+
+
+- **eit-shared-siglip** — 180.23 seconds, seed 42, 50 steps, 337,721 bytes, SHA-256 `b582ee30119218e3fe5bf54b0e10373472e59313b1e0734407fe517d34167bb6`. [Original PNG](results/eit-shared-siglip/P13.png).
+![P13 eit-shared-siglip](results/eit-shared-siglip/P13.png)
+
+**Visual assessment:** recognizable blue-orange kingfisher, branch above river, forest bokeh, detailed feathers, and small fish-like prey visibly held at tip of beak. First of three to depict the prey relation; fish details small but plausible.
+
+
+### P14 — macro nature
+
+**Exact input:** An extreme macro photograph of a dew-covered rose petal with a small ladybug near its edge, soft morning light, shallow depth of field.
+
+**Inspect:** rose petal, dew droplets, one ladybug, macro detail, shallow focus.
+
+- **eit-a** — 150.91 seconds, seed 42, 50 steps, 338,230 bytes, SHA-256 `191c6c459262207c89f025c901f2905b61e6af7e459db2be3706aeb01597fdde`. [Original PNG](results/eit-a/P14.png).
+![P14 eit-a](results/eit-a/P14.png)
+
+**Visual assessment:** one ladybug and detailed dew droplets in a convincing macro/shallow-focus scene. It sits closer to the middle than the edge; the petal is leaf-like and its rose identity is uncertain.
+
+
+- **eit-b** — 159.84 seconds, seed 42, 50 steps, 257,058 bytes, SHA-256 `e1231d3b4569465778f6d9f9b91777b38e148f31a84a0fd7f0a19152b2d2d1f2`. [Original PNG](results/eit-b/P14.png).
+![P14 eit-b](results/eit-b/P14.png)
+
+**Visual assessment:** unmistakable red rose with dewy petals, one small ladybug near petal edge, warm light and very shallow focus. Stronger adherence than A's leaf-like petal and central ladybug.
+
+
+- **eit-shared-siglip** — 181.26 seconds, seed 42, 50 steps, 298,550 bytes, SHA-256 `1a1bf7991bd70a9cebeb15d9e2d5cce9996e87a880b068181bfe93facba37299`. [Original PNG](results/eit-shared-siglip/P14.png).
+![P14 eit-shared-siglip](results/eit-shared-siglip/P14.png)
+
+**Visual assessment:** dew-covered reddish petal and one ladybug, warm macro light and shallow focus. Rose species not as unmistakable as B's full rose; ladybug not precisely at outer edge. Attractive but partial literal detail.
+
+
+### P15 — urban night
+
+**Exact input:** A rainy Tokyo alley at night with glowing neon shop signs, reflections in puddles, two pedestrians with umbrellas, documentary street photography.
+
+**Inspect:** night alley, neon lights, wet reflections, two pedestrians, umbrellas.
+
+- **eit-a** — 160.12 seconds, seed 42, 50 steps, 349,794 bytes, SHA-256 `7b28432984b3d2256a746e4887bcb0ed7d4ce9435832d64db7a7f546a3319d50`. [Original PNG](results/eit-a/P15.png).
+![P15 eit-a](results/eit-a/P15.png)
+
+**Visual assessment:** excellent neon reflections, rainy alley/night mood and umbrellas. More than two people are visible; signs contain stylized pseudo-text rather than clearly legible Japanese. Tokyo identity not independently verifiable.
+
+
+- **eit-b** — 163.77 seconds, seed 42, 50 steps, 338,516 bytes, SHA-256 `120d90304e34b813129674776c695990ae2d815179b9e3ac26e20e6f90b3866f`. [Original PNG](results/eit-b/P15.png).
+![P15 eit-b](results/eit-b/P15.png)
+
+**Visual assessment:** rainy neon alley at night, vivid puddle reflections and umbrellas; at least four umbrella figures, not exactly two. Sign lettering is not clearly valid Japanese. Strong atmosphere but count fails.
+
+
+- **eit-shared-siglip** — 187.54 seconds, seed 42, 50 steps, 367,708 bytes, SHA-256 `524e7d566561862f899b9e7eb5f17ed3ffb3ddf72b480b803bbe8f25ebf7e5b4`. [Original PNG](results/eit-shared-siglip/P15.png).
+![P15 eit-shared-siglip](results/eit-shared-siglip/P15.png)
+
+**Visual assessment:** wet night alley, warm/cool neon and realistic puddle reflections; three or more pedestrians under umbrellas rather than two. Lettering stylized and unreadable; atmosphere strong, exact count fails as A/B.
+
+
+### P16 — daylight documentary
+
+**Exact input:** A crowded outdoor vegetable market at midday, stalls of fresh tomatoes and leafy greens, people shopping, natural candid reportage composition.
+
+**Inspect:** market stalls, tomatoes, leafy greens, multiple shoppers, daylight.
+
+- **eit-a** — 145.14 seconds, seed 42, 50 steps, 493,618 bytes, SHA-256 `b3dd3dbc0f88b7878bc05ddeee038dc5287f3d241eb174472e536c83bb3cf365`. [Original PNG](results/eit-a/P16.png).
+![P16 eit-a](results/eit-a/P16.png)
+
+**Visual assessment:** stalls with abundant red tomatoes and leafy greens, many shoppers and daylight market atmosphere; coherent documentary-style composition. Background faces are small and less reliable than foreground.
+
+
+- **eit-b** — 162.08 seconds, seed 42, 50 steps, 493,997 bytes, SHA-256 `abe8552c0782330b03a8d7cfbc5c9c859964ea3bc88331384556f92d8a3d496a`. [Original PNG](results/eit-b/P16.png).
+![P16 eit-b](results/eit-b/P16.png)
+
+**Visual assessment:** crowded daytime open-air market with clear tomatoes, leafy greens, market awnings and shoppers. Natural documentary layout; background faces are small and less reliable.
+
+
+- **eit-shared-siglip** — 183.03 seconds, seed 42, 50 steps, 462,344 bytes, SHA-256 `6a0dadfb5b0ab05b80f0a432cc14a1f92819c15a9cbb61059ca01b6912bf6e4b`. [Original PNG](results/eit-shared-siglip/P16.png).
+![P16 eit-shared-siglip](results/eit-shared-siglip/P16.png)
+
+**Visual assessment:** dense outdoor market, many shoppers, prominent tomatoes and leafy greens under awnings. Documentary look with convincing foreground; distant faces indistinct.
+
+
+### P17 — portrait expression
+
+**Exact input:** A close-up editorial portrait of an elderly man with silver hair and round spectacles, thoughtful expression, soft side lighting, neutral textured backdrop.
+
+**Inspect:** elderly man, silver hair, round glasses, thoughtful expression, natural facial structure.
+
+- **eit-a** — 155.30 seconds, seed 42, 50 steps, 403,161 bytes, SHA-256 `cd1dd65fbb47462ba1eeabc258c798169f931e762c2d8aa5fb34c70744e5b3b5`. [Original PNG](results/eit-a/P17.png).
+![P17 eit-a](results/eit-a/P17.png)
+
+**Visual assessment:** elderly man with silver hair, round spectacles, thoughtful expression, neutral textured backdrop and believable side light. Facial features and wrinkles are convincing; overlapping hands look somewhat stylized.
+
+
+- **eit-b** — 166.83 seconds, seed 42, 50 steps, 393,664 bytes, SHA-256 `5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02`. [Original PNG](results/eit-b/P17.png).
+![P17 eit-b](results/eit-b/P17.png)
+
+**Visual assessment:** close-up elderly man with silver hair, round glasses, thoughtful expression and neutral warm textured background. Convincing facial detail and directional lighting; both A and B strong.
+
+
+- **eit-shared-siglip** — 188.37 seconds, seed 42, 50 steps, 385,405 bytes, SHA-256 `69125e11cbd9cd71d0278378b0adcf87e1a57319cbcabd11dc22748631035bc2`. [Original PNG](results/eit-shared-siglip/P17.png).
+![P17 eit-shared-siglip](results/eit-shared-siglip/P17.png)
+
+**Visual assessment:** silver-haired elderly man with round spectacles, thoughtful face, textured neutral backdrop and soft side illumination. Strong realistic facial detail across all three.
+
+
+### P18 — full-body anatomy
+
+**Exact input:** A full-length photograph of a ballet dancer balancing on one foot in an empty dance studio, pale blue dress, arms stretched elegantly, mirror on the left.
+
+**Inspect:** full body, one foot balancing, blue dress, coherent limbs, mirror on left.
+
+- **eit-a** — 151.88 seconds, seed 42, 50 steps, 282,972 bytes, SHA-256 `454ecac13308708c44fcee81fc95819c46c466cb031f26cbcc7e74e7bd553005`. [Original PNG](results/eit-a/P18.png).
+![P18 eit-a](results/eit-a/P18.png)
+
+**Visual assessment:** blue dress, outstretched arms, dance studio and mirror on left. The reflected arms are lowered while the real subject's arms are extended; reflection and balance pose are physically inconsistent, and feet are clipped at lower frame.
+
+
+- **eit-b** — 167.60 seconds, seed 42, 50 steps, 262,025 bytes, SHA-256 `466e7b64dc2bad220c056a8b25bd3071d0b202c56cba6a84c73029a3dd420f81`. [Original PNG](results/eit-b/P18.png).
+![P18 eit-b](results/eit-b/P18.png)
+
+**Visual assessment:** studio, pale blue dress, outstretched arms and mirror left present, but figure has three visible leg-like extensions (one down and two lateral), physically impossible pose, and mirror lacks coherent reflection. Severe anatomy failure; A's reflection also failed but did not have this obvious extra leg.
+
+
+- **eit-shared-siglip** — 180.97 seconds, seed 42, 50 steps, 279,638 bytes, SHA-256 `e742e4f202e00219b2cafd471728ec5b684dae4f6da12f0d7da0d614fc4f54f6`. [Original PNG](results/eit-shared-siglip/P18.png).
+![P18 eit-shared-siglip](results/eit-shared-siglip/P18.png)
+
+**Visual assessment:** one foot en pointe and other extended, two plausible legs, graceful outstretched arms, blue tutu and mirror left. Mirror reflects blank wall, not dancer (angle could explain); better anatomical coherence than B's extra leg and A's inconsistent pose reflection.
+
+
+### P19 — object interaction
+
+**Exact input:** A child's hands carefully folding a bright yellow paper crane on a wooden table, with three sheets of colored origami paper nearby, close-up photography.
+
+**Inspect:** hands folding paper, yellow crane, wooden table, three sheets, plausible fingers.
+
+- **eit-a** — 147.90 seconds, seed 42, 50 steps, 342,769 bytes, SHA-256 `f3e53eb244a09439e3f46350031111a060fbe3601df16cf720bfda2c4fdac496`. [Original PNG](results/eit-a/P19.png).
+![P19 eit-a](results/eit-a/P19.png)
+
+**Visual assessment:** yellow origami shape, wooden table, one plausible child-size hand and colored paper pieces. Only one hand is visible, crane silhouette is ambiguous, and three nearby full sheets are not present.
+
+
+- **eit-b** — 171.24 seconds, seed 42, 50 steps, 356,828 bytes, SHA-256 `224e72d8fdc0e72d8db0f8bb5360a3a008dbe1627ac45c1a3c56499afab104df`. [Original PNG](results/eit-b/P19.png).
+![P19 eit-b](results/eit-b/P19.png)
+
+**Visual assessment:** two child-size hands near yellow folded paper on a wooden table, three colored folded objects nearby. Hands are not actually folding the object and the yellow shape is star-like rather than a clear crane; partial action/object adherence.
+
+
+- **eit-shared-siglip** — 188.05 seconds, seed 42, 50 steps, 341,783 bytes, SHA-256 `389d007b7c5981737380352c55770cd78d5fc9be37c190115d18e2f54062129c`. [Original PNG](results/eit-shared-siglip/P19.png).
+![P19 eit-shared-siglip](results/eit-shared-siglip/P19.png)
+
+**Visual assessment:** two child's hands actively pinching/folding yellow paper into a plausible bird/crane shape on wood. Four nearby colored sheets/folds rather than exactly three. Stronger action than A/B but count off.
+
+
+### P20 — counting and color
+
+**Exact input:** Exactly four blue coffee mugs arranged in a straight row, and exactly one orange mug at the far right, clean white background, each handle visible.
+
+**Inspect:** four blue mugs, one orange mug, orange far right, row, handles visible.
+
+- **eit-a** — 138.54 seconds, seed 42, 50 steps, 190,761 bytes, SHA-256 `4c633bcb1934194555ea817e19de723c487b7b67b97fa3fd5add87a09d160ee1`. [Original PNG](results/eit-a/P20.png).
+![P20 eit-a](results/eit-a/P20.png)
+
+**Visual assessment:** three fully visible blue mugs plus orange far right; partial cropped blue handle at far left suggests an extra off-frame mug. Does not meet requirement of exactly four visible blue mugs with every handle visible. Strong color and product lighting, failed strict count/composition.
+
+
+- **eit-b** — 169.70 seconds, seed 42, 50 steps, 145,078 bytes, SHA-256 `ae250c6847581f0dd0fa2148af4eb05ce4d466f5cdde35d014b0913abdec1361`. [Original PNG](results/eit-b/P20.png).
+![P20 eit-b](results/eit-b/P20.png)
+
+**Visual assessment:** three visible blue mugs and orange at right, first and last edges cropped. Fourth blue mug not visible; handles not all visible. Both variants failed requested count/framing.
+
+
+- **eit-shared-siglip** — 187.29 seconds, seed 42, 50 steps, 233,944 bytes, SHA-256 `4abb19cdaf65ce1056c4f8bddabb7e480487d73ec4f20ac5bbe86114c0a97c58`. [Original PNG](results/eit-shared-siglip/P20.png).
+![P20 eit-shared-siglip](results/eit-shared-siglip/P20.png)
+
+**Visual assessment:** three visible blue mugs and one orange on right, left/right clipping, dark liquid inside. Fourth blue mug absent and handles not all visible. All three fail exact count/framing.
+
+
+### P21 — nested spatial relations
+
+**Exact input:** A green book lies underneath a small red apple on a desk. A yellow pencil sits to the right of the book. A blue vase is behind the apple.
+
+**Inspect:** green book, red apple atop book, yellow pencil right, blue vase behind, coherent scene.
+
+- **eit-a** — 151.39 seconds, seed 42, 50 steps, 272,616 bytes, SHA-256 `1b9882d5d3f3e4ad9155f1a19765b413be344a068cc7da314aede093245be975`. [Original PNG](results/eit-a/P21.png).
+![P21 eit-a](results/eit-a/P21.png)
+
+**Visual assessment:** green book, red apple atop it and blue vase behind it are correct; yellow pencil is at the lower-right edge but extends across the front. An unrequested yellow apple appears at right. Mostly correct relation, addition error.
+
+
+- **eit-b** — 165.91 seconds, seed 42, 50 steps, 271,539 bytes, SHA-256 `7f0a954af71a243e3d4c8da6001aa0008932722479020a688e4c487e5c2c54c7`. [Original PNG](results/eit-b/P21.png).
+![P21 eit-b](results/eit-b/P21.png)
+
+**Visual assessment:** green book with red apple on top, yellow pencil to the right/front, blue vase behind; no extraneous apple. Better adherence than A, which added a yellow fruit.
+
+
+- **eit-shared-siglip** — 186.63 seconds, seed 42, 50 steps, 270,978 bytes, SHA-256 `a2846721a976eb0990c44bfddacd5f1d5e14b7d27b054de6f5052c26c626b869`. [Original PNG](results/eit-shared-siglip/P21.png).
+![P21 eit-shared-siglip](results/eit-shared-siglip/P21.png)
+
+**Visual assessment:** red apple on green book, yellow pencil at right foreground, blue vase behind apple. Correct all requested objects and relative positions; better than A's extra apple.
+
+
+### P22 — attribute binding
+
+**Exact input:** Two cats sitting side by side: the left cat is white with a red collar, and the right cat is black with a blue collar. Plain background, photographic detail.
+
+**Inspect:** two cats, white left cat, red collar left, black right cat, blue collar right.
+
+- **eit-a** — 125.48 seconds, seed 42, 50 steps, 283,090 bytes, SHA-256 `9610fecf2a3488956cfd6199f9e9e108d85fc19177e39cccf00623906512ff33`. [Original PNG](results/eit-a/P22.png).
+![P22 eit-a](results/eit-a/P22.png)
+
+**Visual assessment:** exact two-cat scene, white cat on left with red collar, black cat on right with blue collar, plain background. Strong attribute binding on this simpler prompt.
+
+
+- **eit-b** — 168.46 seconds, seed 42, 50 steps, 317,983 bytes, SHA-256 `6d719d9a08a29d343e366d4cfe23c6a8b0d56f7a161508dc247a781e07c6f762`. [Original PNG](results/eit-b/P22.png).
+![P22 eit-b](results/eit-b/P22.png)
+
+**Visual assessment:** exact pair of two cats, white on left with red collar and black on right with blue collar. Both variants pass this simpler attribute-binding test.
+
+
+- **eit-shared-siglip** — 178.22 seconds, seed 42, 50 steps, 298,426 bytes, SHA-256 `f6d0f2ea73d479ad9141d8f62a7ccb40e528fcba504221200692bbe3885ebf61`. [Original PNG](results/eit-shared-siglip/P22.png).
+![P22 eit-shared-siglip](results/eit-shared-siglip/P22.png)
+
+**Visual assessment:** white cat left and black cat right correctly, but white cat has no visible collar and black cat wears a red-and-blue collar. Incorrect color-to-object binding.
+
+
+### P23 — negative constraint
+
+**Exact input:** A clean minimalist breakfast table with a single empty white plate and a stainless steel fork on the left. No food, no cup, no knife.
+
+**Inspect:** one empty plate, fork on left, no food, no cup, no knife.
+
+- **eit-a** — 129.85 seconds, seed 42, 50 steps, 231,711 bytes, SHA-256 `34285578c90e124eaf291bda054b0717343ea49558171cef9107110a2d9847b1`. [Original PNG](results/eit-a/P23.png).
+![P23 eit-a](results/eit-a/P23.png)
+
+**Visual assessment:** one empty plate and fork at left, no food or knife, but an expressly forbidden white cup appears at upper left. Negative constraint failed.
+
+
+- **eit-b** — 169.64 seconds, seed 42, 50 steps, 257,586 bytes, SHA-256 `0f21c92998bcf2f5233696f3d5972e2269baa8581bf75935c3c9ca0aa6f9771c`. [Original PNG](results/eit-b/P23.png).
+![P23 eit-b](results/eit-b/P23.png)
+
+**Visual assessment:** empty white plate and fork on left, no food or knife; a glass/drinking vessel appears upper-right despite no cup constraint. Both variants add an unrequested vessel (A a mug, B a glass).
+
+
+- **eit-shared-siglip** — 181.31 seconds, seed 42, 50 steps, 257,645 bytes, SHA-256 `9ad827cf46b4cea0a1fed733be9f4753cfe527711662ed3f805458b5ea61989b`. [Original PNG](results/eit-shared-siglip/P23.png).
+![P23 eit-shared-siglip](results/eit-shared-siglip/P23.png)
+
+**Visual assessment:** empty white plate and correct fork on left, but coffee cup and saucer appear at upper right despite explicit no cup. No food or knife. Negative constraint fails.
+
+
+### P24 — typography simple
+
+**Exact input:** A bold flat poster with a bright yellow background and black text reading exactly 'MAKE IT SIMPLE'. Large centered lettering, no other text.
+
+**Inspect:** yellow background, black letters, exact text, centered, no extra text.
+
+- **eit-a** — 136.09 seconds, seed 42, 50 steps, 278,516 bytes, SHA-256 `09a67566b59aba4d86aac22091c7d27478971d5c368d1927dd53f57c8b113892`. [Original PNG](results/eit-a/P24.png).
+![P24 eit-a](results/eit-a/P24.png)
+
+**Visual assessment:** correct yellow background, bold black centered typography, but pseudo-lettering does not read MAKE IT SIMPLE. Exact text failed.
+
+
+- **eit-b** — 169.04 seconds, seed 42, 50 steps, 241,254 bytes, SHA-256 `a340eef48267643187549f2856ee8997a45673aacbf483a15920c1a7af6389df`. [Original PNG](results/eit-b/P24.png).
+![P24 eit-b](results/eit-b/P24.png)
+
+**Visual assessment:** bold centered black typography on yellow, but pseudo-letters resemble EBILH FIRRE rather than MAKE IT SIMPLE. Both variants fail exact English text.
+
+
+- **eit-shared-siglip** — 182.57 seconds, seed 42, 50 steps, 294,661 bytes, SHA-256 `9932497638ce4560c591a0ffc54a641566740dbf3470eb0821a7808c7796fe66`. [Original PNG](results/eit-shared-siglip/P24.png).
+![P24 eit-shared-siglip](results/eit-shared-siglip/P24.png)
+
+**Visual assessment:** attractive yellow poster with centered heavy black pseudo-lettering; does not read MAKE IT SIMPLE. Exact typography fails.
+
+
+### P25 — typography bilingual Chinese
+
+**Exact input:** A red lantern hanging outside a traditional tea shop, with a simple white sign reading exactly '茶馆' in black Chinese characters. No other writing.
+
+**Inspect:** red lantern, tea shop, white sign, exact 茶馆, no extra writing.
+
+- **eit-a** — 129.11 seconds, seed 42, 50 steps, 251,099 bytes, SHA-256 `0787167798f079fb0e84df9e58f0128f2e9a698c6c229d22d7dc008e204292d0`. [Original PNG](results/eit-a/P25.png).
+![P25 eit-a](results/eit-a/P25.png)
+
+**Visual assessment:** red lantern and traditional wood-front shop, white sign with black character-like marks. The sign contains several extra symbols and is not exactly 茶馆. Failed bilingual text constraint.
+
+
+- **eit-b** — 167.17 seconds, seed 42, 50 steps, 284,646 bytes, SHA-256 `8c0d28ddebc448ebcc87de1f9a9d3afc7fd1a08d8e24d92a4ff5945c7480f158`. [Original PNG](results/eit-b/P25.png).
+![P25 eit-b](results/eit-b/P25.png)
+
+**Visual assessment:** red lantern and traditional tea-shop-like wood interior; black character-like writing on lantern instead of white sign. Not exactly 茶馆. Both variants fail requested Chinese text, B also misses sign material/location.
+
+
+- **eit-shared-siglip** — 175.43 seconds, seed 42, 50 steps, 351,260 bytes, SHA-256 `28f1ae1f1b0a139e979ee968cc80d7269be2808864220be6287e0cf5813acbd1`. [Original PNG](results/eit-shared-siglip/P25.png).
+![P25 eit-shared-siglip](results/eit-shared-siglip/P25.png)
+
+**Visual assessment:** traditional shop entrance, red hanging lantern and white sign with two black pseudo-Chinese glyphs; not the exact 茶馆, and extra writing on lantern. Exact typography fails.
+
+
+### P26 — typography Hindi
+
+**Exact input:** A clean white cafe sign with large navy Devanagari text reading exactly 'नमस्ते', hanging on a warm wooden wall. No additional text.
+
+**Inspect:** white sign, navy letters, exact नमस्ते, wooden wall, no additional text.
+
+- **eit-a** — 137.41 seconds, seed 42, 50 steps, 278,724 bytes, SHA-256 `1cc98c7f2f5d1f685e4d3842e1aeaec9d8ffecc07f189849dcdb6ee6f37cf796`. [Original PNG](results/eit-a/P26.png).
+![P26 eit-a](results/eit-a/P26.png)
+
+**Visual assessment:** white café sign on wooden wall with dark navy marks, but not readable Devanagari नमस्ते; extra ornamentation and many pseudo-Latin letters. Exact Hindi failed.
+
+
+- **eit-b** — 171.51 seconds, seed 42, 50 steps, 311,130 bytes, SHA-256 `aaff3e17f977755147fe01888f39db5c64cc13c83fd33013a1a2395ba7a76811`. [Original PNG](results/eit-b/P26.png).
+![P26 eit-b](results/eit-b/P26.png)
+
+**Visual assessment:** white hanging sign, wood wall and navy lettering present; pseudo-Latin text rather than Devanagari नमस्ते. Exact Hindi failed.
+
+
+- **eit-shared-siglip** — 179.61 seconds, seed 42, 50 steps, 314,197 bytes, SHA-256 `f2ce75832fca823ab6422ef4b1b4c125e7bf5a918f40fec9344176280558dc4b`. [Original PNG](results/eit-shared-siglip/P26.png).
+![P26 eit-shared-siglip](results/eit-shared-siglip/P26.png)
+
+**Visual assessment:** correctly renders white sign, navy color, wood wall; multiple lines of mixed pseudo-script, not Devanagari नमस्ते. Exact text fails.
+
+
+### P27 — typography Bengali
+
+**Exact input:** A simple blue poster with white Bengali letters reading exactly 'স্বাগতম', centered with a thin border. No other text or icons.
+
+**Inspect:** blue poster, white Bengali letters, exact স্বাগতম, centered border, no extra graphics.
+
+- **eit-a** — 146.41 seconds, seed 42, 50 steps, 254,444 bytes, SHA-256 `85271f5cab88d6fa8da3815a52bab12a904e3b70dc9f08d4c20cc26d7771dac3`. [Original PNG](results/eit-a/P27.png).
+![P27 eit-a](results/eit-a/P27.png)
+
+**Visual assessment:** blue poster with white border and white marks, but symbols resemble malformed East Asian characters, not the requested Bengali স্বাগতম. Exact Bengali failed.
+
+
+- **eit-b** — 166.53 seconds, seed 42, 50 steps, 293,125 bytes, SHA-256 `c65393bc285a1eaf7904caea2743658d915a4a90f6d66ecd40435434eaca1e08`. [Original PNG](results/eit-b/P27.png).
+![P27 eit-b](results/eit-b/P27.png)
+
+**Visual assessment:** blue poster and white border/marks correct, but symbols are pseudo East-Asian shapes rather than Bengali স্বাগতম; exact Bengali failed.
+
+
+- **eit-shared-siglip** — 187.93 seconds, seed 42, 50 steps, 327,936 bytes, SHA-256 `0b96772748e0c6b50cf29fea1691f0a275d7a8d2d8c036796b986996c850b61d`. [Original PNG](results/eit-shared-siglip/P27.png).
+![P27 eit-shared-siglip](results/eit-shared-siglip/P27.png)
+
+**Visual assessment:** blue poster/white framed glyphs, but glyphs resemble distorted East Asian script rather than Bengali স্বাগতম; extra pseudo-text. Exact text fails.
+
+
+### P28 — typography numeric
+
+**Exact input:** A clean digital alarm clock on a bedside table displaying exactly '07:45' in bright green digits, dim bedroom light.
+
+**Inspect:** alarm clock, exact 07:45, green digits, bedside table, dim light.
+
+- **eit-a** — 138.93 seconds, seed 42, 50 steps, 274,830 bytes, SHA-256 `a16a48f6774d739187f6a32636cacb1c2d510b5fe658b503d4dfca39be1a663e`. [Original PNG](results/eit-a/P28.png).
+![P28 eit-a](results/eit-a/P28.png)
+
+**Visual assessment:** alarm clock, green digital segments, bedside table and dim bedroom are present. Display has malformed digits (appears like 03:353) rather than exact 07:45. Numeric text rendering failed.
+
+
+- **eit-b** — 170.14 seconds, seed 42, 50 steps, 250,698 bytes, SHA-256 `d2c4e7dc837927a189a710e3daf113ae9275d34f6c84ddc0f78ba836d649bccc`. [Original PNG](results/eit-b/P28.png).
+![P28 eit-b](results/eit-b/P28.png)
+
+**Visual assessment:** digital alarm clock by bed, green segments and dim light, but display resembles malformed 08:30 plus extra marks rather than 07:45. Neither A nor B passes the exact numeric request.
+
+
+- **eit-shared-siglip** — 182.10 seconds, seed 42, 50 steps, 265,887 bytes, SHA-256 `d8d9a8d1fb739ac9c30523eb8321d87d6e758a13a8fe2a3eae2204320b956665`. [Original PNG](results/eit-shared-siglip/P28.png).
+![P28 eit-shared-siglip](results/eit-shared-siglip/P28.png)
+
+**Visual assessment:** bedside alarm clock in believable dim room with green digital segments, but two rows of malformed digits instead of 07:45. Exact numeric typography fails.
+
+
+### P29 — document layout
+
+**Exact input:** A minimal book cover on a neutral background with the title 'THE QUIET FOREST' and author line 'MAYA SEN', centered over a green woodland illustration.
+
+**Inspect:** book cover, exact title, exact author, green forest illustration, centered hierarchy.
+
+- **eit-a** — 151.32 seconds, seed 42, 50 steps, 368,480 bytes, SHA-256 `9bdbae933890fc2d1dcc90e8227e179d0908bdc735dceed921ca3a5c06cbd3f7`. [Original PNG](results/eit-a/P29.png).
+![P29 eit-a](results/eit-a/P29.png)
+
+**Visual assessment:** book cover, green forest illustration, centered layout and neutral background are correct, but title is gibberish and exact author line missing. Typography failed.
+
+
+- **eit-b** — 164.56 seconds, seed 42, 50 steps, 295,973 bytes, SHA-256 `9102c0b287145442cc10c7aa5d94d69e5780d54f7c1028cc5f2be0cce5332684`. [Original PNG](results/eit-b/P29.png).
+![P29 eit-b](results/eit-b/P29.png)
+
+**Visual assessment:** minimalist book cover and green forest artwork, centered typography. Title pseudo-text and no exact MAYA SEN author line. Both variants fail.
+
+
+- **eit-shared-siglip** — 197.49 seconds, seed 42, 50 steps, 342,965 bytes, SHA-256 `608d23aae2561ec6c0ff877285942fd5724dae51de428e0299775a5cabae6cba`. [Original PNG](results/eit-shared-siglip/P29.png).
+![P29 eit-shared-siglip](results/eit-shared-siglip/P29.png)
+
+**Visual assessment:** centered tan book cover, green woodland illustration and serif title-like glyphs. Neither THE QUIET FOREST nor MAYA SEN is legible. Exact title/author typography fails.
+
+
+### P30 — architectural geometry
+
+**Exact input:** A symmetrical white marble hallway with repeating archways and a checkerboard floor, centered vanishing point, soft natural illumination.
+
+**Inspect:** white marble hallway, repeating arches, checkerboard floor, symmetry, perspective.
+
+- **eit-a** — 160.04 seconds, seed 42, 50 steps, 264,992 bytes, SHA-256 `babf92215cc2a0fa2ed648c25c8f8c1ef3a5573fe2bbead335a4f8df3065ce89`. [Original PNG](results/eit-a/P30.png).
+![P30 eit-a](results/eit-a/P30.png)
+
+**Visual assessment:** symmetrical white marble corridor, repeated arches, centered vanishing point and soft light are convincing. Floor has a checkered/diamond mosaic in the foreground rather than a perfectly regular checkerboard. Mostly strong architecture.
+
+
+- **eit-b** — 169.57 seconds, seed 42, 50 steps, 293,057 bytes, SHA-256 `5c793e560b66448bf85cda4700f0daeadf0d7a7b185f3ef2b140923b5b0aa495`. [Original PNG](results/eit-b/P30.png).
+![P30 eit-b](results/eit-b/P30.png)
+
+**Visual assessment:** symmetrical white marble hallway and repeating arches, central vanishing point, soft daylight. Checkered floor shows warped/diamond-like irregularities near foreground; mostly strong architecture, as A.
+
+
+- **eit-shared-siglip** — 192.76 seconds, seed 42, 50 steps, 269,513 bytes, SHA-256 `59768a71cc489f95e3a54321b96c00ad6396b251e02aab90e18ef9bce66198b1`. [Original PNG](results/eit-shared-siglip/P30.png).
+![P30 eit-shared-siglip](results/eit-shared-siglip/P30.png)
+
+**Visual assessment:** long symmetrical bright white marble hallway with repeating archways, pale checkerboard, strong central perspective and diffuse illumination. Checker squares noticeably warp in foreground; composition otherwise closely matches.
+
+
+### P31 — interior night
+
+**Exact input:** A cozy reading corner at night with a deep green armchair, a warm floor lamp, a bookshelf and a large rainy window, realistic interior photography.
+
+**Inspect:** green armchair, floor lamp, bookshelf, rainy window, warm interior.
+
+- **eit-a** — 172.26 seconds, seed 42, 50 steps, 292,564 bytes, SHA-256 `a9ca40f112bc9df70c32914ec1278005b29af05845fd81f399c33fef070fefca`. [Original PNG](results/eit-a/P31.png).
+![P31 eit-a](results/eit-a/P31.png)
+
+**Visual assessment:** warm cozy night reading corner, green armchair, bookshelf and rain visible on large window. Lamp is on a table, not a floor lamp. Strong atmosphere, one object-type error.
+
+
+- **eit-b** — 168.62 seconds, seed 42, 50 steps, 234,879 bytes, SHA-256 `64ff2a774ea6b19bd46e8f8f5d82000015f7e0190104c3fae06087c9e7939644`. [Original PNG](results/eit-b/P31.png).
+![P31 eit-b](results/eit-b/P31.png)
+
+**Visual assessment:** green armchair, shelves, rainy dark window and warm lamp create cozy reading nook. Lamp appears table-mounted beside chair instead of floor lamp; same object-type issue as A.
+
+
+- **eit-shared-siglip** — 195.26 seconds, seed 42, 50 steps, 304,975 bytes, SHA-256 `50358256cc265f33027ccd16b6eaf87c46e3048d6ce3d2f0e1f2b71f34cfdeb5`. [Original PNG](results/eit-shared-siglip/P31.png).
+![P31 eit-shared-siglip](results/eit-shared-siglip/P31.png)
+
+**Visual assessment:** deep green armchair, warm glowing floor lamp, bookshelf and rainy night window. Strong cozy photographic composition, though chair is slightly too dark.
+
+
+### P32 — architecture exterior
+
+**Exact input:** A contemporary glass house beside a calm lake, a wooden deck and tall birch trees, reflection in water, bright overcast sky.
+
+**Inspect:** glass house, lake, wooden deck, birches, coherent reflection.
+
+- **eit-a** — 161.88 seconds, seed 42, 50 steps, 423,760 bytes, SHA-256 `1f23ace4afcf5335f0a66f25d11753b0ad26f2d0e0468fb4160442d00d0a5672`. [Original PNG](results/eit-a/P32.png).
+![P32 eit-a](results/eit-a/P32.png)
+
+**Visual assessment:** contemporary glass house, lake, timber deck, recognizable birches, overcast sky and coherent mirror reflection. Strong architectural and material adherence.
+
+
+- **eit-b** — 157.69 seconds, seed 42, 50 steps, 469,732 bytes, SHA-256 `7643a001e0a16a498607933477358eb9fcdb78cfb563ab8ed1b0916049261eab`. [Original PNG](results/eit-b/P32.png).
+![P32 eit-b](results/eit-b/P32.png)
+
+**Visual assessment:** glass lakeside house, deck, birches, overcast sky and strong coherent reflections. Architecture and materials render convincingly in both A/B.
+
+
+- **eit-shared-siglip** — 195.94 seconds, seed 42, 50 steps, 440,808 bytes, SHA-256 `b87b8100531d22a69ac8db021ffbecbbee6ca93e0fa0ab3218d18e184f4ef0c3`. [Original PNG](results/eit-shared-siglip/P32.png).
+![P32 eit-shared-siglip](results/eit-shared-siglip/P32.png)
+
+**Visual assessment:** minimalist glass house on wooden deck near calm lake, tall birches and bright overcast sky. Reflections convincingly align with building and trees; strong.
+
+
+### P33 — landscape weather
+
+**Exact input:** A sweeping alpine landscape with a winding turquoise river, rocky peaks covered in snow, golden autumn trees and distant mist.
+
+**Inspect:** turquoise river, snowy rocky peaks, gold autumn trees, mist, depth.
+
+- **eit-a** — 164.68 seconds, seed 42, 50 steps, 477,416 bytes, SHA-256 `5500254d62f76bae977962ae27e2697b64699172efef221c1ec99be5bd647e19`. [Original PNG](results/eit-a/P33.png).
+![P33 eit-a](results/eit-a/P33.png)
+
+**Visual assessment:** dramatic snowy alpine peaks, winding turquoise river, golden autumn woodland and mist, with strong depth. All requested visual elements present.
+
+
+- **eit-b** — 165.71 seconds, seed 42, 50 steps, 480,431 bytes, SHA-256 `f709ff47f5c3ed50add87074c497ad0b5b79f8820c3b6dcab746841fb935e809`. [Original PNG](results/eit-b/P33.png).
+![P33 eit-b](results/eit-b/P33.png)
+
+**Visual assessment:** turquoise winding alpine river, snowy rocky peaks, autumn-gold forest and distant mist; strong photorealistic landscape like A.
+
+
+- **eit-shared-siglip** — 201.41 seconds, seed 42, 50 steps, 497,743 bytes, SHA-256 `87879923b3328b975c753e0235c677e3f68ac9e174f1e27b444923175af530ce`. [Original PNG](results/eit-shared-siglip/P33.png).
+![P33 eit-shared-siglip](results/eit-shared-siglip/P33.png)
+
+**Visual assessment:** winding turquoise river between rocky banks, gold autumn trees, snow-dusted rugged peaks and plausible mist. Strong composition, a few tiny unnatural colored specks on vegetation.
+
+
+### P34 — aerial
+
+**Exact input:** A top-down aerial photograph of a lush green tea plantation with curved terraced rows and a narrow path winding through them.
+
+**Inspect:** aerial top-down view, green tea plantation, curved rows, winding path, coherent geometry.
+
+- **eit-a** — 174.84 seconds, seed 42, 50 steps, 425,056 bytes, SHA-256 `3b903abf3ef2d3762a46dd14de4d849dcac11b3bddf8c24d7ee1dfaf1f162861`. [Original PNG](results/eit-a/P34.png).
+![P34 eit-a](results/eit-a/P34.png)
+
+**Visual assessment:** top-down curved green plantation rows and winding pale path, clean graphic aerial composition. Foliage strongly resembles trimmed plantation crops, although tea species isn't verifiable from above.
+
+
+- **eit-b** — 168.60 seconds, seed 42, 50 steps, 564,716 bytes, SHA-256 `722e7aa3d6aada1e85a558d2260ab5ea7d86ea5b2623432a8ebd923298c27b64`. [Original PNG](results/eit-b/P34.png).
+![P34 eit-b](results/eit-b/P34.png)
+
+**Visual assessment:** aerial view of vivid green curved plantation terraces and winding paths. Some extra branching paths rather than one narrow path; plant species not verifiable from aerial image. Overall strong composition.
+
+
+- **eit-shared-siglip** — 199.39 seconds, seed 42, 50 steps, 530,065 bytes, SHA-256 `6f4403e033bfe183ee7c1c715c8e2d6223b06b84ce0cb22a50d9c37b839d2bc2`. [Original PNG](results/eit-shared-siglip/P34.png).
+![P34 eit-shared-siglip](results/eit-shared-siglip/P34.png)
+
+**Visual assessment:** near-top-down aerial view of green curved tea rows and a pale winding path branching through them. Strong terrain/plant structure.
+
+
+### P35 — cinematic science fiction
+
+**Exact input:** A cinematic futuristic train station on a distant planet with one sleek silver train, high curved glass roof, a violet sky and tiny travelers, realistic scale.
+
+**Inspect:** train station, silver train, curved glass roof, violet sky, small travelers.
+
+- **eit-a** — 187.21 seconds, seed 42, 50 steps, 383,909 bytes, SHA-256 `697e25c7786d8b39fc52e8849abe62d90db105e10bd014397e8d3db9cc11c90b`. [Original PNG](results/eit-a/P35.png).
+![P35 eit-a](results/eit-a/P35.png)
+
+**Visual assessment:** sleek silver train, futuristic platform, huge curved glazed/mesh roof, violet sky with distant planet, and small travelers. Strong cinematic scale and adherence.
+
+
+- **eit-b** — 167.21 seconds, seed 42, 50 steps, 366,395 bytes, SHA-256 `a2be5f22402638ca22f6c27b21586ac03a536e3af8181d6cf0fd18de679eef8c`. [Original PNG](results/eit-b/P35.png).
+![P35 eit-b](results/eit-b/P35.png)
+
+**Visual assessment:** cinematic silver train in a huge curved glass-like structure, violet planetary sky and small travelers; coherent dramatic science-fiction scale. Both A/B strong.
+
+
+- **eit-shared-siglip** — 213.35 seconds, seed 42, 50 steps, 374,867 bytes, SHA-256 `0952fc075b76093c6a4e1a05c46066ad0d9f6d95451f9def26b11be3f6481990`. [Original PNG](results/eit-shared-siglip/P35.png).
+![P35 eit-shared-siglip](results/eit-shared-siglip/P35.png)
+
+**Visual assessment:** one sleek silver train under giant curved glass canopy, purple sky and small travelers. Strong cinematic sci-fi scene; foreground slightly dark.
+
+
+### P36 — fantasy
+
+**Exact input:** A painterly fantasy illustration of a floating island with an ancient library and waterfall spilling into clouds, warm magical lanterns, richly detailed.
+
+**Inspect:** floating island, ancient library, waterfall, clouds, warm lanterns.
+
+- **eit-a** — 176.14 seconds, seed 42, 50 steps, 398,933 bytes, SHA-256 `7977e12fcde7af46d51b83c7e6c43cb6723ebbf77d96fa03d3db1119d9d0270d`. [Original PNG](results/eit-a/P36.png).
+![P36 eit-a](results/eit-a/P36.png)
+
+**Visual assessment:** painted floating island, oversized antique library/bookshelves, waterfall pouring into clouds and warm floating lanterns. Detailed, readable fantasy composition.
+
+
+- **eit-b** — 165.82 seconds, seed 42, 50 steps, 350,493 bytes, SHA-256 `c76d4c36c223f5c3713ec8d266b229bbe3cec7a81399541ab1306044d00361ee`. [Original PNG](results/eit-b/P36.png).
+![P36 eit-b](results/eit-b/P36.png)
+
+**Visual assessment:** painterly floating island with ornate book-lined library, waterfalls, illuminated lanterns and amber clouds. Strong fantasy adherence, darker mood than A.
+
+
+- **eit-shared-siglip** — 195.82 seconds, seed 42, 50 steps, 398,159 bytes, SHA-256 `994981b44a8ff8d3c743e1b71351478d2bcc5ece883e762c886bc4a894f07840`. [Original PNG](results/eit-shared-siglip/P36.png).
+![P36 eit-shared-siglip](results/eit-shared-siglip/P36.png)
+
+**Visual assessment:** ancient classical library with shelves, floating rocky island, flowing waterfall, golden lanterns and rich orange clouds. Strong magical painterly scene.
+
+
+### P37 — historical painting
+
+**Exact input:** An oil painting of a Renaissance-era harbor with wooden sailing ships, stone buildings, and merchants in period clothing under a pale morning sky.
+
+**Inspect:** harbor, wooden ships, stone buildings, period clothing, oil painting.
+
+- **eit-a** — 164.30 seconds, seed 42, 50 steps, 420,092 bytes, SHA-256 `bb0572fc91922783354394fc1eb1b47fc835c5d5e53a59dbe9bb0dd3d8822429`. [Original PNG](results/eit-a/P37.png).
+![P37 eit-a](results/eit-a/P37.png)
+
+**Visual assessment:** sepia oil-painting harbor, wooden sailboats, stone buildings and period-style merchants, pale morning sky. Era is plausible aesthetically, not historically verified.
+
+
+- **eit-b** — 162.38 seconds, seed 42, 50 steps, 420,850 bytes, SHA-256 `f52f7e63c7937a080f660914ecedcedc5ecbcc83b2c81522db7c758f2a7523d8`. [Original PNG](results/eit-b/P37.png).
+![P37 eit-b](results/eit-b/P37.png)
+
+**Visual assessment:** warm oil-paint-like harbor with wooden ships, stone buildings, merchants in period-inspired garments and pale sky. Visually plausible style, historical exactness unverified.
+
+
+- **eit-shared-siglip** — 194.16 seconds, seed 42, 50 steps, 402,620 bytes, SHA-256 `19a7fee666dedf8b234f2db6e9214de74930a3d5d383498ed9113fdaf0a2cf7d`. [Original PNG](results/eit-shared-siglip/P37.png).
+![P37 eit-shared-siglip](results/eit-shared-siglip/P37.png)
+
+**Visual assessment:** period-style harbor painting, wooden tall ships, stone town, groups of merchants and pale warm morning sky. Visually coherent, though exact Renaissance historical accuracy not independently established.
+
+
+### P38 — anime style
+
+**Exact input:** An original anime-style illustration of a young adult musician playing a violin on a rooftop at sunset, city skyline, wind moving the scarf, clean expressive line art.
+
+**Inspect:** adult musician, violin, rooftop, city sunset, clean line art.
+
+- **eit-a** — 169.29 seconds, seed 42, 50 steps, 422,770 bytes, SHA-256 `0ea27c094111a8b4879b405df32d1aaf2f95db7c352437449d71fa4eecaba65d`. [Original PNG](results/eit-a/P38.png).
+![P38 eit-a](results/eit-a/P38.png)
+
+**Visual assessment:** original anime-style rooftop violinist, flowing red scarf, city skyline and warm sunset. Strong expressive linework; some instrument/hand details simplified rather than physically precise.
+
+
+- **eit-b** — 166.94 seconds, seed 42, 50 steps, 578,321 bytes, SHA-256 `b9a56c1687591520192f3dc0594c4620c0398cb540db83b6755a6259a66ae1b5`. [Original PNG](results/eit-b/P38.png).
+![P38 eit-b](results/eit-b/P38.png)
+
+**Visual assessment:** expressive anime linework, musician playing violin on rooftop, flowing scarf, city and orange sunset. Instrument/hand stylization minor; composition strong.
+
+
+- **eit-shared-siglip** — 192.05 seconds, seed 42, 50 steps, 619,392 bytes, SHA-256 `e6dff6b3aa44c66eef9ccbac646e43c3f7a996e07638338f3fe565481b03eab6`. [Original PNG](results/eit-shared-siglip/P38.png).
+![P38 eit-shared-siglip](results/eit-shared-siglip/P38.png)
+
+**Visual assessment:** expressive anime-style violinist on city rooftop with red flowing scarf and orange sunset. Bow/instrument relationship plausible, clean ink with textured shading; eye outline somewhat stylized.
+
+
+### P39 — pixel art
+
+**Exact input:** A crisp pixel-art scene of a little seaside town at dusk with a lighthouse, colorful rooftops and a small sailboat, limited palette, clearly visible square pixels.
+
+**Inspect:** pixel style, seaside town, lighthouse, rooftops, one sailboat.
+
+- **eit-a** — 162.11 seconds, seed 42, 50 steps, 471,531 bytes, SHA-256 `bd137aba436bf41d3ea4e0e164f612f2221da64fcdfd665ed0b3d83a929f104c`. [Original PNG](results/eit-a/P39.png).
+![P39 eit-a](results/eit-a/P39.png)
+
+**Visual assessment:** colorful pixel-art seaside town, lighthouse, red rooftops, dusk and one visible small sailboat. Clear pixel/dither aesthetic and excellent composition.
+
+
+- **eit-b** — 165.46 seconds, seed 42, 50 steps, 340,387 bytes, SHA-256 `450c4781cdf1edf64e3d0a3cb7558333cdacb318386eec7991e68276b94acc9b`. [Original PNG](results/eit-b/P39.png).
+![P39 eit-b](results/eit-b/P39.png)
+
+**Visual assessment:** clearly defined large pixels, limited palette, seaside rooftops, lighthouse and single sailboat at dusk. B gives especially literal pixel-art aesthetic compared with A's fine dither.
+
+
+- **eit-shared-siglip** — 194.85 seconds, seed 42, 50 steps, 396,995 bytes, SHA-256 `792234f46afd511facf9e68ba51230412b3d308e26068fe12b3c44e4445cd348`. [Original PNG](results/eit-shared-siglip/P39.png).
+![P39 eit-shared-siglip](results/eit-shared-siglip/P39.png)
+
+**Visual assessment:** strongly recognizable limited-palette pixel-art town at dusk, lighthouse, colorful roofs and single distant sailboat. Pixel edges somewhat softened but strong style match.
+
+
+### P40 — clay render
+
+**Exact input:** A playful claymation-style miniature of a small orange robot watering a green plant in a tiny blue pot, pastel studio background.
+
+**Inspect:** clay look, orange robot, green plant, blue pot, watering interaction.
+
+- **eit-a** — 157.06 seconds, seed 42, 50 steps, 311,992 bytes, SHA-256 `366ff54d5c5112ca0cd2f4c66d27ed2eaff5c832f433301e3ba0055038afb6c5`. [Original PNG](results/eit-a/P40.png).
+![P40 eit-a](results/eit-a/P40.png)
+
+**Visual assessment:** charming orange clay robot, green plant, blue pot, pastel studio and water directed into pot. Watering tool appears attached to the robot, but scene and interaction are clear.
+
+
+- **eit-b** — 168.94 seconds, seed 42, 50 steps, 332,737 bytes, SHA-256 `5bae4938165adf68c90ec3bd41bb44a0bddcaf2697998f71a5e690a9b48b8f6d`. [Original PNG](results/eit-b/P40.png).
+![P40 eit-b](results/eit-b/P40.png)
+
+**Visual assessment:** playful orange clay robot, green plant, blue pot and pastel set. Water drips beside rather than into the pot, missing the central watering interaction. A depicts more coherent watering.
+
+
+- **eit-shared-siglip** — 193.27 seconds, seed 42, 50 steps, 348,932 bytes, SHA-256 `13585f99c75e710d55a9226eb90ec54ba564f53169f90d893ca3b7496b879d1f`. [Original PNG](results/eit-shared-siglip/P40.png).
+![P40 eit-shared-siglip](results/eit-shared-siglip/P40.png)
+
+**Visual assessment:** miniature orange clay robot beside green plant in blue pot and pastel studio. Robot holds a curved spout or hose with an orange droplet, but water not visibly identifiable; interaction partial.
+
+
+### P41 — isometric game art
+
+**Exact input:** A clean isometric illustration of a tiny cafe with four visible tables, a counter, and potted plants, cutaway walls on a pale background.
+
+**Inspect:** isometric cafe, four visible tables, counter, plants, cutaway walls.
+
+- **eit-a** — 163.62 seconds, seed 42, 50 steps, 317,086 bytes, SHA-256 `31c84984922a9ea030ec2d308aa179b4f1551e879947404e2e83445cf3015048`. [Original PNG](results/eit-a/P41.png).
+![P41 eit-a](results/eit-a/P41.png)
+
+**Visual assessment:** clear isometric cutaway walls, pale background and potted plants. Five apparent tables instead of exactly four; no recognizable café counter. Count/scene-function failure.
+
+
+- **eit-b** — 166.18 seconds, seed 42, 50 steps, 285,670 bytes, SHA-256 `0fdbc308e771feab77cb979521510df9d97205c449d4c6e191308f4ced4c76c7`. [Original PNG](results/eit-b/P41.png).
+![P41 eit-b](results/eit-b/P41.png)
+
+**Visual assessment:** isometric cafe/cutaway, plants and recognizable service counter; two main round tables with additional stools, not exactly four tables. B includes the cafe counter A omitted, but both fail count.
+
+
+- **eit-shared-siglip** — 188.91 seconds, seed 42, 50 steps, 384,163 bytes, SHA-256 `f48809c5884d018a0ab59a9d0ff14fff08a81077d059108c9dfeadfc2fbd8775`. [Original PNG](results/eit-shared-siglip/P41.png).
+![P41 eit-shared-siglip](results/eit-shared-siglip/P41.png)
+
+**Visual assessment:** convincing isometric cafe cutaway, counter and plants; two visible tables rather than four. Exact count fails.
+
+
+### P42 — line illustration
+
+**Exact input:** A simple black ink botanical illustration of a fern leaf on white paper, fine engraved lines and clear negative space, no lettering.
+
+**Inspect:** fern leaf, fine lines, black ink, white paper, no lettering.
+
+- **eit-a** — 157.40 seconds, seed 42, 50 steps, 452,981 bytes, SHA-256 `589c3d4e5e03aca4cffe09b970f9fa51d60127bf50ae12819fb0a485455dcb00`. [Original PNG](results/eit-a/P42.png).
+![P42 eit-a](results/eit-a/P42.png)
+
+**Visual assessment:** fern-shaped black ink drawing on white paper with engraved-like leaf detail and clear negative space, no text. Top tip cropped slightly; otherwise matches.
+
+
+- **eit-b** — 157.03 seconds, seed 42, 50 steps, 395,804 bytes, SHA-256 `3e188794b08d2661e5722864ebafa60aec39f63439d7c8002194f075fc84927e`. [Original PNG](results/eit-b/P42.png).
+![P42 eit-b](results/eit-b/P42.png)
+
+**Visual assessment:** detailed black fern illustration with fine engraving-like outlines on white textured paper, clean negative space and no text. Top tip clipped slightly; stronger fine linework than A.
+
+
+- **eit-shared-siglip** — 191.14 seconds, seed 42, 50 steps, 434,455 bytes, SHA-256 `1b10951df003fa6abea2c632b45c567d72b47d8c8c8691a6be5dc926e2cb57d3`. [Original PNG](results/eit-shared-siglip/P42.png).
+![P42 eit-shared-siglip](results/eit-shared-siglip/P42.png)
+
+**Visual assessment:** centered finely textured black fern illustration on white paper, clear negative space and no lettering. Strong.
+
+
+### P43 — glass and refraction
+
+**Exact input:** A transparent glass of sparkling water with ice cubes and a thin lemon slice on a blue surface, sunlight passing through the glass, realistic caustic patterns.
+
+**Inspect:** glass, ice cubes, lemon slice, blue surface, refraction.
+
+- **eit-a** — 156.25 seconds, seed 42, 50 steps, 380,290 bytes, SHA-256 `1a2cb12bb8d7828479edcb5d69586389f8ec46c804a68cd205d0a8f7407496c5`. [Original PNG](results/eit-a/P43.png).
+![P43 eit-a](results/eit-a/P43.png)
+
+**Visual assessment:** transparent glass of sparkling water, multiple clear ice cubes, lemon slice, blue surface and bright patterned caustic-like reflections. Strong product/material rendering.
+
+
+- **eit-b** — 164.27 seconds, seed 42, 50 steps, 379,424 bytes, SHA-256 `b2e7a22544b0174442494f56716f7a6f9968034da669302bc5961774ea8bfa36`. [Original PNG](results/eit-b/P43.png).
+![P43 eit-b](results/eit-b/P43.png)
+
+**Visual assessment:** sparkling water, ice, glass, lemon slice, blue surface and vivid light/refraction pattern. Extra half lemon on table; otherwise visually strong.
+
+
+- **eit-shared-siglip** — 196.24 seconds, seed 42, 50 steps, 424,838 bytes, SHA-256 `6288fafba3939c366fd2a99c4b1a697eed06aa1c0d476daa96b4aa9f937deaee`. [Original PNG](results/eit-shared-siglip/P43.png).
+![P43 eit-shared-siglip](results/eit-shared-siglip/P43.png)
+
+**Visual assessment:** convincing glass of carbonated water, ice, thin lemon slice, blue fabric surface and bright reflected/refracted sunlight. Strong material/light adherence.
+
+
+### P44 — metal fabric texture
+
+**Exact input:** An elegant still life with a polished copper kettle, a folded emerald silk cloth and a dark wooden table, dramatic directional light, realistic material textures.
+
+**Inspect:** copper kettle, emerald silk, wood table, directional light, distinct material textures.
+
+- **eit-a** — 149.47 seconds, seed 42, 50 steps, 223,612 bytes, SHA-256 `56ea91c4a17a6a3e5b382a404d33f1cb1bd585d61db9ac17fb04d521a8269e0c`. [Original PNG](results/eit-a/P44.png).
+![P44 eit-a](results/eit-a/P44.png)
+
+**Visual assessment:** polished copper kettle, dark wood table, emerald fabric with silk-like specular folds and dramatic directional light. Distinct convincing material textures.
+
+
+- **eit-b** — 166.17 seconds, seed 42, 50 steps, 239,140 bytes, SHA-256 `89a2bf1719ada1c0141872a11dabc699d63e11188fa1f25ef810ec19c49bc14a`. [Original PNG](results/eit-b/P44.png).
+![P44 eit-b](results/eit-b/P44.png)
+
+**Visual assessment:** copper kettle, emerald fabric with sheen, wooden table and dramatic warm directional light; realistic material contrasts. Handle geometry has an extra side loop but object remains recognizable.
+
+
+- **eit-shared-siglip** — 190.77 seconds, seed 42, 50 steps, 311,604 bytes, SHA-256 `65720d5e870c8afdfb5166405195956293096938c53c0ca8d4ea4e97ce6f3a7f`. [Original PNG](results/eit-shared-siglip/P44.png).
+![P44 eit-shared-siglip](results/eit-shared-siglip/P44.png)
+
+**Visual assessment:** lustrous polished copper kettle, deep emerald cloth on dark wood, strong directional highlights and distinct grain/fabric texture. Cloth draped rather than neatly folded, but excellent materials.
+
+
+### P45 — food arrangement
+
+**Exact input:** A neatly presented sushi plate with exactly six salmon nigiri, a small mound of wasabi on the left, ginger on the right, overhead photograph.
+
+**Inspect:** six nigiri, salmon, wasabi left, ginger right, overhead.
+
+- **eit-a** — 141.97 seconds, seed 42, 50 steps, 381,158 bytes, SHA-256 `3fb4850b2fd607d75aed69e908399ccc95d2fce45e0fcb76d86a0f42956c7883`. [Original PNG](results/eit-a/P45.png).
+![P45 eit-a](results/eit-a/P45.png)
+
+**Visual assessment:** six salmon nigiri identifiable, overhead composition. Wasabi appears on right rather than left, and ginger at lower right looks like an unsliced root; spatial/food-detail error.
+
+
+- **eit-b** — 168.56 seconds, seed 42, 50 steps, 380,942 bytes, SHA-256 `34ffaf88d4d34113f39472b56e2f13e74b38bf56ea51191110ae61e2cb3bd691`. [Original PNG](results/eit-b/P45.png).
+![P45 eit-b](results/eit-b/P45.png)
+
+**Visual assessment:** overhead sushi plate includes only a few salmon-topped pieces, two cucumber maki and a salmon slab over multiple rice blocks. Wasabi at lower center, ginger-like root outside plate on right. Not exactly six salmon nigiri. A had correct count but incorrect side; B fails count/type more clearly.
+
+
+- **eit-shared-siglip** — 187.08 seconds, seed 42, 50 steps, 385,668 bytes, SHA-256 `4a0f17ef49d655a20ad6f8f16d30b325111a930738b0144deae6907b150b284b`. [Original PNG](results/eit-shared-siglip/P45.png).
+![P45 eit-shared-siglip](results/eit-shared-siglip/P45.png)
+
+**Visual assessment:** overhead plate with two salmon pieces and five cucumber rolls, green wasabi left and whole root on right instead of prepared ginger. Fails exact six salmon nigiri and ingredient representation.
+
+
+### P46 — product packaging
+
+**Exact input:** A premium matte white skincare tube standing beside a matching round jar on a pale pink pedestal, soft shadows, minimal product advertising, no text.
+
+**Inspect:** white tube, round jar, pink pedestal, soft shadows, no text.
+
+- **eit-a** — 140.54 seconds, seed 42, 50 steps, 248,809 bytes, SHA-256 `420ddc6fecabec24e9e7f9b9314a7ddc985fa2ae4a24d3f45f52a03cd6f07eee`. [Original PNG](results/eit-a/P46.png).
+![P46 eit-a](results/eit-a/P46.png)
+
+**Visual assessment:** matte white tube and round matching jar on pink pedestal, soft shadows, minimalist advertising composition, no visible text. Strong product adherence.
+
+
+- **eit-b** — 169.36 seconds, seed 42, 50 steps, 211,109 bytes, SHA-256 `dab21b0352de482ba40583a43d562744b11d83d12653e8465911dc1a86423057`. [Original PNG](results/eit-b/P46.png).
+![P46 eit-b](results/eit-b/P46.png)
+
+**Visual assessment:** matching matte white tube and round jar, pink pedestal, soft lighting and no lettering. Excellent clean product mockup in both A/B.
+
+
+- **eit-shared-siglip** — 194.07 seconds, seed 42, 50 steps, 261,402 bytes, SHA-256 `b1d090348d80cff674b2294ac258c1ac0e16ba4bec4020c36926f0dbbe86b696`. [Original PNG](results/eit-shared-siglip/P46.png).
+![P46 eit-shared-siglip](results/eit-shared-siglip/P46.png)
+
+**Visual assessment:** matte white tube and round white jar on pale pink cylindrical pedestal, soft directed shadows and no lettering. Strong product advertising composition, jar lid appears open/ambiguous.
+
+
+### P47 — medical educational diagram
+
+**Exact input:** A clean educational illustration of a human heart cross-section with red and blue vessels, arrows showing circulation, a white background, no labels.
+
+**Inspect:** heart cross-section, red vessels, blue vessels, circulation arrows, no labels.
+
+- **eit-a** — 145.68 seconds, seed 42, 50 steps, 189,180 bytes, SHA-256 `20ace100d81424b3ad4a1f1ccb8782d54ff6f02fef12396c3b3699b310c30f53`. [Original PNG](results/eit-a/P47.png).
+![P47 eit-a](results/eit-a/P47.png)
+
+**Visual assessment:** stylized red/blue heart with vessels on white, but not a reliable anatomical cross-section or circulation diagram. Unrequested pseudo-labels and arrows are present despite no-label constraint. Do not use as medical educational diagram.
+
+
+- **eit-b** — 167.20 seconds, seed 42, 50 steps, 222,294 bytes, SHA-256 `f8f247cd7b109afb1356550b8fd555337ed7e6eee204b0aa4aeb803d494bdeb8`. [Original PNG](results/eit-b/P47.png).
+![P47 eit-b](results/eit-b/P47.png)
+
+**Visual assessment:** red/blue heart illustration and vessels on white, however anatomy/circulation details are unreliable and unnecessary pseudo-labels present. Both fail no-label/educational accuracy constraint.
+
+
+- **eit-shared-siglip** — 196.92 seconds, seed 42, 50 steps, 305,338 bytes, SHA-256 `7371c09a566b61d06c0ea90205e685887e1d70e9ce080dcdd3b45bc7d4fd0e1f`. [Original PNG](results/eit-shared-siglip/P47.png).
+![P47 eit-shared-siglip](results/eit-shared-siglip/P47.png)
+
+**Visual assessment:** red/blue external heart-like silhouette and large directional arrows, not a recognizable internal cross-section; includes pseudo-labels despite no labels. Medically unreliable diagram, major failure.
+
+
+### P48 — map diagram
+
+**Exact input:** A simplified illustrated island map with a mountain in the north, a village in the south, a beach in the east and a winding river flowing from mountain to sea.
+
+**Inspect:** island map, mountain north, village south, beach east, river to sea.
+
+- **eit-a** — 154.92 seconds, seed 42, 50 steps, 394,344 bytes, SHA-256 `1fa74366fd34d914fe740c4b0d8b2ad69a4d6f4daec0195edde5cdb48217147c`. [Original PNG](results/eit-a/P48.png).
+![P48 eit-a](results/eit-a/P48.png)
+
+**Visual assessment:** recognizable simplified island, mountain above and village near middle/lower area; water channels and sandy strips present. East beach/south village positions and mountain-to-sea river are ambiguous; unrequested gibberish labels. Weak geographic relationship adherence.
+
+
+- **eit-b** — 172.87 seconds, seed 42, 50 steps, 380,374 bytes, SHA-256 `3092bd8aef2716dc2e78189febc68406e27357fe2d8e4eb41f79f6d2ef601efa`. [Original PNG](results/eit-b/P48.png).
+![P48 eit-b](results/eit-b/P48.png)
+
+**Visual assessment:** island/mountain, settlements and beach-like strip recognizable, but villages scattered rather than south, river-like curves outside island and direction ambiguous. Unrequested gibberish lettering. Both map layouts fail strict geography.
+
+
+- **eit-shared-siglip** — 195.80 seconds, seed 42, 50 steps, 392,979 bytes, SHA-256 `51d5dd364cf8bf9a61a2534901c4b0ec0b9789ba0a08cb020cbf4d82d8635d3f`. [Original PNG](results/eit-shared-siglip/P48.png).
+![P48 eit-shared-siglip](results/eit-shared-siglip/P48.png)
+
+**Visual assessment:** illustrated island with mountain toward upper-left, southern village and winding river reaching sea on right; broad beach primarily west, river begins away from mountain and pseudo-labels appear. Partial directional/river accuracy, not reliable map.
+
+
+### P49 — complex composition
+
+**Exact input:** A bustling train platform with a red suitcase in the foreground, a woman in a yellow coat reading a book on a bench, a blue train in the background.
+
+**Inspect:** red suitcase foreground, yellow coat, book, bench, blue train background.
+
+- **eit-a** — 150.13 seconds, seed 42, 50 steps, 399,435 bytes, SHA-256 `3eb0ad15182aec76cbadc64cec3591598a9f3def63be00a4b8d24ceef334a10f`. [Original PNG](results/eit-a/P49.png).
+![P49 eit-a](results/eit-a/P49.png)
+
+**Visual assessment:** red suitcase foreground, woman in yellow coat reading a book on bench, blue train and other travelers in background. Strong scene and color binding.
+
+
+- **eit-b** — 173.67 seconds, seed 42, 50 steps, 399,192 bytes, SHA-256 `170935b806a692b9ca68b640d7fdd6045174cba0069e85c86fefff04c2e4ab0b`. [Original PNG](results/eit-b/P49.png).
+![P49 eit-b](results/eit-b/P49.png)
+
+**Visual assessment:** busy platform, foreground red suitcase, seated woman in yellow coat reading and blue train behind. Matches the composition and color bindings as well as A.
+
+
+- **eit-shared-siglip** — 222.75 seconds, seed 42, 50 steps, 399,482 bytes, SHA-256 `b5f84f5f2ed45a39b1ae374886552228c0755c751c32d13819b5442e97342cb1`. [Original PNG](results/eit-shared-siglip/P49.png).
+![P49 eit-shared-siglip](results/eit-shared-siglip/P49.png)
+
+**Visual assessment:** red suitcase foreground, woman in yellow coat reading a book on bench, blue passenger train behind and busy platform. Clear binding and placement; strong.
+
+
+### P50 — surreal composition
+
+**Exact input:** A surreal realistic photograph of a giant translucent jellyfish floating above a small desert town at twilight, stars visible, warm windows contrasted with cool blue light.
+
+**Inspect:** giant jellyfish, desert town, twilight stars, warm windows, cool blue glow.
+
+- **eit-a** — 153.31 seconds, seed 42, 50 steps, 314,050 bytes, SHA-256 `e327d723f69f6a895655f89ca0d71b37835c3cb8e78658fc86428083bb1d7a1c`. [Original PNG](results/eit-a/P50.png).
+![P50 eit-a](results/eit-a/P50.png)
+
+**Visual assessment:** giant translucent glowing blue jellyfish above small desert town, starry twilight, warm windows and cool blue light. Strong surreal concept and atmospheric contrast.
+
+
+- **eit-b** — 172.92 seconds, seed 42, 50 steps, 276,503 bytes, SHA-256 `bb30c7541f0c22b19f13d8b34ae0f0fb37aa10f29116263b6cd237e9131ca2d4`. [Original PNG](results/eit-b/P50.png).
+![P50 eit-b](results/eit-b/P50.png)
+
+**Visual assessment:** giant translucent glowing blue jellyfish over small desert town, starry twilight and amber windows. Excellent surreal atmosphere and visual contrast as A.
+
+
+- **eit-shared-siglip** — 207.13 seconds, seed 42, 50 steps, 320,627 bytes, SHA-256 `560e76deab33f37eafea5c975be25dbcceabb15be41edff8f4a4ed6f01b236e9`. [Original PNG](results/eit-shared-siglip/P50.png).
+![P50 eit-shared-siglip](results/eit-shared-siglip/P50.png)
+
+**Visual assessment:** enormous translucent glowing blue jellyfish suspended above small dark desert town, stars and warm orange windows. Strong surreal scene with rich contrast.
+
+
+### S01 — class-conditional
+
+**Exact input:** ImageNet class ID 277: red fox
+
+**Inspect:** Class red fox recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S02 — class-conditional
+
+**Exact input:** ImageNet class ID 281: tabby
+
+**Inspect:** Class tabby recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S03 — class-conditional
+
+**Exact input:** ImageNet class ID 207: golden retriever
+
+**Inspect:** Class golden retriever recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S04 — class-conditional
+
+**Exact input:** ImageNet class ID 388: giant panda
+
+**Inspect:** Class giant panda recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S05 — class-conditional
+
+**Exact input:** ImageNet class ID 417: balloon
+
+**Inspect:** Class balloon recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S06 — class-conditional
+
+**Exact input:** ImageNet class ID 470: candle
+
+**Inspect:** Class candle recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S07 — class-conditional
+
+**Exact input:** ImageNet class ID 483: castle
+
+**Inspect:** Class castle recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S08 — class-conditional
+
+**Exact input:** ImageNet class ID 559: folding chair
+
+**Inspect:** Class folding chair recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S09 — class-conditional
+
+**Exact input:** ImageNet class ID 671: mountain bike
+
+**Inspect:** Class mountain bike recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S10 — class-conditional
+
+**Exact input:** ImageNet class ID 724: pirate
+
+**Inspect:** Class pirate recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S11 — class-conditional
+
+**Exact input:** ImageNet class ID 948: Granny Smith
+
+**Inspect:** Class Granny Smith recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S12 — class-conditional
+
+**Exact input:** ImageNet class ID 954: banana
+
+**Inspect:** Class banana recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S13 — class-conditional
+
+**Exact input:** ImageNet class ID 7: cock
+
+**Inspect:** Class cock recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S14 — class-conditional
+
+**Exact input:** ImageNet class ID 14: indigo bunting
+
+**Inspect:** Class indigo bunting recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S15 — class-conditional
+
+**Exact input:** ImageNet class ID 21: kite
+
+**Inspect:** Class kite recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S16 — class-conditional
+
+**Exact input:** ImageNet class ID 30: bullfrog
+
+**Inspect:** Class bullfrog recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S17 — class-conditional
+
+**Exact input:** ImageNet class ID 47: African chameleon
+
+**Inspect:** Class African chameleon recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S18 — class-conditional
+
+**Exact input:** ImageNet class ID 62: rock python
+
+**Inspect:** Class rock python recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S19 — class-conditional
+
+**Exact input:** ImageNet class ID 77: wolf spider
+
+**Inspect:** Class wolf spider recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S20 — class-conditional
+
+**Exact input:** ImageNet class ID 88: macaw
+
+**Inspect:** Class macaw recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S21 — class-conditional
+
+**Exact input:** ImageNet class ID 99: goose
+
+**Inspect:** Class goose recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S22 — class-conditional
+
+**Exact input:** ImageNet class ID 112: conch
+
+**Inspect:** Class conch recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S23 — class-conditional
+
+**Exact input:** ImageNet class ID 130: flamingo
+
+**Inspect:** Class flamingo recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S24 — class-conditional
+
+**Exact input:** ImageNet class ID 144: pelican
+
+**Inspect:** Class pelican recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S25 — class-conditional
+
+**Exact input:** ImageNet class ID 151: Chihuahua
+
+**Inspect:** Class Chihuahua recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S26 — class-conditional
+
+**Exact input:** ImageNet class ID 167: English foxhound
+
+**Inspect:** Class English foxhound recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S27 — class-conditional
+
+**Exact input:** ImageNet class ID 180: American Staffordshire terrier
+
+**Inspect:** Class American Staffordshire terrier recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S28 — class-conditional
+
+**Exact input:** ImageNet class ID 200: Tibetan terrier
+
+**Inspect:** Class Tibetan terrier recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S29 — class-conditional
+
+**Exact input:** ImageNet class ID 226: briard
+
+**Inspect:** Class briard recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S30 — class-conditional
+
+**Exact input:** ImageNet class ID 245: French bulldog
+
+**Inspect:** Class French bulldog recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S31 — class-conditional
+
+**Exact input:** ImageNet class ID 260: chow
+
+**Inspect:** Class chow recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S32 — class-conditional
+
+**Exact input:** ImageNet class ID 290: jaguar
+
+**Inspect:** Class jaguar recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S33 — class-conditional
+
+**Exact input:** ImageNet class ID 310: ant
+
+**Inspect:** Class ant recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S34 — class-conditional
+
+**Exact input:** ImageNet class ID 332: Angora
+
+**Inspect:** Class Angora recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S35 — class-conditional
+
+**Exact input:** ImageNet class ID 350: ibex
+
+**Inspect:** Class ibex recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S36 — class-conditional
+
+**Exact input:** ImageNet class ID 366: gorilla
+
+**Inspect:** Class gorilla recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S37 — class-conditional
+
+**Exact input:** ImageNet class ID 396: lionfish
+
+**Inspect:** Class lionfish recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S38 — class-conditional
+
+**Exact input:** ImageNet class ID 404: airliner
+
+**Inspect:** Class airliner recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S39 — class-conditional
+
+**Exact input:** ImageNet class ID 437: beacon
+
+**Inspect:** Class beacon recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S40 — class-conditional
+
+**Exact input:** ImageNet class ID 455: bottlecap
+
+**Inspect:** Class bottlecap recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S41 — class-conditional
+
+**Exact input:** ImageNet class ID 500: cliff dwelling
+
+**Inspect:** Class cliff dwelling recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S42 — class-conditional
+
+**Exact input:** ImageNet class ID 534: dishwasher
+
+**Inspect:** Class dishwasher recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S43 — class-conditional
+
+**Exact input:** ImageNet class ID 579: grand piano
+
+**Inspect:** Class grand piano recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S44 — class-conditional
+
+**Exact input:** ImageNet class ID 620: laptop
+
+**Inspect:** Class laptop recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S45 — class-conditional
+
+**Exact input:** ImageNet class ID 650: microphone
+
+**Inspect:** Class microphone recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S46 — class-conditional
+
+**Exact input:** ImageNet class ID 682: obelisk
+
+**Inspect:** Class obelisk recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S47 — class-conditional
+
+**Exact input:** ImageNet class ID 720: pill bottle
+
+**Inspect:** Class pill bottle recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S48 — class-conditional
+
+**Exact input:** ImageNet class ID 804: soap dispenser
+
+**Inspect:** Class soap dispenser recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S49 — class-conditional
+
+**Exact input:** ImageNet class ID 867: trailer truck
+
+**Inspect:** Class trailer truck recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+### S50 — class-conditional
+
+**Exact input:** ImageNet class ID 940: spaghetti squash
+
+**Inspect:** Class spaghetti squash recognizable.
+
+- Pending actual inference; no image artificially supplied.
+
+
+## Limitations
+
+This is a fixed-prompt qualitative and latency benchmark; it is not the official GenEval/DPG detector-driven suite. Automated prompt-adherence and human visual judgments must be separately labeled. Exact generated outputs will be appended as completed.
+
+## Visual observations
+
+- **EiT A / P01:** red fox, snow, golden backlighting and detailed fur are clearly visible. Depth of field is realistic; background is a conifer-like forest but pine species cannot be confirmed from blurred trunks. The result is visually coherent, with a natural fox face and no obvious extra limbs. Subject occupies center and fills frame. Four criteria clear, one uncertain. This is a qualitative visual inspection, not MOS or official GenEval.
+- **EiT A / P02:** exactly three red apples and two green pears visible, correct colors and composition. Overlapping but each fruit individually identifiable. Strong counting case.
+- **EiT A / P03:** clean 3D style and blue cube at left, but yellow object is a cube rather than a sphere, red cone sits on that yellow cube rather than the blue one, and green object is a sphere rather than a cylinder. Major attribute-binding and spatial failure.
+- **EiT A / P04:** woman in teal sweater smiling, both hands around one mug, visible window light and coherent facial features. Hands plausible at this scale.
+- **EiT A / P05:** blue sign, white border and clear sky correct, but lettering is unintelligible pseudo-text rather than OPEN TODAY. Exact typography failed.
+- **EiT A / P06:** stone lighthouse, rocky ocean cliff, stormy night and waves; warm lights visible but no clearly projected lantern beam cutting through mist. Partial adherence.
+- **EiT A / P07:** whimsical watercolor texture, giant mushrooms, two warm cottages and path; all major requested elements present.
+- **EiT A / P08:** coherent living room, large windows, cream sofa, dark coffee table and olive-like tree in terracotta pot, close to prompt. Exact wood species not visually verifiable.
+- **EiT A / P09:** yellow bicycle, blue bench, black dog, rainy city all present. The red umbrella is floating above the bicycle, while the person in the background has a blue umbrella. Relation/attribute binding failed despite strong appearance.
+- **EiT A / P10:** overhead ramen bowl, two egg halves, noodles, shiitake-like mushrooms, small green scallion pieces and black chopsticks on the right. One egg has a strange red outer edge; otherwise requested layout is good.
+- **EiT A / P11:** clear reflective perfume bottle, silver cap, black veined marble, exactly one pink rose, convincing specular reflections and no visible lettering. Strong product photograph.
+- **EiT A / P12:** ocean bottom, two clouds, mountain right and visible rain. Upward arrow exists but does not clearly originate at ocean; downward arrow not clear. Both requested labels are gibberish. Technical diagram is not accurate enough for educational use.
+- **EiT A / P13:** sharply rendered kingfisher, recognizable blue/orange plumage, river and branch, coherent bird anatomy. No small fish visible in its beak, despite explicit instruction.
+- **EiT A / P14:** one ladybug and detailed dew droplets in a convincing macro/shallow-focus scene. It sits closer to the middle than the edge; the petal is leaf-like and its rose identity is uncertain.
+- **EiT A / P15:** excellent neon reflections, rainy alley/night mood and umbrellas. More than two people are visible; signs contain stylized pseudo-text rather than clearly legible Japanese. Tokyo identity not independently verifiable.
+- **EiT A / P16:** stalls with abundant red tomatoes and leafy greens, many shoppers and daylight market atmosphere; coherent documentary-style composition. Background faces are small and less reliable than foreground.
+- **EiT A / P17:** elderly man with silver hair, round spectacles, thoughtful expression, neutral textured backdrop and believable side light. Facial features and wrinkles are convincing; overlapping hands look somewhat stylized.
+- **EiT A / P18:** blue dress, outstretched arms, dance studio and mirror on left. The reflected arms are lowered while the real subject's arms are extended; reflection and balance pose are physically inconsistent, and feet are clipped at lower frame.
+- **EiT A / P19:** yellow origami shape, wooden table, one plausible child-size hand and colored paper pieces. Only one hand is visible, crane silhouette is ambiguous, and three nearby full sheets are not present.
+- **EiT A / P20:** three fully visible blue mugs plus orange far right; partial cropped blue handle at far left suggests an extra off-frame mug. Does not meet requirement of exactly four visible blue mugs with every handle visible. Strong color and product lighting, failed strict count/composition.
+- **EiT A / P21:** green book, red apple atop it and blue vase behind it are correct; yellow pencil is at the lower-right edge but extends across the front. An unrequested yellow apple appears at right. Mostly correct relation, addition error.
+- **EiT A / P22:** exact two-cat scene, white cat on left with red collar, black cat on right with blue collar, plain background. Strong attribute binding on this simpler prompt.
+- **EiT A / P23:** one empty plate and fork at left, no food or knife, but an expressly forbidden white cup appears at upper left. Negative constraint failed.
+- **EiT A / P24:** correct yellow background, bold black centered typography, but pseudo-lettering does not read MAKE IT SIMPLE. Exact text failed.
+- **EiT A / P25:** red lantern and traditional wood-front shop, white sign with black character-like marks. The sign contains several extra symbols and is not exactly 茶馆. Failed bilingual text constraint.
+- **EiT A / P26:** white café sign on wooden wall with dark navy marks, but not readable Devanagari नमस्ते; extra ornamentation and many pseudo-Latin letters. Exact Hindi failed.
+- **EiT A / P27:** blue poster with white border and white marks, but symbols resemble malformed East Asian characters, not the requested Bengali স্বাগতম. Exact Bengali failed.
+- **EiT A / P28:** alarm clock, green digital segments, bedside table and dim bedroom are present. Display has malformed digits (appears like 03:353) rather than exact 07:45. Numeric text rendering failed.
+- **EiT A / P29:** book cover, green forest illustration, centered layout and neutral background are correct, but title is gibberish and exact author line missing. Typography failed.
+- **EiT A / P30:** symmetrical white marble corridor, repeated arches, centered vanishing point and soft light are convincing. Floor has a checkered/diamond mosaic in the foreground rather than a perfectly regular checkerboard. Mostly strong architecture.
+- **EiT A / P31:** warm cozy night reading corner, green armchair, bookshelf and rain visible on large window. Lamp is on a table, not a floor lamp. Strong atmosphere, one object-type error.
+- **EiT A / P32:** contemporary glass house, lake, timber deck, recognizable birches, overcast sky and coherent mirror reflection. Strong architectural and material adherence.
+- **EiT A / P33:** dramatic snowy alpine peaks, winding turquoise river, golden autumn woodland and mist, with strong depth. All requested visual elements present.
+- **EiT A / P34:** top-down curved green plantation rows and winding pale path, clean graphic aerial composition. Foliage strongly resembles trimmed plantation crops, although tea species isn't verifiable from above.
+- **EiT A / P35:** sleek silver train, futuristic platform, huge curved glazed/mesh roof, violet sky with distant planet, and small travelers. Strong cinematic scale and adherence.
+- **EiT A / P36:** painted floating island, oversized antique library/bookshelves, waterfall pouring into clouds and warm floating lanterns. Detailed, readable fantasy composition.
+- **EiT A / P37:** sepia oil-painting harbor, wooden sailboats, stone buildings and period-style merchants, pale morning sky. Era is plausible aesthetically, not historically verified.
+- **EiT A / P38:** original anime-style rooftop violinist, flowing red scarf, city skyline and warm sunset. Strong expressive linework; some instrument/hand details simplified rather than physically precise.
+- **EiT A / P39:** colorful pixel-art seaside town, lighthouse, red rooftops, dusk and one visible small sailboat. Clear pixel/dither aesthetic and excellent composition.
+- **EiT A / P40:** charming orange clay robot, green plant, blue pot, pastel studio and water directed into pot. Watering tool appears attached to the robot, but scene and interaction are clear.
+- **EiT A / P41:** clear isometric cutaway walls, pale background and potted plants. Five apparent tables instead of exactly four; no recognizable café counter. Count/scene-function failure.
+- **EiT A / P42:** fern-shaped black ink drawing on white paper with engraved-like leaf detail and clear negative space, no text. Top tip cropped slightly; otherwise matches.
+- **EiT A / P43:** transparent glass of sparkling water, multiple clear ice cubes, lemon slice, blue surface and bright patterned caustic-like reflections. Strong product/material rendering.
+- **EiT A / P44:** polished copper kettle, dark wood table, emerald fabric with silk-like specular folds and dramatic directional light. Distinct convincing material textures.
+- **EiT A / P45:** six salmon nigiri identifiable, overhead composition. Wasabi appears on right rather than left, and ginger at lower right looks like an unsliced root; spatial/food-detail error.
+- **EiT A / P46:** matte white tube and round matching jar on pink pedestal, soft shadows, minimalist advertising composition, no visible text. Strong product adherence.
+- **EiT A / P47:** stylized red/blue heart with vessels on white, but not a reliable anatomical cross-section or circulation diagram. Unrequested pseudo-labels and arrows are present despite no-label constraint. Do not use as medical educational diagram.
+- **EiT A / P48:** recognizable simplified island, mountain above and village near middle/lower area; water channels and sandy strips present. East beach/south village positions and mountain-to-sea river are ambiguous; unrequested gibberish labels. Weak geographic relationship adherence.
+- **EiT A / P49:** red suitcase foreground, woman in yellow coat reading a book on bench, blue train and other travelers in background. Strong scene and color binding.
+- **EiT A / P50:** giant translucent glowing blue jellyfish above small desert town, starry twilight, warm windows and cool blue light. Strong surreal concept and atmospheric contrast.
+
+### EiT A completed: 50 originals
+- Manual qualitative prompt-adherence classification: 21/50 strong, 15/50 partial, 14/50 major failures. Full criteria were not evaluated by an independent human panel; counts are this visual review, not official GenEval. Exact requested text/digits failed all eight text-bearing cases (P05, P12, P24–P29). See `results/eit-a/review-summary.json` for IDs.
+- Actual total generation 7,456.02 seconds (2h 4m 16s) excluding model load/download; median 149.64 seconds, mean149.12 seconds, range125.48–187.21 seconds; peak process RSS4437.46 MiB. Total encoding8.00s, denoising7270.32s, VAE decode/save177.71s. Synthesis native512×512, exact publisher EMA extracted, BF16 CPU.
+- **EiT B / P01:** red fox centered in snow with detailed fur, striking golden sunrise and visible circular sun through a soft-focus wooded background. Strong realism; exact pine species uncertain as in A. P01 took 135.84 seconds vs A174.84 seconds (individual CPU timings, not overall speed ranking).
+- **EiT B / P02:** two red apples and two green pears, clean studio composition; missing third apple. A correctly generated all five fruits, B strict count failed.
+- **EiT B / P03:** blue cube left, red cone on a yellow/green cube at right; sphere and cylinder absent. Major spatial/shape/attribute-binding failure, as with A.
+- **EiT B / P04:** editorial adult woman smiling in teal sweater at wooden desk, two hands holding one ceramic mug, soft window light and realistic face/hands. Matches major requested features much like A.
+- **EiT B / P05:** blue road sign, white border, clear sky; pseudo-lettering does not read OPEN TODAY. Both A and B fail exact English typography.
+- **EiT B / P06:** rocky offshore cliff, stone lighthouse, stormy sky, mist and breaking waves, warm lantern glow; no distinct projected light beam. Similar partial adherence to A.
+- **EiT B / P07:** lovely soft watercolor paper texture, giant mushrooms, warm cottages and winding path; more than two cottages visible, unlike A's two clear cottages. Count constraint failed.
+- **EiT B / P08:** big windows, cream sofa and dark coffee table correct, olive-like tree behind sofa. Terracotta pot for tree not visible (small terracotta bowl on table instead). Partial object relation; A better matched the visible potted-tree request.
+- **EiT B / P09:** yellow bicycle, blue bench, black dog and rainy street correctly present; background person carries the red umbrella as requested. Better relation adherence than A, where red umbrella floated above the bicycle.
+- **EiT B / P10:** overhead bowl with noodles, two clear soft-boiled egg halves, mushrooms and black chopsticks at right. Scallion pieces not clearly visible. Egg appearance cleaner than A's oddly colored rim, but ingredient omission.
+- **EiT B / P11:** convincing transparent perfume bottle and silver cap, one pink rose, polished black marble and reflections, no visible lettering. Strong product image comparable to A.
+- **EiT B / P12:** ocean, clouds, mountain, rain and blue arrows, but mountain is central, some arrows are misdirected, labels are gibberish. Both A and B fail the educational diagram/text requirement.
+- **EiT B / P13:** realistic blue/orange kingfisher on a branch over a river, detailed feathers and soft forest backdrop. Fish absent from beak, as with A.
+- **EiT B / P14:** unmistakable red rose with dewy petals, one small ladybug near petal edge, warm light and very shallow focus. Stronger adherence than A's leaf-like petal and central ladybug.
+- **EiT B / P15:** rainy neon alley at night, vivid puddle reflections and umbrellas; at least four umbrella figures, not exactly two. Sign lettering is not clearly valid Japanese. Strong atmosphere but count fails.
+- **EiT B / P16:** crowded daytime open-air market with clear tomatoes, leafy greens, market awnings and shoppers. Natural documentary layout; background faces are small and less reliable.
+- **EiT B / P17:** close-up elderly man with silver hair, round glasses, thoughtful expression and neutral warm textured background. Convincing facial detail and directional lighting; both A and B strong.
+- **EiT B / P18:** studio, pale blue dress, outstretched arms and mirror left present, but figure has three visible leg-like extensions (one down and two lateral), physically impossible pose, and mirror lacks coherent reflection. Severe anatomy failure; A's reflection also failed but did not have this obvious extra leg.
+- **EiT B / P19:** two child-size hands near yellow folded paper on a wooden table, three colored folded objects nearby. Hands are not actually folding the object and the yellow shape is star-like rather than a clear crane; partial action/object adherence.
+- **EiT B / P20:** three visible blue mugs and orange at right, first and last edges cropped. Fourth blue mug not visible; handles not all visible. Both variants failed requested count/framing.
+- **EiT B / P21:** green book with red apple on top, yellow pencil to the right/front, blue vase behind; no extraneous apple. Better adherence than A, which added a yellow fruit.
+- **EiT B / P22:** exact pair of two cats, white on left with red collar and black on right with blue collar. Both variants pass this simpler attribute-binding test.
+- **EiT B / P23:** empty white plate and fork on left, no food or knife; a glass/drinking vessel appears upper-right despite no cup constraint. Both variants add an unrequested vessel (A a mug, B a glass).
+- **EiT B / P24:** bold centered black typography on yellow, but pseudo-letters resemble EBILH FIRRE rather than MAKE IT SIMPLE. Both variants fail exact English text.
+- **EiT B / P25:** red lantern and traditional tea-shop-like wood interior; black character-like writing on lantern instead of white sign. Not exactly 茶馆. Both variants fail requested Chinese text, B also misses sign material/location.
+- **EiT B / P26:** white hanging sign, wood wall and navy lettering present; pseudo-Latin text rather than Devanagari नमस्ते. Exact Hindi failed.
+- **EiT B / P27:** blue poster and white border/marks correct, but symbols are pseudo East-Asian shapes rather than Bengali স্বাগতম; exact Bengali failed.
+- **EiT B / P28:** digital alarm clock by bed, green segments and dim light, but display resembles malformed 08:30 plus extra marks rather than 07:45. Neither A nor B passes the exact numeric request.
+- **EiT B / P29:** minimalist book cover and green forest artwork, centered typography. Title pseudo-text and no exact MAYA SEN author line. Both variants fail.
+- **EiT B / P30:** symmetrical white marble hallway and repeating arches, central vanishing point, soft daylight. Checkered floor shows warped/diamond-like irregularities near foreground; mostly strong architecture, as A.
+- **EiT B / P31:** green armchair, shelves, rainy dark window and warm lamp create cozy reading nook. Lamp appears table-mounted beside chair instead of floor lamp; same object-type issue as A.
+- **EiT B / P32:** glass lakeside house, deck, birches, overcast sky and strong coherent reflections. Architecture and materials render convincingly in both A/B.
+- **EiT B / P33:** turquoise winding alpine river, snowy rocky peaks, autumn-gold forest and distant mist; strong photorealistic landscape like A.
+- **EiT B / P34:** aerial view of vivid green curved plantation terraces and winding paths. Some extra branching paths rather than one narrow path; plant species not verifiable from aerial image. Overall strong composition.
+- **EiT B / P35:** cinematic silver train in a huge curved glass-like structure, violet planetary sky and small travelers; coherent dramatic science-fiction scale. Both A/B strong.
+- **EiT B / P36:** painterly floating island with ornate book-lined library, waterfalls, illuminated lanterns and amber clouds. Strong fantasy adherence, darker mood than A.
+- **EiT B / P37:** warm oil-paint-like harbor with wooden ships, stone buildings, merchants in period-inspired garments and pale sky. Visually plausible style, historical exactness unverified.
+- **EiT B / P38:** expressive anime linework, musician playing violin on rooftop, flowing scarf, city and orange sunset. Instrument/hand stylization minor; composition strong.
+- **EiT B / P39:** clearly defined large pixels, limited palette, seaside rooftops, lighthouse and single sailboat at dusk. B gives especially literal pixel-art aesthetic compared with A's fine dither.
+- **EiT B / P40:** playful orange clay robot, green plant, blue pot and pastel set. Water drips beside rather than into the pot, missing the central watering interaction. A depicts more coherent watering.
+- **EiT B / P41:** isometric cafe/cutaway, plants and recognizable service counter; two main round tables with additional stools, not exactly four tables. B includes the cafe counter A omitted, but both fail count.
+- **EiT B / P42:** detailed black fern illustration with fine engraving-like outlines on white textured paper, clean negative space and no text. Top tip clipped slightly; stronger fine linework than A.
+- **EiT B / P43:** sparkling water, ice, glass, lemon slice, blue surface and vivid light/refraction pattern. Extra half lemon on table; otherwise visually strong.
+- **EiT B / P44:** copper kettle, emerald fabric with sheen, wooden table and dramatic warm directional light; realistic material contrasts. Handle geometry has an extra side loop but object remains recognizable.
+- **EiT B / P45:** overhead sushi plate includes only a few salmon-topped pieces, two cucumber maki and a salmon slab over multiple rice blocks. Wasabi at lower center, ginger-like root outside plate on right. Not exactly six salmon nigiri. A had correct count but incorrect side; B fails count/type more clearly.
+- **EiT B / P46:** matching matte white tube and round jar, pink pedestal, soft lighting and no lettering. Excellent clean product mockup in both A/B.
+- **EiT B / P47:** red/blue heart illustration and vessels on white, however anatomy/circulation details are unreliable and unnecessary pseudo-labels present. Both fail no-label/educational accuracy constraint.
+- **EiT B / P48:** island/mountain, settlements and beach-like strip recognizable, but villages scattered rather than south, river-like curves outside island and direction ambiguous. Unrequested gibberish lettering. Both map layouts fail strict geography.
+- **EiT B / P49:** busy platform, foreground red suitcase, seated woman in yellow coat reading and blue train behind. Matches the composition and color bindings as well as A.
+- **EiT B / P50:** giant translucent glowing blue jellyfish over small desert town, starry twilight and amber windows. Excellent surreal atmosphere and visual contrast as A.
+
+### EiT B completed: 50 originals
+- Manual qualitative classification: 21/50 strong, 11/50 partial, 18/50 major failures; exact text/digits 0/8. Same rubric, not official or independently rated. See `results/eit-b/review-summary.json`.
+- Actual total 8,154.65s (2h 15m 54.65s), median166.18s, mean163.09s, peak4406.88MiB. Encoding9.24s; denoising7941.86s; decode/save203.55s; 50 native512×512 originals, strict BF16 EMA and exact publisher VAE.
+
+### A versus B (all 50 identical prompts)
+- A total7456.02s vs B8154.65s; A spent about 8.6% less wall-clock generation time (B/A=1.094). A median149.64 vs B166.18s. Run-to-run CPU variation means not a controlled hardware throughput claim.
+- Both 21 strong visual-adherence cases. A had 14 major failures vs B18; A preferable overall in this small local qualitative prompt-following test, especially exact counts. B handled P09 umbrella relationship, P14 rose macro and P21 object relation better. Both exact text/digits 0/8 and unsuitable for precise diagrams. No universal ranking beyond local suite.
+- **EiT shared SigLIP / P01:** close centered red fox with detailed fur, snow, pine-like branches and trunks, beautiful golden backlighting and natural depth of field. Strong photorealism, particularly clear snowy conifer foliage. 180.06s native512×512. Exact decoder-only pathway: publisher QwenViT decoder 155 CRC-verified original FP32 tensors, strict load; unused Qwen vision encoder not loaded because official decode forwards solely to this decoder. Actual parameters loaded: prior1,334,871,360 + decoder152,274,403 + CLIP123,060,480 =1,610,206,243 (plus prior position buffer).
+- **EiT shared SigLIP / P02:** only two red apples and two green pears, one apple absent; A alone among tested three passed fruit count. Good studio presentation.
+- **EiT shared SigLIP / P03:** blue sphere instead of cube, yellow cube instead of sphere, red cone on wrong object, green cylinder present but extra red sphere on top. All three tested variants fail binding/spatial geometry.
+- **EiT shared SigLIP / P04:** photo-real smiling woman in teal sweater at wooden table with ceramic mug held in both hands, warm window light. Natural face/skin detail, hands plausible at image scale though mug handle geometry ambiguous.
+- **EiT shared SigLIP / P05:** blue sign and white border against pale sky, pseudo-lettering rather than exact OPEN TODAY. All three tested variants fail this text prompt.
+- **EiT shared SigLIP / P06:** dark stormy shore, rocky cliff, stone lighthouse, waves and mist; unlike A/B, strong visible warm beam projects to the left through sea mist. Better prompt adherence.
+- **EiT shared SigLIP / P07:** two clear cottages with warm windows, giant mushrooms, winding path, soft pastel watercolor and paper texture. Meets exact two-cottage requirement (A also did, B did not).
+- **EiT shared SigLIP / P08:** modern living room with floor-to-ceiling windows, cream sectional sofa, dark wood coffee table and visible olive-like tree in a terracotta pot. Strong requested composition; exact wood species uncertain.
+- **EiT shared SigLIP / P09:** correctly binds yellow bicycle, blue bench, black dog and person with red umbrella on wet street. Like B, stronger relation fidelity than A's floating red umbrella.
+- **EiT shared SigLIP / P10:** overhead ramen, noodles, mushrooms and black chopsticks at right, but one egg half rather than two, green avocado-like slices instead of clear scallions. A/B both showed two egg halves; SigLIP fails number/ingredient.
+- **EiT shared SigLIP / P11:** clear glass perfume bottle, metallic silver cap, single pink rose, polished black veined marble and believable reflections, no text. Strong product rendering like A/B.
+- **EiT shared SigLIP / P12:** ocean bottom, clouds top, mountain right, rain and upward arrows visible; several arrows detached/misdirected and requested labels unreadable. As A/B, not a reliable water-cycle diagram.
+- **EiT shared SigLIP / P13:** recognizable blue-orange kingfisher, branch above river, forest bokeh, detailed feathers, and small fish-like prey visibly held at tip of beak. First of three to depict the prey relation; fish details small but plausible.
+- **EiT shared SigLIP / P14:** dew-covered reddish petal and one ladybug, warm macro light and shallow focus. Rose species not as unmistakable as B's full rose; ladybug not precisely at outer edge. Attractive but partial literal detail.
+- **EiT shared SigLIP / P15:** wet night alley, warm/cool neon and realistic puddle reflections; three or more pedestrians under umbrellas rather than two. Lettering stylized and unreadable; atmosphere strong, exact count fails as A/B.
+- **EiT shared SigLIP / P16:** dense outdoor market, many shoppers, prominent tomatoes and leafy greens under awnings. Documentary look with convincing foreground; distant faces indistinct.
+- **EiT shared SigLIP / P17:** silver-haired elderly man with round spectacles, thoughtful face, textured neutral backdrop and soft side illumination. Strong realistic facial detail across all three.
+- **EiT shared SigLIP / P18:** one foot en pointe and other extended, two plausible legs, graceful outstretched arms, blue tutu and mirror left. Mirror reflects blank wall, not dancer (angle could explain); better anatomical coherence than B's extra leg and A's inconsistent pose reflection.
+- **EiT shared SigLIP / P19:** two child's hands actively pinching/folding yellow paper into a plausible bird/crane shape on wood. Four nearby colored sheets/folds rather than exactly three. Stronger action than A/B but count off.
+- **EiT shared SigLIP / P20:** three visible blue mugs and one orange on right, left/right clipping, dark liquid inside. Fourth blue mug absent and handles not all visible. All three fail exact count/framing.
+- **EiT shared SigLIP / P21:** red apple on green book, yellow pencil at right foreground, blue vase behind apple. Correct all requested objects and relative positions; better than A's extra apple.
+- **EiT shared SigLIP / P22:** white cat left and black cat right correctly, but white cat has no visible collar and black cat wears a red-and-blue collar. Incorrect color-to-object binding.
+- **EiT shared SigLIP / P23:** empty white plate and correct fork on left, but coffee cup and saucer appear at upper right despite explicit no cup. No food or knife. Negative constraint fails.
+- **EiT shared SigLIP / P24:** attractive yellow poster with centered heavy black pseudo-lettering; does not read MAKE IT SIMPLE. Exact typography fails.
+- **EiT shared SigLIP / P25:** traditional shop entrance, red hanging lantern and white sign with two black pseudo-Chinese glyphs; not the exact 茶馆, and extra writing on lantern. Exact typography fails.
+- **EiT shared SigLIP / P26:** correctly renders white sign, navy color, wood wall; multiple lines of mixed pseudo-script, not Devanagari नमस्ते. Exact text fails.
+- **EiT shared SigLIP / P27:** blue poster/white framed glyphs, but glyphs resemble distorted East Asian script rather than Bengali স্বাগতম; extra pseudo-text. Exact text fails.
+- **EiT shared SigLIP / P28:** bedside alarm clock in believable dim room with green digital segments, but two rows of malformed digits instead of 07:45. Exact numeric typography fails.
+- **EiT shared SigLIP / P29:** centered tan book cover, green woodland illustration and serif title-like glyphs. Neither THE QUIET FOREST nor MAYA SEN is legible. Exact title/author typography fails.
+- **EiT shared SigLIP / P30:** long symmetrical bright white marble hallway with repeating archways, pale checkerboard, strong central perspective and diffuse illumination. Checker squares noticeably warp in foreground; composition otherwise closely matches.
+- **EiT shared SigLIP / P31:** deep green armchair, warm glowing floor lamp, bookshelf and rainy night window. Strong cozy photographic composition, though chair is slightly too dark.
+- **EiT shared SigLIP / P32:** minimalist glass house on wooden deck near calm lake, tall birches and bright overcast sky. Reflections convincingly align with building and trees; strong.
+- **EiT shared SigLIP / P33:** winding turquoise river between rocky banks, gold autumn trees, snow-dusted rugged peaks and plausible mist. Strong composition, a few tiny unnatural colored specks on vegetation.
+- **EiT shared SigLIP / P34:** near-top-down aerial view of green curved tea rows and a pale winding path branching through them. Strong terrain/plant structure.
+- **EiT shared SigLIP / P35:** one sleek silver train under giant curved glass canopy, purple sky and small travelers. Strong cinematic sci-fi scene; foreground slightly dark.
+- **EiT shared SigLIP / P36:** ancient classical library with shelves, floating rocky island, flowing waterfall, golden lanterns and rich orange clouds. Strong magical painterly scene.
+- **EiT shared SigLIP / P37:** period-style harbor painting, wooden tall ships, stone town, groups of merchants and pale warm morning sky. Visually coherent, though exact Renaissance historical accuracy not independently established.
+- **EiT shared SigLIP / P38:** expressive anime-style violinist on city rooftop with red flowing scarf and orange sunset. Bow/instrument relationship plausible, clean ink with textured shading; eye outline somewhat stylized.
+- **EiT shared SigLIP / P39:** strongly recognizable limited-palette pixel-art town at dusk, lighthouse, colorful roofs and single distant sailboat. Pixel edges somewhat softened but strong style match.
+- **EiT shared SigLIP / P40:** miniature orange clay robot beside green plant in blue pot and pastel studio. Robot holds a curved spout or hose with an orange droplet, but water not visibly identifiable; interaction partial.
+- **EiT shared SigLIP / P41:** convincing isometric cafe cutaway, counter and plants; two visible tables rather than four. Exact count fails.
+- **EiT shared SigLIP / P42:** centered finely textured black fern illustration on white paper, clear negative space and no lettering. Strong.
+- **EiT shared SigLIP / P43:** convincing glass of carbonated water, ice, thin lemon slice, blue fabric surface and bright reflected/refracted sunlight. Strong material/light adherence.
+- **EiT shared SigLIP / P44:** lustrous polished copper kettle, deep emerald cloth on dark wood, strong directional highlights and distinct grain/fabric texture. Cloth draped rather than neatly folded, but excellent materials.
+- **EiT shared SigLIP / P45:** overhead plate with two salmon pieces and five cucumber rolls, green wasabi left and whole root on right instead of prepared ginger. Fails exact six salmon nigiri and ingredient representation.
+- **EiT shared SigLIP / P46:** matte white tube and round white jar on pale pink cylindrical pedestal, soft directed shadows and no lettering. Strong product advertising composition, jar lid appears open/ambiguous.
+- **EiT shared SigLIP / P47:** red/blue external heart-like silhouette and large directional arrows, not a recognizable internal cross-section; includes pseudo-labels despite no labels. Medically unreliable diagram, major failure.
+- **EiT shared SigLIP / P48:** illustrated island with mountain toward upper-left, southern village and winding river reaching sea on right; broad beach primarily west, river begins away from mountain and pseudo-labels appear. Partial directional/river accuracy, not reliable map.
+- **EiT shared SigLIP / P49:** red suitcase foreground, woman in yellow coat reading a book on bench, blue passenger train behind and busy platform. Clear binding and placement; strong.
+- **EiT shared SigLIP / P50:** enormous translucent glowing blue jellyfish suspended above small dark desert town, stars and warm orange windows. Strong surreal scene with rich contrast.
+
+### EiT shared SigLIP complete: 50/50
+- All 50 native512×512 original PNGs verified. Actual generation:9496.81s (2h38m16.81s), median188.64s, mean189.94s, range175.43–222.75s, peak4061.43MiB. Encode12.69s; denoise9437.31s; decode/save46.81s.
+- Same local visual rubric: 26/50 strong, 7/50 partial, 17/50 major failures. Exact text/digits 0/8. See results/eit-shared-siglip/review-summary.json. A21/15/14; B21/11/18. SigLIP has most strong cases (including scenic/visual style, bird-prey, umbrella and apple placement), but A has fewer major failures and faster CPU generation. B1.094× and SigLIP1.274× A's elapsed generation. These are local measurements, not a ranking from an independent human panel. All three are unsuitable for reliable literal typography and educational diagrams.
+- **EiT shared VLM-NLL / P01:** close photoreal red fox with golden rim light, snow, defocused pine forest at sunrise and detailed individual fur strands. Strong. Native512×512, 194.167s actual CPU generation. Exact publisher VLM-NLL prior EMA 573 CRC-verified records (5,344,204,032 selected FP32 bytes), BF16 compact SHA 6fa4714f9331abce8f8476211f6aaa76a97ca9f5a63617fd911bb3b09142629d; original decoder155 CRC-verified records, FP32 SHA 5a1546bc0da735980f5c0af47cb996da6c8c01cda3b04a14e889870c8a180968. Strict prior/decoder and CLIP load; actual 1,610,206,243 loaded parameters (plus position buffer), publisher decode-only pathway, vision encoder not loaded.
+- **EiT shared VLM-NLL / P02:** two red apples and two green pears, missing third apple. Excellent photographic surface detail but exact count fails, as with SigLIP and B.
+- **EiT shared VLM-NLL / P03:** all four colored solids correct, but yellow sphere sits on blue cube and red cone sits on green cylinder; cylinder not behind sphere. Better attribute recognition than SigLIP but central spatial relations fail.
+- **EiT shared VLM-NLL / P04:** smiling woman in teal sweater, warm window light, ceramic mug held naturally in two hands at wooden table. Realistic facial detail and plausible hand pose. Strong.
+- **EiT shared VLM-NLL / P05:** blue white-bordered sign, exact requested OPEN TODAY replaced by malformed single-line glyphs. Typography fails.

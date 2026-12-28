@@ -1,0 +1,8 @@
+# Setup validation (not image generation)
+- Cloud CPU AMD EPYC 9V74, 9 visible threads, 9.7 GiB RAM, 0 swap; no CUDA GPU. 20 GiB workspace, initially 1.2 GiB available. Cleared exactly 11,467,288,042 bytes of replaceable previously benchmarked speech weights (SHA manifest retained; saved speech reports/audio untouched).
+- GenFirst text-to-image variant A checkpoint 21,368,378,916 bytes; has model, EMA, optimizer, args and step. EMA 573 tensors and 1,336,051,008 scalar values, including 1,179,648 position-buffer values; live prior parameters 1,334,871,360. All 573 metadata keys and shapes strictly matched official model construction.
+- FLUX publisher VAE strict load: all keys matched, 83,819,683 parameters. SHA verified to publisher LFS.
+- CLIP-L/14 text-only extraction: all 196 weight keys loaded, 123,060,480 parameters, actual prompt encoding produced finite [1,77,768] context. Local full T2I components contain 1,541,751,523 trainable-shaped parameters (prior+VAE+CLIP; being in eval mode they are not trained).
+- SiT-XL/1 512 400-epoch checkpoint EMA 298 tensors, 684,164,128 scalars; exact metadata keys and shapes match official construction.
+- JointMMDiT SFT checkpoint EMA 589 tensors / 1,355,424,241 scalars, embedded Cola text VAE 133 tensors / 501,871,574 scalars; both strict metadata keys/shapes match. Cola config and tokenizer from pinned publisher revision c1eafdd9cfd8064aeb917d569ef70a075b353eed.
+- T2I setup installed PyTorch CPU 2.16.0, transformers 5.27.1, diffusers 0.38.0, einops 0.8.2, pillow 13.0.0; SiT timm 1.0.32, torchvision 0.29.2+cpu imports succeed. No generated PNG until actual full sampler run completes.

@@ -1,0 +1,12 @@
+{
+  "source": "shared-latents/siglip/eit-qwenvit-siglip-t2i-512.pt",
+  "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+  "records_crc_verified": 573,
+  "source_selected_bytes": 5344204032,
+  "dtype": "BF16; nonfloat unchanged",
+  "output_bytes": 2672296498,
+  "sha256": "6046bfa37b208bf8c964105d1022c8b728e79606a0436e738c7ac2c7b81176fe",
+  "tensor_counts": {
+    "ema": 1336051008
+  }
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "id": "S01",
+    "category": "class-conditional",
+    "class_id": 277,
+    "label": "red fox",
+    "prompt": "ImageNet class ID 277: red fox",
+    "checks": [
+      "Class red fox recognizable"
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "class-conditional",
+    "class_id": 281,
+    "label": "tabby",
+    "prompt": "ImageNet class ID 281: tabby",
+    "checks": [
+      "Class tabby recognizable"
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "class-conditional",
+    "class_id": 207,
+    "label": "golden retriever",
+    "prompt": "ImageNet class ID 207: golden retriever",
+    "checks": [
+      "Class golden retriever recognizable"
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "class-conditional",
+    "class_id": 388,
+    "label": "giant panda",
+    "prompt": "ImageNet class ID 388: giant panda",
+    "checks": [
+      "Class giant panda recognizable"
+    ]
+  },
+  {
+    "id": "S05",
+    "category": "class-conditional",
+    "class_id": 417,
+    "label": "balloon",
+    "prompt": "ImageNet class ID 417: balloon",
+    "checks": [
+      "Class balloon recognizable"
+    ]
+  },
+  {
+    "id": "S06",
+    "category": "class-conditional",
+    "class_id": 470,
+    "label": "candle",
+    "prompt": "ImageNet class ID 470: candle",
+    "checks": [
+      "Class candle recognizable"
+    ]
+  },
+  {
+    "id": "S07",
+    "category": "class-conditional",
+    "class_id": 483,
+    "label": "castle",
+    "prompt": "ImageNet class ID 483: castle",
+    "checks": [
+      "Class castle recognizable"
+    ]
+  },
+  {
+    "id": "S08",
+    "category": "class-conditional",
+    "class_id": 559,
+    "label": "folding chair",
+    "prompt": "ImageNet class ID 559: folding chair",
+    "checks": [
+      "Class folding chair recognizable"
+    ]
+  },
+  {
+    "id": "S09",
+    "category": "class-conditional",
+    "class_id": 671,
+    "label": "mountain bike",
+    "prompt": "ImageNet class ID 671: mountain bike",
+    "checks": [
+      "Class mountain bike recognizable"
+    ]
+  },
+  {
+    "id": "S10",
+    "category": "class-conditional",
+    "class_id": 724,
+    "label": "pirate",
+    "prompt": "ImageNet class ID 724: pirate",
+    "checks": [
+      "Class pirate recognizable"
+    ]
+  },
+  {
+    "id": "S11",
+    "category": "class-conditional",
+    "class_id": 948,
+    "label": "Granny Smith",
+    "prompt": "ImageNet class ID 948: Granny Smith",
+    "checks": [
+      "Class Granny Smith recognizable"
+    ]
+  },
+  {
+    "id": "S12",
+    "category": "class-conditional",
+    "class_id": 954,
+    "label": "banana",
+    "prompt": "ImageNet class ID 954: banana",
+    "checks": [
+      "Class banana recognizable"
+    ]
+  },
+  {
+    "id": "S13",
+    "category": "class-conditional",
+    "class_id": 7,
+    "label": "cock",
+    "prompt": "ImageNet class ID 7: cock",
+    "checks": [
+      "Class cock recognizable"
+    ]
+  },
+  {
+    "id": "S14",
+    "category": "class-conditional",
+    "class_id": 14,
+    "label": "indigo bunting",
+    "prompt": "ImageNet class ID 14: indigo bunting",
+    "checks": [
+      "Class indigo bunting recognizable"
+    ]
+  },
+  {
+    "id": "S15",
+    "category": "class-conditional",
+    "class_id": 21,
+    "label": "kite",
+    "prompt": "ImageNet class ID 21: kite",
+    "checks": [
+      "Class kite recognizable"
+    ]
+  },
+  {
+    "id": "S16",
+    "category": "class-conditional",
+    "class_id": 30,
+    "label": "bullfrog",
+    "prompt": "ImageNet class ID 30: bullfrog",
+    "checks": [
+      "Class bullfrog recognizable"
+    ]
+  },
+  {
+    "id": "S17",
+    "category": "class-conditional",
+    "class_id": 47,
+    "label": "African chameleon",
+    "prompt": "ImageNet class ID 47: African chameleon",
+    "checks": [
+      "Class African chameleon recognizable"
+    ]
+  },
+  {
+    "id": "S18",
+    "category": "class-conditional",
+    "class_id": 62,
+    "label": "rock python",
+    "prompt": "ImageNet class ID 62: rock python",
+    "checks": [
+      "Class rock python recognizable"
+    ]
+  },
+  {
+    "id": "S19",
+    "category": "class-conditional",
+    "class_id": 77,
+    "label": "wolf spider",
+    "prompt": "ImageNet class ID 77: wolf spider",
+    "checks": [
+      "Class wolf spider recognizable"
+    ]
+  },
+  {
+    "id": "S20",
+    "category": "class-conditional",
+    "class_id": 88,
+    "label": "macaw",
+    "prompt": "ImageNet class ID 88: macaw",
+    "checks": [
+      "Class macaw recognizable"
+    ]
+  },
+  {
+    "id": "S21",
+    "category": "class-conditional",
+    "class_id": 99,
+    "label": "goose",
+    "prompt": "ImageNet class ID 99: goose",
+    "checks": [
+      "Class goose recognizable"
+    ]
+  },
+  {
+    "id": "S22",
+    "category": "class-conditional",
+    "class_id": 112,
+    "label": "conch",
+    "prompt": "ImageNet class ID 112: conch",
+    "checks": [
+      "Class conch recognizable"
+    ]
+  },
+  {
+    "id": "S23",
+    "category": "class-conditional",
+    "class_id": 130,
+    "label": "flamingo",
+    "prompt": "ImageNet class ID 130: flamingo",
+    "checks": [
+      "Class flamingo recognizable"
+    ]
+  },
+  {
+    "id": "S24",
+    "category": "class-conditional",
+    "class_id": 144,
+    "label": "pelican",
+    "prompt": "ImageNet class ID 144: pelican",
+    "checks": [
+      "Class pelican recognizable"
+    ]
+  },
+  {
+    "id": "S25",
+    "category": "class-conditional",
+    "class_id": 151,
+    "label": "Chihuahua",
+    "prompt": "ImageNet class ID 151: Chihuahua",
+    "checks": [
+      "Class Chihuahua recognizable"
+    ]
+  },
+  {
+    "id": "S26",
+    "category": "class-conditional",
+    "class_id": 167,
+    "label": "English foxhound",
+    "prompt": "ImageNet class ID 167: English foxhound",
+    "checks": [
+      "Class English foxhound recognizable"
+    ]
+  },
+  {
+    "id": "S27",
+    "category": "class-conditional",
+    "class_id": 180,
+    "label": "American Staffordshire terrier",
+    "prompt": "ImageNet class ID 180: American Staffordshire terrier",
+    "checks": [
+      "Class American Staffordshire terrier recognizable"
+    ]
+  },
+  {
+    "id": "S28",
+    "category": "class-conditional",
+    "class_id": 200,
+    "label": "Tibetan terrier",
+    "prompt": "ImageNet class ID 200: Tibetan terrier",
+    "checks": [
+      "Class Tibetan terrier recognizable"
+    ]
+  },
+  {
+    "id": "S29",
+    "category": "class-conditional",
+    "class_id": 226,
+    "label": "briard",
+    "prompt": "ImageNet class ID 226: briard",
+    "checks": [
+      "Class briard recognizable"
+    ]
+  },
+  {
+    "id": "S30",
+    "category": "class-conditional",
+    "class_id": 245,
+    "label": "French bulldog",
+    "prompt": "ImageNet class ID 245: French bulldog",
+    "checks": [
+      "Class French bulldog recognizable"
+    ]
+  },
+  {
+    "id": "S31",
+    "category": "class-conditional",
+    "class_id": 260,
+    "label": "chow",
+    "prompt": "ImageNet class ID 260: chow",
+    "checks": [
+      "Class chow recognizable"
+    ]
+  },
+  {
+    "id": "S32",
+    "category": "class-conditional",
+    "class_id": 290,
+    "label": "jaguar",
+    "prompt": "ImageNet class ID 290: jaguar",
+    "checks": [
+      "Class jaguar recognizable"
+    ]
+  },
+  {
+    "id": "S33",
+    "category": "class-conditional",
+    "class_id": 310,
+    "label": "ant",
+    "prompt": "ImageNet class ID 310: ant",
+    "checks": [
+      "Class ant recognizable"
+    ]
+  },
+  {
+    "id": "S34",
+    "category": "class-conditional",
+    "class_id": 332,
+    "label": "Angora",
+    "prompt": "ImageNet class ID 332: Angora",
+    "checks": [
+      "Class Angora recognizable"
+    ]
+  },
+  {
+    "id": "S35",
+    "category": "class-conditional",
+    "class_id": 350,
+    "label": "ibex",
+    "prompt": "ImageNet class ID 350: ibex",
+    "checks": [
+      "Class ibex recognizable"
+    ]
+  },
+  {
+    "id": "S36",
+    "category": "class-conditional",
+    "class_id": 366,
+    "label": "gorilla",
+    "prompt": "ImageNet class ID 366: gorilla",
+    "checks": [
+      "Class gorilla recognizable"
+    ]
+  },
+  {
+    "id": "S37",
+    "category": "class-conditional",
+    "class_id": 396,
+    "label": "lionfish",
+    "prompt": "ImageNet class ID 396: lionfish",
+    "checks": [
+      "Class lionfish recognizable"
+    ]
+  },
+  {
+    "id": "S38",
+    "category": "class-conditional",
+    "class_id": 404,
+    "label": "airliner",
+    "prompt": "ImageNet class ID 404: airliner",
+    "checks": [
+      "Class airliner recognizable"
+    ]
+  },
+  {
+    "id": "S39",
+    "category": "class-conditional",
+    "class_id": 437,
+    "label": "beacon",
+    "prompt": "ImageNet class ID 437: beacon",
+    "checks": [
+      "Class beacon recognizable"
+    ]
+  },
+  {
+    "id": "S40",
+    "category": "class-conditional",
+    "class_id": 455,
+    "label": "bottlecap",
+    "prompt": "ImageNet class ID 455: bottlecap",
+    "checks": [
+      "Class bottlecap recognizable"
+    ]
+  },
+  {
+    "id": "S41",
+    "category": "class-conditional",
+    "class_id": 500,
+    "label": "cliff dwelling",
+    "prompt": "ImageNet class ID 500: cliff dwelling",
+    "checks": [
+      "Class cliff dwelling recognizable"
+    ]
+  },
+  {
+    "id": "S42",
+    "category": "class-conditional",
+    "class_id": 534,
+    "label": "dishwasher",
+    "prompt": "ImageNet class ID 534: dishwasher",
+    "checks": [
+      "Class dishwasher recognizable"
+    ]
+  },
+  {
+    "id": "S43",
+    "category": "class-conditional",
+    "class_id": 579,
+    "label": "grand piano",
+    "prompt": "ImageNet class ID 579: grand piano",
+    "checks": [
+      "Class grand piano recognizable"
+    ]
+  },
+  {
+    "id": "S44",
+    "category": "class-conditional",
+    "class_id": 620,
+    "label": "laptop",
+    "prompt": "ImageNet class ID 620: laptop",
+    "checks": [
+      "Class laptop recognizable"
+    ]
+  },
+  {
+    "id": "S45",
+    "category": "class-conditional",
+    "class_id": 650,
+    "label": "microphone",
+    "prompt": "ImageNet class ID 650: microphone",
+    "checks": [
+      "Class microphone recognizable"
+    ]
+  },
+  {
+    "id": "S46",
+    "category": "class-conditional",
+    "class_id": 682,
+    "label": "obelisk",
+    "prompt": "ImageNet class ID 682: obelisk",
+    "checks": [
+      "Class obelisk recognizable"
+    ]
+  },
+  {
+    "id": "S47",
+    "category": "class-conditional",
+    "class_id": 720,
+    "label": "pill bottle",
+    "prompt": "ImageNet class ID 720: pill bottle",
+    "checks": [
+      "Class pill bottle recognizable"
+    ]
+  },
+  {
+    "id": "S48",
+    "category": "class-conditional",
+    "class_id": 804,
+    "label": "soap dispenser",
+    "prompt": "ImageNet class ID 804: soap dispenser",
+    "checks": [
+      "Class soap dispenser recognizable"
+    ]
+  },
+  {
+    "id": "S49",
+    "category": "class-conditional",
+    "class_id": 867,
+    "label": "trailer truck",
+    "prompt": "ImageNet class ID 867: trailer truck",
+    "checks": [
+      "Class trailer truck recognizable"
+    ]
+  },
+  {
+    "id": "S50",
+    "category": "class-conditional",
+    "class_id": 940,
+    "label": "spaghetti squash",
+    "prompt": "ImageNet class ID 940: spaghetti squash",
+    "checks": [
+      "Class spaghetti squash recognizable"
+    ]
+  }
+]

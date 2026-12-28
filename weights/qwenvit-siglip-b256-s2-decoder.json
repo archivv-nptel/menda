@@ -1,0 +1,12 @@
+{
+  "source": "vae/qwenvit-siglip-b256-s2/qwenvit-siglip-b256-s2.pt",
+  "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+  "records_crc_verified": 155,
+  "source_selected_bytes": 609097612,
+  "dtype": "Original decoder tensor dtypes; no conversion",
+  "output_bytes": 609148096,
+  "sha256": "f0179565dfcc72a27854373aa6480b079ef6027ce6a369dffca6a7d387b3016f",
+  "tensor_counts": {
+    "decoder": 152274403
+  }
+}

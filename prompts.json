@@ -1,0 +1,602 @@
+[
+  {
+    "id": "P01",
+    "category": "photorealism",
+    "prompt": "A photorealistic close-up of a red fox standing in fresh snow in a pine forest at sunrise, visible individual fur strands, soft golden rim lighting, natural depth of field.",
+    "checks": [
+      "red fox",
+      "snow",
+      "pine forest",
+      "sunrise lighting",
+      "natural details"
+    ]
+  },
+  {
+    "id": "P02",
+    "category": "counting",
+    "prompt": "Exactly three red apples and exactly two green pears arranged on a plain white table, each fruit fully visible, studio product photography.",
+    "checks": [
+      "exactly three apples",
+      "exactly two pears",
+      "red apples",
+      "green pears",
+      "fully visible"
+    ]
+  },
+  {
+    "id": "P03",
+    "category": "spatial relations",
+    "prompt": "On a simple pale gray background, a blue cube is to the left of a yellow sphere, a small red cone is on top of the cube, and a green cylinder is behind the sphere. Clean 3D render.",
+    "checks": [
+      "blue cube left",
+      "yellow sphere right",
+      "red cone on cube",
+      "green cylinder behind sphere",
+      "clean 3D"
+    ]
+  },
+  {
+    "id": "P04",
+    "category": "portrait and hands",
+    "prompt": "A natural editorial photograph of an adult woman in a teal sweater sitting at a wooden desk, holding a ceramic mug with both hands, smiling gently, window light, realistic hands and eyes.",
+    "checks": [
+      "adult woman",
+      "teal sweater",
+      "mug held with both hands",
+      "coherent hands",
+      "window light"
+    ]
+  },
+  {
+    "id": "P05",
+    "category": "text rendering",
+    "prompt": "A minimalist blue road sign with a white border against a clear sky. The sign reads exactly 'OPEN TODAY' in large white uppercase letters. No other text.",
+    "checks": [
+      "blue sign",
+      "white border",
+      "OPEN TODAY exact",
+      "no extra text",
+      "legible"
+    ]
+  },
+  {
+    "id": "P06",
+    "category": "complex landscape",
+    "prompt": "A cinematic wide view of a small stone lighthouse on a rocky ocean cliff at night, storm clouds, breaking waves, a warm lantern beam cutting through sea mist, dramatic realistic lighting.",
+    "checks": [
+      "stone lighthouse",
+      "rocky cliff",
+      "night",
+      "waves",
+      "warm beam"
+    ]
+  },
+  {
+    "id": "P07",
+    "category": "illustration",
+    "prompt": "A whimsical watercolor illustration of a tiny village inside a giant mushroom forest, two small cottages with warm windows, winding path, soft pastel colors, visible paper texture.",
+    "checks": [
+      "mushroom forest",
+      "tiny village",
+      "two cottages",
+      "pastel watercolor",
+      "paper texture"
+    ]
+  },
+  {
+    "id": "P08",
+    "category": "architecture",
+    "prompt": "A modern minimalist living room with large floor-to-ceiling windows, a cream sofa, a dark walnut coffee table, one olive tree in a terracotta pot, clean architectural photography.",
+    "checks": [
+      "large windows",
+      "cream sofa",
+      "walnut table",
+      "olive tree in terracotta",
+      "coherent architecture"
+    ]
+  },
+  {
+    "id": "P09",
+    "category": "multisubject action",
+    "prompt": "A yellow bicycle parked beside a blue bench on a quiet city street while a small black dog walks past, a person carrying a red umbrella in the background, rainy afternoon.",
+    "checks": [
+      "yellow bicycle",
+      "blue bench",
+      "black dog",
+      "red umbrella",
+      "rainy street"
+    ]
+  },
+  {
+    "id": "P10",
+    "category": "food macro",
+    "prompt": "A detailed overhead food photograph of a bowl of ramen with two halves of a soft-boiled egg, sliced scallions, noodles, shiitake mushrooms and a pair of black chopsticks on the right.",
+    "checks": [
+      "ramen bowl",
+      "two egg halves",
+      "scallions and mushrooms",
+      "noodles",
+      "chopsticks on right"
+    ]
+  },
+  {
+    "id": "P11",
+    "category": "material and light",
+    "prompt": "A clear glass perfume bottle with a silver cap resting on black polished marble, a single pink rose beside it, dramatic side lighting, sharp reflections, premium product photography with no lettering.",
+    "checks": [
+      "clear glass bottle",
+      "silver cap",
+      "black marble",
+      "one pink rose",
+      "coherent reflections"
+    ]
+  },
+  {
+    "id": "P12",
+    "category": "technical diagram",
+    "prompt": "A clean educational vector diagram of the water cycle, with ocean at bottom, clouds at top, a mountain on the right, blue arrows rising from the ocean and falling from clouds as rain, labels EVAPORATION and PRECIPITATION.",
+    "checks": [
+      "ocean",
+      "clouds",
+      "mountain",
+      "arrows correct direction",
+      "two correct labels"
+    ]
+  },
+  {
+    "id": "P13",
+    "category": "animal anatomy",
+    "prompt": "A sharp wildlife photograph of a kingfisher perched on a thin branch above a river, blue and orange feathers, one small fish in its beak, soft forest background.",
+    "checks": [
+      "kingfisher",
+      "branch above river",
+      "blue and orange plumage",
+      "fish in beak",
+      "coherent bird anatomy"
+    ]
+  },
+  {
+    "id": "P14",
+    "category": "macro nature",
+    "prompt": "An extreme macro photograph of a dew-covered rose petal with a small ladybug near its edge, soft morning light, shallow depth of field.",
+    "checks": [
+      "rose petal",
+      "dew droplets",
+      "one ladybug",
+      "macro detail",
+      "shallow focus"
+    ]
+  },
+  {
+    "id": "P15",
+    "category": "urban night",
+    "prompt": "A rainy Tokyo alley at night with glowing neon shop signs, reflections in puddles, two pedestrians with umbrellas, documentary street photography.",
+    "checks": [
+      "night alley",
+      "neon lights",
+      "wet reflections",
+      "two pedestrians",
+      "umbrellas"
+    ]
+  },
+  {
+    "id": "P16",
+    "category": "daylight documentary",
+    "prompt": "A crowded outdoor vegetable market at midday, stalls of fresh tomatoes and leafy greens, people shopping, natural candid reportage composition.",
+    "checks": [
+      "market stalls",
+      "tomatoes",
+      "leafy greens",
+      "multiple shoppers",
+      "daylight"
+    ]
+  },
+  {
+    "id": "P17",
+    "category": "portrait expression",
+    "prompt": "A close-up editorial portrait of an elderly man with silver hair and round spectacles, thoughtful expression, soft side lighting, neutral textured backdrop.",
+    "checks": [
+      "elderly man",
+      "silver hair",
+      "round glasses",
+      "thoughtful expression",
+      "natural facial structure"
+    ]
+  },
+  {
+    "id": "P18",
+    "category": "full-body anatomy",
+    "prompt": "A full-length photograph of a ballet dancer balancing on one foot in an empty dance studio, pale blue dress, arms stretched elegantly, mirror on the left.",
+    "checks": [
+      "full body",
+      "one foot balancing",
+      "blue dress",
+      "coherent limbs",
+      "mirror on left"
+    ]
+  },
+  {
+    "id": "P19",
+    "category": "object interaction",
+    "prompt": "A child's hands carefully folding a bright yellow paper crane on a wooden table, with three sheets of colored origami paper nearby, close-up photography.",
+    "checks": [
+      "hands folding paper",
+      "yellow crane",
+      "wooden table",
+      "three sheets",
+      "plausible fingers"
+    ]
+  },
+  {
+    "id": "P20",
+    "category": "counting and color",
+    "prompt": "Exactly four blue coffee mugs arranged in a straight row, and exactly one orange mug at the far right, clean white background, each handle visible.",
+    "checks": [
+      "four blue mugs",
+      "one orange mug",
+      "orange far right",
+      "row",
+      "handles visible"
+    ]
+  },
+  {
+    "id": "P21",
+    "category": "nested spatial relations",
+    "prompt": "A green book lies underneath a small red apple on a desk. A yellow pencil sits to the right of the book. A blue vase is behind the apple.",
+    "checks": [
+      "green book",
+      "red apple atop book",
+      "yellow pencil right",
+      "blue vase behind",
+      "coherent scene"
+    ]
+  },
+  {
+    "id": "P22",
+    "category": "attribute binding",
+    "prompt": "Two cats sitting side by side: the left cat is white with a red collar, and the right cat is black with a blue collar. Plain background, photographic detail.",
+    "checks": [
+      "two cats",
+      "white left cat",
+      "red collar left",
+      "black right cat",
+      "blue collar right"
+    ]
+  },
+  {
+    "id": "P23",
+    "category": "negative constraint",
+    "prompt": "A clean minimalist breakfast table with a single empty white plate and a stainless steel fork on the left. No food, no cup, no knife.",
+    "checks": [
+      "one empty plate",
+      "fork on left",
+      "no food",
+      "no cup",
+      "no knife"
+    ]
+  },
+  {
+    "id": "P24",
+    "category": "typography simple",
+    "prompt": "A bold flat poster with a bright yellow background and black text reading exactly 'MAKE IT SIMPLE'. Large centered lettering, no other text.",
+    "checks": [
+      "yellow background",
+      "black letters",
+      "exact text",
+      "centered",
+      "no extra text"
+    ]
+  },
+  {
+    "id": "P25",
+    "category": "typography bilingual Chinese",
+    "prompt": "A red lantern hanging outside a traditional tea shop, with a simple white sign reading exactly '茶馆' in black Chinese characters. No other writing.",
+    "checks": [
+      "red lantern",
+      "tea shop",
+      "white sign",
+      "exact 茶馆",
+      "no extra writing"
+    ]
+  },
+  {
+    "id": "P26",
+    "category": "typography Hindi",
+    "prompt": "A clean white cafe sign with large navy Devanagari text reading exactly 'नमस्ते', hanging on a warm wooden wall. No additional text.",
+    "checks": [
+      "white sign",
+      "navy letters",
+      "exact नमस्ते",
+      "wooden wall",
+      "no additional text"
+    ]
+  },
+  {
+    "id": "P27",
+    "category": "typography Bengali",
+    "prompt": "A simple blue poster with white Bengali letters reading exactly 'স্বাগতম', centered with a thin border. No other text or icons.",
+    "checks": [
+      "blue poster",
+      "white Bengali letters",
+      "exact স্বাগতম",
+      "centered border",
+      "no extra graphics"
+    ]
+  },
+  {
+    "id": "P28",
+    "category": "typography numeric",
+    "prompt": "A clean digital alarm clock on a bedside table displaying exactly '07:45' in bright green digits, dim bedroom light.",
+    "checks": [
+      "alarm clock",
+      "exact 07:45",
+      "green digits",
+      "bedside table",
+      "dim light"
+    ]
+  },
+  {
+    "id": "P29",
+    "category": "document layout",
+    "prompt": "A minimal book cover on a neutral background with the title 'THE QUIET FOREST' and author line 'MAYA SEN', centered over a green woodland illustration.",
+    "checks": [
+      "book cover",
+      "exact title",
+      "exact author",
+      "green forest illustration",
+      "centered hierarchy"
+    ]
+  },
+  {
+    "id": "P30",
+    "category": "architectural geometry",
+    "prompt": "A symmetrical white marble hallway with repeating archways and a checkerboard floor, centered vanishing point, soft natural illumination.",
+    "checks": [
+      "white marble hallway",
+      "repeating arches",
+      "checkerboard floor",
+      "symmetry",
+      "perspective"
+    ]
+  },
+  {
+    "id": "P31",
+    "category": "interior night",
+    "prompt": "A cozy reading corner at night with a deep green armchair, a warm floor lamp, a bookshelf and a large rainy window, realistic interior photography.",
+    "checks": [
+      "green armchair",
+      "floor lamp",
+      "bookshelf",
+      "rainy window",
+      "warm interior"
+    ]
+  },
+  {
+    "id": "P32",
+    "category": "architecture exterior",
+    "prompt": "A contemporary glass house beside a calm lake, a wooden deck and tall birch trees, reflection in water, bright overcast sky.",
+    "checks": [
+      "glass house",
+      "lake",
+      "wooden deck",
+      "birches",
+      "coherent reflection"
+    ]
+  },
+  {
+    "id": "P33",
+    "category": "landscape weather",
+    "prompt": "A sweeping alpine landscape with a winding turquoise river, rocky peaks covered in snow, golden autumn trees and distant mist.",
+    "checks": [
+      "turquoise river",
+      "snowy rocky peaks",
+      "gold autumn trees",
+      "mist",
+      "depth"
+    ]
+  },
+  {
+    "id": "P34",
+    "category": "aerial",
+    "prompt": "A top-down aerial photograph of a lush green tea plantation with curved terraced rows and a narrow path winding through them.",
+    "checks": [
+      "aerial top-down view",
+      "green tea plantation",
+      "curved rows",
+      "winding path",
+      "coherent geometry"
+    ]
+  },
+  {
+    "id": "P35",
+    "category": "cinematic science fiction",
+    "prompt": "A cinematic futuristic train station on a distant planet with one sleek silver train, high curved glass roof, a violet sky and tiny travelers, realistic scale.",
+    "checks": [
+      "train station",
+      "silver train",
+      "curved glass roof",
+      "violet sky",
+      "small travelers"
+    ]
+  },
+  {
+    "id": "P36",
+    "category": "fantasy",
+    "prompt": "A painterly fantasy illustration of a floating island with an ancient library and waterfall spilling into clouds, warm magical lanterns, richly detailed.",
+    "checks": [
+      "floating island",
+      "ancient library",
+      "waterfall",
+      "clouds",
+      "warm lanterns"
+    ]
+  },
+  {
+    "id": "P37",
+    "category": "historical painting",
+    "prompt": "An oil painting of a Renaissance-era harbor with wooden sailing ships, stone buildings, and merchants in period clothing under a pale morning sky.",
+    "checks": [
+      "harbor",
+      "wooden ships",
+      "stone buildings",
+      "period clothing",
+      "oil painting"
+    ]
+  },
+  {
+    "id": "P38",
+    "category": "anime style",
+    "prompt": "An original anime-style illustration of a young adult musician playing a violin on a rooftop at sunset, city skyline, wind moving the scarf, clean expressive line art.",
+    "checks": [
+      "adult musician",
+      "violin",
+      "rooftop",
+      "city sunset",
+      "clean line art"
+    ]
+  },
+  {
+    "id": "P39",
+    "category": "pixel art",
+    "prompt": "A crisp pixel-art scene of a little seaside town at dusk with a lighthouse, colorful rooftops and a small sailboat, limited palette, clearly visible square pixels.",
+    "checks": [
+      "pixel style",
+      "seaside town",
+      "lighthouse",
+      "rooftops",
+      "one sailboat"
+    ]
+  },
+  {
+    "id": "P40",
+    "category": "clay render",
+    "prompt": "A playful claymation-style miniature of a small orange robot watering a green plant in a tiny blue pot, pastel studio background.",
+    "checks": [
+      "clay look",
+      "orange robot",
+      "green plant",
+      "blue pot",
+      "watering interaction"
+    ]
+  },
+  {
+    "id": "P41",
+    "category": "isometric game art",
+    "prompt": "A clean isometric illustration of a tiny cafe with four visible tables, a counter, and potted plants, cutaway walls on a pale background.",
+    "checks": [
+      "isometric cafe",
+      "four visible tables",
+      "counter",
+      "plants",
+      "cutaway walls"
+    ]
+  },
+  {
+    "id": "P42",
+    "category": "line illustration",
+    "prompt": "A simple black ink botanical illustration of a fern leaf on white paper, fine engraved lines and clear negative space, no lettering.",
+    "checks": [
+      "fern leaf",
+      "fine lines",
+      "black ink",
+      "white paper",
+      "no lettering"
+    ]
+  },
+  {
+    "id": "P43",
+    "category": "glass and refraction",
+    "prompt": "A transparent glass of sparkling water with ice cubes and a thin lemon slice on a blue surface, sunlight passing through the glass, realistic caustic patterns.",
+    "checks": [
+      "glass",
+      "ice cubes",
+      "lemon slice",
+      "blue surface",
+      "refraction"
+    ]
+  },
+  {
+    "id": "P44",
+    "category": "metal fabric texture",
+    "prompt": "An elegant still life with a polished copper kettle, a folded emerald silk cloth and a dark wooden table, dramatic directional light, realistic material textures.",
+    "checks": [
+      "copper kettle",
+      "emerald silk",
+      "wood table",
+      "directional light",
+      "distinct material textures"
+    ]
+  },
+  {
+    "id": "P45",
+    "category": "food arrangement",
+    "prompt": "A neatly presented sushi plate with exactly six salmon nigiri, a small mound of wasabi on the left, ginger on the right, overhead photograph.",
+    "checks": [
+      "six nigiri",
+      "salmon",
+      "wasabi left",
+      "ginger right",
+      "overhead"
+    ]
+  },
+  {
+    "id": "P46",
+    "category": "product packaging",
+    "prompt": "A premium matte white skincare tube standing beside a matching round jar on a pale pink pedestal, soft shadows, minimal product advertising, no text.",
+    "checks": [
+      "white tube",
+      "round jar",
+      "pink pedestal",
+      "soft shadows",
+      "no text"
+    ]
+  },
+  {
+    "id": "P47",
+    "category": "medical educational diagram",
+    "prompt": "A clean educational illustration of a human heart cross-section with red and blue vessels, arrows showing circulation, a white background, no labels.",
+    "checks": [
+      "heart cross-section",
+      "red vessels",
+      "blue vessels",
+      "circulation arrows",
+      "no labels"
+    ]
+  },
+  {
+    "id": "P48",
+    "category": "map diagram",
+    "prompt": "A simplified illustrated island map with a mountain in the north, a village in the south, a beach in the east and a winding river flowing from mountain to sea.",
+    "checks": [
+      "island map",
+      "mountain north",
+      "village south",
+      "beach east",
+      "river to sea"
+    ]
+  },
+  {
+    "id": "P49",
+    "category": "complex composition",
+    "prompt": "A bustling train platform with a red suitcase in the foreground, a woman in a yellow coat reading a book on a bench, a blue train in the background.",
+    "checks": [
+      "red suitcase foreground",
+      "yellow coat",
+      "book",
+      "bench",
+      "blue train background"
+    ]
+  },
+  {
+    "id": "P50",
+    "category": "surreal composition",
+    "prompt": "A surreal realistic photograph of a giant translucent jellyfish floating above a small desert town at twilight, stars visible, warm windows contrasted with cool blue light.",
+    "checks": [
+      "giant jellyfish",
+      "desert town",
+      "twilight stars",
+      "warm windows",
+      "cool blue glow"
+    ]
+  }
+]

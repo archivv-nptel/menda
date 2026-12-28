@@ -1,0 +1,12 @@
+{
+  "source": "text-to-image/variant-a/eit-t2i-variant-a-512.pt",
+  "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+  "records_crc_verified": 573,
+  "source_selected_bytes": 5344204032,
+  "dtype": "BF16; nonfloat unchanged",
+  "output_bytes": 2672289166,
+  "sha256": "c2f2aba799ab57be42f28c9ec39bf2f9c3162d26a7b75e2391fc0d5cf886a5a4",
+  "tensor_counts": {
+    "ema": 1336051008
+  }
+}

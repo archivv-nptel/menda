@@ -1,0 +1,25 @@
+{
+  "tag": "eit-shared-vlm-nll",
+  "checkpoint": "weights/eit-shared-vlm-nll-bf16.pt",
+  "vae": "weights/qwenvit-nlltrunk-s2-decoder.pt",
+  "stats": "weights/qwenvit-nlltrunk-s2-latents-stats.pt",
+  "steps": 50,
+  "cfg": 7.0,
+  "guidance_interval": [
+    0.35,
+    1.0
+  ],
+  "sampler": "Euler",
+  "seed": 42,
+  "precision": "BF16 prior and CPU autocast, FP32 VAE and CLIP; FP64 Euler update",
+  "resolution": 512,
+  "device": "CPU",
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "load_seconds": 4.276739145000192,
+  "prior_params": 1334871360,
+  "prior_buffers": 1179648,
+  "vae_params": 152274403,
+  "decoder_only": true,
+  "clip_params": 123060480
+}

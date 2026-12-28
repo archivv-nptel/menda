@@ -1,0 +1,603 @@
+[
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-Base",
+    "revision": "1899d75bf07774470719b067f84eb90410fec4e1",
+    "gated": "auto",
+    "probe_path": "transformer/diffusion_pytorch_model.safetensors",
+    "status": 401,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 346,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/.gitattributes",
+        "bytes": 1519,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/README.md",
+        "bytes": 7136,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "bytes": 5502,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/config.json",
+        "bytes": 1505,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "bytes": 269,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "bytes": 1671839,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "bytes": 4255140312,
+        "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "bytes": 390,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "bytes": 7032403,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "bytes": 2776833,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 6413,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_semantic.png",
+        "bytes": 4419,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_speed.png",
+        "bytes": 4590,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_tradeoff.png",
+        "bytes": 4848,
+        "sha256": null
+      },
+      {
+        "path": "assets/performance_overview.png",
+        "bytes": 388449,
+        "sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b"
+      },
+      {
+        "path": "assets/teaser_canvas.jpg",
+        "bytes": 849753,
+        "sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68"
+      },
+      {
+        "path": "assets/teaser_canvas_2.png",
+        "bytes": 11957264,
+        "sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60"
+      },
+      {
+        "path": "model_index.json",
+        "bytes": 378,
+        "sha256": null
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "bytes": 486,
+        "sha256": null
+      },
+      {
+        "path": "sefi_config.yaml",
+        "bytes": 556,
+        "sha256": null
+      },
+      {
+        "path": "transformer/config.json",
+        "bytes": 531,
+        "sha256": null
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "bytes": 2355259024,
+        "sha256": "252c2c514157ef62b44cf9a4e7f4da1ecf68cce9868d446d1988d18da1b7a319"
+      },
+      {
+        "path": "vae/config.json",
+        "bytes": 823,
+        "sha256": null
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors",
+        "bytes": 168120878,
+        "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a"
+      }
+    ]
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-turbo",
+    "revision": "88acf40938448963a43765d6f3533a8b289d79c4",
+    "gated": "auto",
+    "probe_path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "status": 401,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 346,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/.gitattributes",
+        "bytes": 1519,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/README.md",
+        "bytes": 7136,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "bytes": 5502,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/config.json",
+        "bytes": 1505,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "bytes": 269,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "bytes": 1671839,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "bytes": 4255140312,
+        "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "bytes": 390,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "bytes": 7032403,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "bytes": 2776833,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 6413,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_semantic.png",
+        "bytes": 4419,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_speed.png",
+        "bytes": 4590,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_tradeoff.png",
+        "bytes": 4848,
+        "sha256": null
+      },
+      {
+        "path": "assets/performance_overview.png",
+        "bytes": 388449,
+        "sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b"
+      },
+      {
+        "path": "assets/teaser_canvas.jpg",
+        "bytes": 849753,
+        "sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68"
+      },
+      {
+        "path": "assets/teaser_canvas_2.png",
+        "bytes": 11957264,
+        "sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60"
+      },
+      {
+        "path": "model_index.json",
+        "bytes": 382,
+        "sha256": null
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "bytes": 486,
+        "sha256": null
+      },
+      {
+        "path": "sefi_config.yaml",
+        "bytes": 516,
+        "sha256": null
+      },
+      {
+        "path": "transformer/config.json",
+        "bytes": 531,
+        "sha256": null
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+        "bytes": 1980323248,
+        "sha256": "6a6d7ad2c56db5bd2cb584a9b69eda647d0033d641254b7b7c008026b34a5d8d"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+        "bytes": 374935664,
+        "sha256": "cd6e320e32b77620d94b948cff66b800c1788e7bd143e31884cb8b12361b3622"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "bytes": 14306,
+        "sha256": null
+      },
+      {
+        "path": "vae/config.json",
+        "bytes": 823,
+        "sha256": null
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors",
+        "bytes": 168120878,
+        "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a"
+      }
+    ]
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-Base",
+    "revision": "49c8ff198f2a4f9019eaf63d7f1c2d0236dfbbd7",
+    "gated": "auto",
+    "probe_path": "transformer/diffusion_pytorch_model.safetensors",
+    "status": 401,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 346,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/.gitattributes",
+        "bytes": 1519,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/README.md",
+        "bytes": 7136,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "bytes": 5502,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/config.json",
+        "bytes": 1505,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "bytes": 269,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "bytes": 1671839,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "bytes": 4255140312,
+        "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "bytes": 390,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "bytes": 7032403,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "bytes": 2776833,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 6413,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_semantic.png",
+        "bytes": 4419,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_speed.png",
+        "bytes": 4590,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_tradeoff.png",
+        "bytes": 4848,
+        "sha256": null
+      },
+      {
+        "path": "assets/performance_overview.png",
+        "bytes": 388449,
+        "sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b"
+      },
+      {
+        "path": "assets/teaser_canvas.jpg",
+        "bytes": 849753,
+        "sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68"
+      },
+      {
+        "path": "assets/teaser_canvas_2.png",
+        "bytes": 11957264,
+        "sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60"
+      },
+      {
+        "path": "model_index.json",
+        "bytes": 378,
+        "sha256": null
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "bytes": 486,
+        "sha256": null
+      },
+      {
+        "path": "sefi_config.yaml",
+        "bytes": 556,
+        "sha256": null
+      },
+      {
+        "path": "transformer/config.json",
+        "bytes": 531,
+        "sha256": null
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "bytes": 4353095456,
+        "sha256": "81aee346d1df4948523397cb9596f0e4c53ad51093d7a1a869b297362a73d812"
+      },
+      {
+        "path": "vae/config.json",
+        "bytes": 823,
+        "sha256": null
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors",
+        "bytes": 168120878,
+        "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a"
+      }
+    ]
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "e121f28ef9e4a2bd2a5dc7a7e781d441284b871f",
+    "gated": "auto",
+    "probe_path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "status": 401,
+    "files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 346,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/.gitattributes",
+        "bytes": 1519,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/README.md",
+        "bytes": 7136,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+        "bytes": 5502,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/config.json",
+        "bytes": 1505,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+        "bytes": 269,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/merges.txt",
+        "bytes": 1671839,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+        "bytes": 4255140312,
+        "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+        "bytes": 390,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+        "bytes": 7032403,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": null
+      },
+      {
+        "path": "Qwen3-VL-2B-Instruct/vocab.json",
+        "bytes": 2776833,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "bytes": 6413,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_semantic.png",
+        "bytes": 4419,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_speed.png",
+        "bytes": 4590,
+        "sha256": null
+      },
+      {
+        "path": "assets/icon_tradeoff.png",
+        "bytes": 4848,
+        "sha256": null
+      },
+      {
+        "path": "assets/performance_overview.png",
+        "bytes": 388449,
+        "sha256": "d325e0f07d5d681f6ac72f3fbac7ad2dfa27884e5c326831589df36160dda11b"
+      },
+      {
+        "path": "assets/teaser_canvas.jpg",
+        "bytes": 849753,
+        "sha256": "e790e6cc0348438891dd215a8f37d30f75847e229fb633a0f32ba680ef132d68"
+      },
+      {
+        "path": "assets/teaser_canvas_2.png",
+        "bytes": 11957264,
+        "sha256": "369e3473be475f3314af99f6e0900998ee388b08257cead98e106ff59585de60"
+      },
+      {
+        "path": "model_index.json",
+        "bytes": 382,
+        "sha256": null
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "bytes": 486,
+        "sha256": null
+      },
+      {
+        "path": "sefi_config.yaml",
+        "bytes": 516,
+        "sha256": null
+      },
+      {
+        "path": "transformer/config.json",
+        "bytes": 531,
+        "sha256": null
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+        "bytes": 1958964912,
+        "sha256": "d21ccf201aaa48d2f1137916cf73816952318ba4beb3b644b5bcd4cad844a89a"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+        "bytes": 1926772872,
+        "sha256": "7b9826819fa933c7b4a163c3e01ae7c24c548d0f0aef7347d70238e7da3c58a8"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+        "bytes": 467357552,
+        "sha256": "2eb670f6180ad51862f2cdcd9e77769abe2e5a2466f734023181ea9fdc076b9f"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "bytes": 16230,
+        "sha256": null
+      },
+      {
+        "path": "vae/config.json",
+        "bytes": 823,
+        "sha256": null
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors",
+        "bytes": 168120878,
+        "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a"
+      }
+    ]
+  }
+]

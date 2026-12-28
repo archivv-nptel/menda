@@ -1,0 +1,49 @@
+[
+  {
+    "path": "vae/e2e-flux-vae-sit-imagenet-s2/e2e-flux-vae-sit-imagenet-s2.pt",
+    "bytes": 335377826,
+    "sha256": "b13483498773f5d4b50f604e1b4cbca6e1bb273b8a354dafe4546e1ecd564ddb"
+  },
+  {
+    "path": "vae/e2e-flux-vae-sit-imagenet-s2/e2e-flux-vae-sit-imagenet-s2-latents-stats.pt",
+    "bytes": 1898,
+    "sha256": "460326d43ba3c58ec4fe7a1815990a490b687663bc3e756466190a0bad8a3655"
+  },
+  {
+    "path": "config.json",
+    "bytes": 4519,
+    "sha256": "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a"
+  },
+  {
+    "path": "merges.txt",
+    "bytes": 524619,
+    "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+  },
+  {
+    "path": "vocab.json",
+    "bytes": 961143,
+    "sha256": "3f0c4f7d2086b61b38487075278ea9ed04edb53a03cbb045b86c27190fa8fb69"
+  },
+  {
+    "path": "tokenizer_config.json",
+    "bytes": 905,
+    "sha256": "deef455e52fa5e8151e339add0582e4235f066009601360999d3a9cda83b1129"
+  },
+  {
+    "path": "special_tokens_map.json",
+    "bytes": 389,
+    "sha256": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf"
+  },
+  {
+    "path": "tokenizer.json",
+    "bytes": 2224003,
+    "sha256": "a83e0809aa4c3af7208b2df632a7a69668c6d48775b3c3fe4e1b1199d1f8b8f4"
+  },
+  {
+    "path": "CLIP selected text-only tensor data",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "tensor_count": 197,
+    "bytes": 492265848,
+    "sha256": "7e7b5cc5d68991c50f042031c04547e49f006e468d521d064257a7f465c2910b"
+  }
+]
