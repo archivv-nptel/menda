@@ -1,0 +1,212 @@
+# FastFrames-S vs Kandinsky 6.0 Lite — detailed per-prompt comparison
+
+**Evidence status:** FastFrames-S: 10/10 original MP4 files independently hash-verified. Kandinsky: 0/10 verified MP4 files. One reduced-resolution V01 notebook log reports SUCCESS; its original MP4 and JSONL have not yet been retrieved. V02 was last observed at 28/50 steps. Other cases have no observed completion. Thus FastFrames-S wins **availability on all ten cases** at this checkpoint, but no head-to-head visual or fair speed winner can yet be established.
+
+## Configuration and comparison rules
+
+| Item | FastFrames-S (actual files) | Kandinsky 6.0 Lite (notebook observations) |
+|---|---|---|
+| Model | apple/FastFrames-S | kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers, revision 8ec017692475fd8e7908d8e75442bba0737649af |
+| Runtime | Kaggle dual NVIDIA T4; FP16, auto-SDPA; CPU BF16 T5 text encoding; GPU0 rollout/refiner; GPU1 decoding | Kaggle dual NVIDIA T4, staged FP16; Diffusers commit 0fe91f0368fa636e43701120873fd4270a2e0915 |
+| Resolution | 832×480 native | Publisher configuration tested at 864×480 without completed output; reduced feasibility 352×192 |
+| Frames/fps | 81 / 16 FPS, 5.0625 s | Requested 121 / 24 FPS; actual file metadata not independently verified |
+| Sampling | 2 steps per latent, 4 first-latent steps | 50 steps, CFG 5; video-only, no prompt expansion, no audio/SR |
+| Prompts / seed | Ten exact prompts below / 42–51 | Same intended prompts and seeds; no output verification yet |
+| Output status | 10 original H.264 silent MP4s | V01 SUCCESS log only; V02 partial; no verified paired clips |
+
+Timing: FastFrames generation includes CPU text encoding but excludes cold model load and MP4 encoding. Combined time includes MP4 encoding. The GPU-only estimate is per-row generation minus measured CPU text encode, which also includes decoding and transfer. No comparison to publisher GPU throughput is claimed. Visual assessments are manual observations from frames sampled at 0, 1.5, 3 and 4.9 s, not independent calibrated VBench or motion-quality scores.
+
+- [Raw per-output FFprobe metadata, configuration, SHA-256 and timings](fastframes-s/fastframes-s.jsonl)
+- [FastFrames prompt-level review and original evidence](fastframes-s/FASTFRAMES_REPORT.md)
+- [Kandinsky execution attempts and exact V01 SUCCESS log](KANDINSKY_ATTEMPTS.md)
+- [Original interactive notebook](FastFrames-S-vs-Kandinsky-Lite.ipynb)
+- [Reduced-resolution Kandinsky T4 notebook](Kandinsky-Lite-reduced-T4.ipynb)
+
+## Result matrix: all ten prompts
+
+| Case | Seed | FastFrames generation + encode (s) | FastFrames observed adherence | Kandinsky completion | Availability winner | Visual winner |
+|---|---:|---:|---|---|---|---|
+| V01 | 42 | 144.079 | Partial | SUCCESS log only; no file | FastFrames-S only | N/A — no verified pair |
+| V02 | 43 | 141.162 | Major | 28/50 steps; incomplete at last check | FastFrames-S only | N/A — no verified pair |
+| V03 | 44 | 142.518 | Major | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V04 | 45 | 143.413 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V05 | 46 | 145.937 | Strong/partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V06 | 47 | 145.500 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V07 | 48 | 145.072 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V08 | 49 | 144.583 | Strong | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V09 | 50 | 143.454 | Major | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V10 | 51 | 143.798 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
+
+## Per-prompt originals, measurements, successes and failures
+
+### V01 — seed 42
+
+**Exact shared prompt:** Photorealistic red fox trots through fresh snow in a pine forest at sunrise. The camera tracks sideways smoothly, snow sprays under paws, golden light.
+
+**Review checks:** fox, coherent paws and stride, tracking motion, snow interaction.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V01.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 1,548,041 bytes.
+
+- SHA-256: `59eda9485bcceb7a2f062789eabb740aabff06931b88e503a410c2b0bfe67d7f`
+- Generation (including CPU text): 141.207 s; CPU text encoding: 103.669 s; GPU rollout + decode/transfer: 37.538 s; MP4 encoding: 2.872 s; generation + file encoding: 144.079 s; peak GPU0/GPU1: 10269.65/1893.95 MiB.
+- Manual visual assessment — **Partial**: Fox identity and snow preserved, convincing forward run. Camera approaches head-on rather than smooth side tracking; exact paw/snow spray not fully confirmed.
+
+**Kandinsky 6.0 Lite output:** Reduced-resolution notebook logged SUCCESS at 352×192. [Observed log and run context](KANDINSKY_ATTEMPTS.md). Timings from notebook: generation 365.3845 s, MP4 encoding 0.8970 s, combined 366.2815 s. No original to link, no independent file/JSONL/hash or visual verification. On this one observed case FastFrames logged 141.207 s generation and 144.079 s generation + encoding, versus Kandinsky 365.3845 s and 366.2815 s respectively, approximately 2.59× and 2.54× elapsed-time ratios; unequal resolutions and frame counts, no fair speed verdict.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V02 — seed 43
+
+**Exact shared prompt:** A woman in a teal sweater lifts a ceramic mug from a wooden table with both hands, takes a small sip, and smiles. Warm window light, locked camera.
+
+**Review checks:** two hands, mug remains coherent, sip action, face consistency.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V02.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 974,780 bytes.
+
+- SHA-256: `0de3fafb81aee2ccd8c18079ba6deaa0a74bcb5c6268f6bb09ce84549bacecc8`
+- Generation (including CPU text): 139.291 s; CPU text encoding: 104.851 s; GPU rollout + decode/transfer: 34.441 s; MP4 encoding: 1.870 s; generation + file encoding: 141.162 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Major**: Mug stays coherent in two hands and moves up/down. Sweater beige rather than teal; face mostly cropped; actual sip not clearly shown.
+
+**Kandinsky 6.0 Lite output:** Last observed at 28/50 denoise steps in reduced-resolution run; no completed MP4, independently verified timing, or visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V03 — seed 44
+
+**Exact shared prompt:** Exactly three red apples and two green pears on a white tabletop. A slow circular camera orbit reveals all five fruits without changing their number or colors.
+
+**Review checks:** three red apples, two green pears, stable count, camera orbit.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V03.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 524,137 bytes.
+
+- SHA-256: `08a2df251fa610ee9fbd66a4ea221c94da166c936fbcba32d6118d40bf7f40bc`
+- Generation (including CPU text): 140.791 s; CPU text encoding: 104.091 s; GPU rollout + decode/transfer: 36.700 s; MP4 encoding: 1.726 s; generation + file encoding: 142.518 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Major**: Three red apples and only one clearly visible green pear. Count remains stable but incorrect; apparent shallow shift/zoom, not clear circular orbit.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V04 — seed 45
+
+**Exact shared prompt:** A stone lighthouse on a rocky coast at dusk. Waves crash against rocks while a bright beam sweeps across sea mist. Cinematic wide shot.
+
+**Review checks:** lighthouse, rotating beam, crashing waves, stable geography.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V04.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 1,185,525 bytes.
+
+- SHA-256: `c985d8c0d3b9b3d4e36fec1bffa55e47633139222301a0a0ee9b1be876843832`
+- Generation (including CPU text): 141.502 s; CPU text encoding: 105.077 s; GPU rollout + decode/transfer: 36.425 s; MP4 encoding: 1.911 s; generation + file encoding: 143.413 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Partial**: Consistent lighthouse and rocky coast, strong crashing wave motion; lighthouse glows but no visible sweeping beam across mist.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V05 — seed 46
+
+**Exact shared prompt:** An orange clay robot waters a green plant in a blue flowerpot. Water visibly pours from its watering can into soil. Pastel miniature studio, fixed camera.
+
+**Review checks:** orange robot, blue pot, water into soil, coherent animation.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V05.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 766,920 bytes.
+
+- SHA-256: `de0ed3ee5212423e82f8593509b27d03e59c5b7498c830dc92bc2dac63bc7928`
+- Generation (including CPU text): 144.175 s; CPU text encoding: 107.656 s; GPU rollout + decode/transfer: 36.519 s; MP4 encoding: 1.763 s; generation + file encoding: 145.937 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Strong/partial**: Orange robot, green plant, blue pot; clear alternating watering stream into/near pot. Soil spills outside pot during motion, slight physical artifact.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V06 — seed 47
+
+**Exact shared prompt:** A sleek silver futuristic train moves left to right into a station beneath a curved glass roof and violet sky. Small travelers wait safely on the platform. Wide shot.
+
+**Review checks:** single train, left-to-right movement, curved roof, traveler stability.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V06.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 998,376 bytes.
+
+- SHA-256: `f568149661291db1641a39eae7b3b9b656f3a9bc0c990077bbbf3702ebe9e5a1`
+- Generation (including CPU text): 143.873 s; CPU text encoding: 107.361 s; GPU rollout + decode/transfer: 36.513 s; MP4 encoding: 1.626 s; generation + file encoding: 145.500 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Partial**: Silver train, curved station roof, violet/pink sky, passengers; train moves toward right/depth away from foreground, not clearly entering station; stable scale.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V07 — seed 48
+
+**Exact shared prompt:** A polished copper kettle on emerald silk with warm directional light. The camera slowly dollies toward the kettle, reflections and folds remain physically coherent.
+
+**Review checks:** copper, emerald silk, forward dolly, reflection stability.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V07.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 832,765 bytes.
+
+- SHA-256: `766f141199bc8d369075a579595eb5bff71495548cc6e046ae1906e36616769f`
+- Generation (including CPU text): 143.258 s; CPU text encoding: 106.693 s; GPU rollout + decode/transfer: 36.565 s; MP4 encoding: 1.814 s; generation + file encoding: 145.072 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Partial**: Copper kettle and emerald cloth, strong material reflections; framing gently shifts, not a definite consistent dolly forward.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V08 — seed 49
+
+**Exact shared prompt:** A young adult violinist on a rooftop at sunset, playing a violin while a red scarf blows in the wind. Original clean anime-style animation with smooth bow motion.
+
+**Review checks:** adult violinist, bow on strings, red scarf motion, coherent hands.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V08.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 1,197,813 bytes.
+
+- SHA-256: `334760a28915dbecbdd82204c4df658570d32e9c191b2fbb0a6e2c7d78c36487`
+- Generation (including CPU text): 142.771 s; CPU text encoding: 106.202 s; GPU rollout + decode/transfer: 36.569 s; MP4 encoding: 1.812 s; generation + file encoding: 144.583 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Strong**: Coherent anime violinist, red scarf and sunset rooftop maintained; bow and hands move slightly across violin.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V09 — seed 50
+
+**Exact shared prompt:** A small sailboat moves past colorful seaside houses and a lighthouse at twilight. Crisp limited-palette pixel-art animation, camera static.
+
+**Review checks:** one sailboat, pixel aesthetic, boat movement, stable background.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V09.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 1,344,697 bytes.
+
+- SHA-256: `a22b515472adbd058dcd8e962f51f70292ac25bcaf89a84c3a07f26f46b8e9bc`
+- Generation (including CPU text): 141.422 s; CPU text encoding: 104.788 s; GPU rollout + decode/transfer: 36.634 s; MP4 encoding: 2.032 s; generation + file encoding: 143.454 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Major**: Colorful seaside houses and lighthouse, boat moves right; boat looks like a motorboat/cabin boat not a sailboat. Pixel aesthetic mixed with smooth 3D-like surfaces.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+### V10 — seed 51
+
+**Exact shared prompt:** A giant luminous translucent blue jellyfish floats slowly above a small desert town at twilight. Stars and warm house windows; camera gently tilts upward.
+
+**Review checks:** jellyfish, tentacle motion, town and stars, upward tilt.
+
+**FastFrames-S output:** [Original MP4](fastframes-s/V10.mp4). Confirmed 832×480, 81 frames, 16 FPS, 5.062500 s, h264, no audio, 1,128,792 bytes.
+
+- SHA-256: `773ebca980349c14140c0c77f71f142178fa01c6eb36947bf7ab1100032aac4b`
+- Generation (including CPU text): 141.863 s; CPU text encoding: 105.237 s; GPU rollout + decode/transfer: 36.626 s; MP4 encoding: 1.935 s; generation + file encoding: 143.798 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
+- Manual visual assessment — **Partial**: Glowing blue jellyfish, stars and warm town windows; tentacles shift, but oversized repeated ring/body-like shape enters frame and top crops; camera tilt not definitive.
+
+**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+
+**Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
+
+## Sampled FastFrames frames
+
+![V01–V05 sampled frames](fastframes-s/FastFrames-V01-V05.png)
+
+![V06–V10 sampled frames](fastframes-s/FastFrames-V06-V10.png)
+
+## Summary and limitations
+
+FastFrames-S median generation 141.682 s, median generation + MP4 encoding 143.938 s, median CPU text 105.157 s; 10/10 actual files. Manual adherence grades comprise 1 strong, 1 strong/partial, 5 partial and 3 major misses. Its strength is coherent scene identity and several natural motions; misses include exact count, object/color binding, precise camera movement and boat type. These grades are qualitative, not numeric model rankings. Kandinsky's native-resolution attempts did not finish a clip. Reduced-resolution V01 is provisional log evidence and cannot establish visual quality.
+
+To declare a visual winner for each prompt, both original clips and timing evidence must be retrieved, validated, and reviewed for temporal coherence, prompt adherence, motion and artifacts. Native-resolution and reduced-resolution tests should be labeled separately, rather than upscaling or substituting output. No missing Kandinsky clips are fabricated.

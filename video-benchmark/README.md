@@ -25,6 +25,7 @@ Both requested models use the same ten fixed prompts (V01–V10) and seeds (42�
 
 The metrics above are medians calculated separately from the ten measured rows (they need not sum). Generation excludes the cold load and MP4 file encoding; the generation-plus-encoding measure includes the latter but not the cold load.
 
+- [Detailed cross-model per-prompt comparison](COMPARISON.md) — all ten prompts, original verified videos, timings, failure observations and evidence-qualified winners.
 - [Detailed prompt-by-prompt report](fastframes-s/FASTFRAMES_REPORT.md) — exact input, output link, measured time, failure observations and SHA-256 for each of the ten clips.
 - [Raw benchmark evidence (JSONL)](fastframes-s/fastframes-s.jsonl)
 - [Reproducible Kaggle notebook (8 cells)](FastFrames-S-vs-Kandinsky-Lite.ipynb)
