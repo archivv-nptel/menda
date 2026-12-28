@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T08:54:28.761596+00:00 UTC.
+Updated 2026-12-28T09:16:41.262308+00:00 UTC.
 
 ## Method
 
@@ -34,10 +34,10 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
 | sit-256-80ep | class_id | 256 | 20/20 | complete |
 | sit-256-480ep | class_id | 256 | 20/20 | complete |
-| sit-256-800ep | class_id | 256 | 0/20 | pending |
-| sit-512-80ep | class_id | 512 | 0/20 | pending |
-| sit-512-400ep | class_id | 512 | 0/20 | pending |
-| joint-sft | text | 512 | 0/20 | pending |
+| sit-256-800ep | class_id | 256 | 0/20 | blocked: incomplete download; see checkpoint access below |
+| sit-512-80ep | class_id | 512 | 0/20 | queued; verified weights required |
+| sit-512-400ep | class_id | 512 | 0/20 | queued; verified weights required |
+| joint-sft | text | 512 | 0/20 | queued; verified weights required |
 | sefi-1b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
 | sefi-1b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
 | sefi-2b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
@@ -2237,3 +2237,8 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 
 ### SiT 256 480-epoch: complete 20/20 class labels
 - All originals native 256px, 824.9281s total (13m45s), median40.4669s range32.8993–58.1660s, peak2059.80MiB. More clearly rendered fox and cat facial cues than 80ep, yet some classes exhibit pseudo-watermarks or hidden faces. No official classifier or text-adherence score; same fixed labels and local Euler50 protocol.
+
+### Remaining checkpoint access (Dec 28, 14:46 IST)
+- SiT 256 800-epoch exact official checkpoint: download was interrupted by environment network policy on huggingface.co and again on us.aws.cdn.hf.co during a scoped authorized retry. Only partial download range files exist; no complete verified model and zero generated images. Do not infer model quality/speed. Subsequent checkpoints require complete verified publisher weights; no substitute or bypass used.
+- SeFi-Image 1B Base/Turbo and 2B Base/Turbo: protected official model files returned HTTP 401; zero tested images, require publisher-approved access.
+- Of the revised 370 required images, 210 are measured and verified, plus two already-generated supplemental VLM-NLL images. Remaining 160 require additional checkpoint access.

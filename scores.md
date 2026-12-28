@@ -235,3 +235,8 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 
 ### SiT 256 480-epoch: complete 20/20 class labels
 - All originals native 256px, 824.9281s total (13m45s), median40.4669s range32.8993–58.1660s, peak2059.80MiB. More clearly rendered fox and cat facial cues than 80ep, yet some classes exhibit pseudo-watermarks or hidden faces. No official classifier or text-adherence score; same fixed labels and local Euler50 protocol.
+
+### Remaining checkpoint access (Dec 28, 14:46 IST)
+- SiT 256 800-epoch exact official checkpoint: download was interrupted by environment network policy on huggingface.co and again on us.aws.cdn.hf.co during a scoped authorized retry. Only partial download range files exist; no complete verified model and zero generated images. Do not infer model quality/speed. Subsequent checkpoints require complete verified publisher weights; no substitute or bypass used.
+- SeFi-Image 1B Base/Turbo and 2B Base/Turbo: protected official model files returned HTTP 401; zero tested images, require publisher-approved access.
+- Of the revised 370 required images, 210 are measured and verified, plus two already-generated supplemental VLM-NLL images. Remaining 160 require additional checkpoint access.
