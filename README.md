@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T12:16:24.466538+00:00 UTC.
+Updated 2026-12-28T12:20:51.452361+00:00 UTC.
 
 ## Method
 
@@ -21,6 +21,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-b | CPU | 50 | 8154.65 | 166.18 | 4406.9 | N/A |
 | eit-shared-siglip | CPU | 50 | 9496.81 | 188.64 | 4061.4 | N/A |
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
+| joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
 | sefi-1b-base | CPU | 9 | 6667.73 | 731.92 | 5984.3 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
@@ -41,23 +42,27 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-256-800ep | class_id | 256 | 20/20 | complete |
 | sit-512-80ep | class_id | 512 | 20/20 | complete |
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
-| joint-sft | text | 512 | 0/20 | pending |
+| joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 9/20 | in progress |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 279/370. Total verified originals (including supplemental): 281. Active scope excludes 0 temporarily deferred cases; active coverage 279/370.
+Planned coverage: 299/370. Total verified originals (including supplemental): 301. Active scope excludes 0 temporarily deferred cases; active coverage 299/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
-## GPU continuation
+## GPU continuation — 80/80 verified
 
-The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same official pinned public checkpoints and 20 fixed cases per pending GenFirst model. The three SiT checkpoints have now produced 60 verified native images; Joint SFT is still running. Hardware-specific measurements are separated from CPU results. See [GPU import and independent verification helper](import_kaggle.py).
+The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official pinned public GenFirst checkpoints and 20 fixed cases each. All three SiT checkpoints and Joint SFT are complete, producing 80 verified original images. Hardware-specific measurements are separated from CPU results. See [GPU import and independent verification helper](import_kaggle.py).
 
 ![GPU SiT S01–S10](GPU-SiT-S01-S10.jpg)
 
 ![GPU SiT S11–S20](GPU-SiT-S11-S20.jpg)
+
+![GPU Joint P01–P10](GPU-Joint-P01-P10.jpg)
+
+![GPU Joint P11–P20](GPU-Joint-P11-P20.jpg)
 
 ## Verified setup
 
@@ -103,6 +108,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** close photoreal red fox with golden rim light, snow, defocused pine forest at sunrise and detailed individual fur strands. Strong. Native512×512, 194.167s actual CPU generation. Exact publisher VLM-NLL prior EMA 573 CRC-verified records (5,344,204,032 selected FP32 bytes), BF16 compact SHA 6fa4714f9331abce8f8476211f6aaa76a97ca9f5a63617fd911bb3b09142629d; original decoder155 CRC-verified records, FP32 SHA 5a1546bc0da735980f5c0af47cb996da6c8c01cda3b04a14e889870c8a180968. Strict prior/decoder and CLIP load; actual 1,610,206,243 loaded parameters (plus position buffer), publisher decode-only pathway, vision encoder not loaded.
 
 
+- **joint-sft** — 12.62 seconds, seed 42, 50 steps, 355,643 bytes, SHA-256 `4c4b5b0941380b40dca13799f3f34e2e5f4db482587c8382dfba6226c20e8b48`. [Original PNG](results/joint-sft/P01.png).
+![P01 joint-sft](results/joint-sft/P01.png)
+
+**Visual assessment:** strong fox, snow, pine trunks and golden sunrise; individual fur strands and composition convincing.
+
+
 - **sefi-1b-base** — 781.63 seconds, seed 42, 50 steps, 404,246 bytes, SHA-256 `05acf22b287335b3ac35b442d0f4e8a095f84bd8e1714f87afcda61ea71cf241`. [Original PNG](results/sefi-1b-base/P01.png).
 ![P01 sefi-1b-base](results/sefi-1b-base/P01.png)
 
@@ -137,6 +148,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P02 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P02.png)
 
 **Visual assessment:** two red apples and two green pears, missing third apple. Excellent photographic surface detail but exact count fails, as with SigLIP and B.
+
+
+- **joint-sft** — 11.29 seconds, seed 42, 50 steps, 283,401 bytes, SHA-256 `a601eed71bdede5d35c7f51c4b2c541866e4ed8af169398c6ceec54ffb205e05`. [Original PNG](results/joint-sft/P02.png).
+![P02 joint-sft](results/joint-sft/P02.png)
+
+**Visual assessment:** five red apples (requested three) and two green pears; count failure despite realistic glossy fruit.
 
 
 - **sefi-1b-base** — 726.34 seconds, seed 42, 50 steps, 317,351 bytes, SHA-256 `259add8c8f6af104b4698673a1ca2a6382a97f2ff7e7516a917a25e377d70a41`. [Original PNG](results/sefi-1b-base/P02.png).
@@ -175,6 +192,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** all four colored solids correct, but yellow sphere sits on blue cube and red cone sits on green cylinder; cylinder not behind sphere. Better attribute recognition than SigLIP but central spatial relations fail.
 
 
+- **joint-sft** — 11.61 seconds, seed 42, 50 steps, 227,559 bytes, SHA-256 `a664872cde25eb550fca84a69120ecebecc09da32c9b9ecd17ae53d3329896ac`. [Original PNG](results/joint-sft/P03.png).
+![P03 joint-sft](results/joint-sft/P03.png)
+
+**Visual assessment:** blue cube and yellow sphere; red cone wrongly on sphere and green cylinder absent. Major spatial failure.
+
+
 - **sefi-1b-base** — 731.92 seconds, seed 42, 50 steps, 260,523 bytes, SHA-256 `03cff54ab1ebe1c62965ccbbb98a16a663b27e589b24696f27ed7adefdcc2ce8`. [Original PNG](results/sefi-1b-base/P03.png).
 ![P03 sefi-1b-base](results/sefi-1b-base/P03.png)
 
@@ -209,6 +232,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P04 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P04.png)
 
 **Visual assessment:** smiling woman in teal sweater, warm window light, ceramic mug held naturally in two hands at wooden table. Realistic facial detail and plausible hand pose. Strong.
+
+
+- **joint-sft** — 11.78 seconds, seed 42, 50 steps, 352,741 bytes, SHA-256 `3a54808fd29e16eacd94d7a75260ed553499789ecbcc6de3d79b176e185ec322`. [Original PNG](results/joint-sft/P04.png).
+![P04 joint-sft](results/joint-sft/P04.png)
+
+**Visual assessment:** teal sweater, wooden table, mug, natural smile; only one hand holding the mug, other hand at face. Good portrait but partial action.
 
 
 - **sefi-1b-base** — 724.36 seconds, seed 42, 50 steps, 423,140 bytes, SHA-256 `637a854379b8947c3f326e9c695ee1641c24a233a025c58d45d80aecec6e6c89`. [Original PNG](results/sefi-1b-base/P04.png).
@@ -247,6 +276,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** blue white-bordered sign, exact requested OPEN TODAY replaced by malformed single-line glyphs. Typography fails.
 
 
+- **joint-sft** — 11.93 seconds, seed 42, 50 steps, 244,333 bytes, SHA-256 `cc793c90498544dfe3ccd4a32eb092569d79d6f6481e6cd16fca18749bbfec91`. [Original PNG](results/joint-sft/P05.png).
+![P05 joint-sft](results/joint-sft/P05.png)
+
+**Visual assessment:** blue road sign white border and sky, gibberish lettering instead of OPEN TODAY; major typography failure.
+
+
 - **sefi-1b-base** — 739.37 seconds, seed 42, 50 steps, 269,308 bytes, SHA-256 `ec9f1a6c5122299bb32a4ee487b6e8b67ef28623b4aa7d1c16c7b46da28f4a7b`. [Original PNG](results/sefi-1b-base/P05.png).
 ![P05 sefi-1b-base](results/sefi-1b-base/P05.png)
 
@@ -281,6 +316,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P06 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P06.png)
 
 **Visual assessment:** realistic dark stormy cliff and stone lighthouse with lit amber lamp and visible beam projecting through mist, turbulent waves. Strong atmosphere, beam less defined than SigLIP.
+
+
+- **joint-sft** — 12.08 seconds, seed 42, 50 steps, 263,092 bytes, SHA-256 `56e0694bea2c131946414328ff5813c932e6e63d0a56c441ff89e63e2a36432a`. [Original PNG](results/joint-sft/P06.png).
+![P06 joint-sft](results/joint-sft/P06.png)
+
+**Visual assessment:** rocky ocean at night, lighthouse and glowing lantern; waves and dark clouds visible, no distinct projected beam through mist. Partial.
 
 
 - **sefi-1b-base** — 711.19 seconds, seed 42, 50 steps, 286,366 bytes, SHA-256 `6b7a7f94fd4ec54aa828c044e10e583a791f6a98a297401dd9584ab23dd2aa58`. [Original PNG](results/sefi-1b-base/P06.png).
@@ -319,6 +360,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** warm pastel watercolor with two giant mushrooms and winding path, but four visible cottages rather than exactly two. Central count fails.
 
 
+- **joint-sft** — 12.21 seconds, seed 42, 50 steps, 406,510 bytes, SHA-256 `49fc62698fd8ec67baf6949a212c12862debaa52d2705030d9c50966527e1571`. [Original PNG](results/joint-sft/P07.png).
+![P07 joint-sft](results/joint-sft/P07.png)
+
+**Visual assessment:** convincing watercolor mushroom village with warm cottages, path and pastel palette; more than two cottages. Strong theme but count not exact.
+
+
 - **sefi-1b-base** — 769.86 seconds, seed 42, 50 steps, 428,859 bytes, SHA-256 `92348e6e7a41efb279e37c027303cdd55c2c3a74f257ddf6f9d4197ae46e2954`. [Original PNG](results/sefi-1b-base/P07.png).
 ![P07 sefi-1b-base](results/sefi-1b-base/P07.png)
 
@@ -353,6 +400,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P08 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P08.png)
 
 **Visual assessment:** cream sofa, dark wood rectangular table, floor-to-ceiling window and olive-like tree. Sofa is not sectional and tree pot is dark rather than clearly terracotta (separate smaller plant is in terracotta). Attractive partial match.
+
+
+- **joint-sft** — 12.33 seconds, seed 42, 50 steps, 334,675 bytes, SHA-256 `4b9c2a5b879721b9af5a38ab02c0ead987bd2ad65ab68f88ddf032442eba7524`. [Original PNG](results/joint-sft/P08.png).
+![P08 joint-sft](results/joint-sft/P08.png)
+
+**Visual assessment:** cream sofa, coffee table, floor-to-ceiling light windows and olive tree; tree centered behind sofa, pot hidden; dark walnut table appears lighter. Partial.
 
 
 - **sefi-1b-base** — 720.29 seconds, seed 42, 50 steps, 332,362 bytes, SHA-256 `0a5762478a53fb54952315ba67e700d1caacb01dec08709d0301eef42ddf5a75`. [Original PNG](results/sefi-1b-base/P08.png).
@@ -391,6 +444,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** yellow bicycle next to blue bench, black dog and walking person carrying red umbrella, wet street. Clear correct object binding, strong.
 
 
+- **joint-sft** — 12.47 seconds, seed 42, 50 steps, 428,278 bytes, SHA-256 `100774faa6b2c03f8db4a375928a9d3cef93a1b06179edf9cae98a1d34bfb023`. [Original PNG](results/joint-sft/P09.png).
+![P09 joint-sft](results/joint-sft/P09.png)
+
+**Visual assessment:** yellow bicycle, red umbrella and wet street; bench yellow rather than blue, dog absent. Major multiobject failure.
+
+
 - **sefi-1b-base** — 762.78 seconds, seed 42, 50 steps, 395,558 bytes, SHA-256 `686bfec4f6489bff382dfc52a7ceccf5d463ed86f3077fbed5147855c3911c5c`. [Original PNG](results/sefi-1b-base/P09.png).
 ![P09 sefi-1b-base](results/sefi-1b-base/P09.png)
 
@@ -427,6 +486,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** overhead ramen bowl, two egg halves, noodles, green scallion-like vegetables, brown mushroom-like pieces and chopsticks at right. Better egg count than SigLIP; visually strong, exact mushroom identity uncertain.
 
 
+- **joint-sft** — 12.33 seconds, seed 42, 50 steps, 387,866 bytes, SHA-256 `f9f51c790f380e0c00324d3264131128ca3b3f5900fac4e2852caac22372c2b7`. [Original PNG](results/joint-sft/P10.png).
+![P10 joint-sft](results/joint-sft/P10.png)
+
+**Visual assessment:** bowl and convincing noodles with only one egg half, minced-looking topping, scallions and shiitake not clear; black chopsticks at right. Partial.
+
+
 ### P11 — material and light
 
 **Exact input:** A clear glass perfume bottle with a silver cap resting on black polished marble, a single pink rose beside it, dramatic side lighting, sharp reflections, premium product photography with no lettering.
@@ -455,6 +520,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P11 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P11.png)
 
 **Visual assessment:** transparent perfume bottle with polished silver cap, pink rose placed beside, black marble surface and convincing reflections. Strong dark studio rendering, no added text.
+
+
+- **joint-sft** — 12.15 seconds, seed 42, 50 steps, 243,501 bytes, SHA-256 `23b6ebdf28d790c11600ca5c470da8ea5f1ddda2276b6cd9de274f5d89820f8c`. [Original PNG](results/joint-sft/P11.png).
+![P11 joint-sft](results/joint-sft/P11.png)
+
+**Visual assessment:** glass perfume bottle, silver cap, pink rose, dark reflections; unwanted gibberish lettering on bottle. Partial.
 
 
 ### P12 — technical diagram
@@ -487,6 +558,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** ocean, mountain, clouds, rainfall and blue arrows present, but labels are pseudo-text and circulation arrows misdirected. All four text-conditioned variants tested so far fail exact diagram typography.
 
 
+- **joint-sft** — 12.23 seconds, seed 42, 50 steps, 269,013 bytes, SHA-256 `06efe7a5e9ba362da17a360522812b54c4971116469a37e1124ea332cfcb1d69`. [Original PNG](results/joint-sft/P12.png).
+![P12 joint-sft](results/joint-sft/P12.png)
+
+**Visual assessment:** vector ocean, clouds, right mountain; gibberish labels and no clear correctly directed evaporation/precipitation arrows. Major diagram failure.
+
+
 ### P13 — animal anatomy
 
 **Exact input:** A sharp wildlife photograph of a kingfisher perched on a thin branch above a river, blue and orange feathers, one small fish in its beak, soft forest background.
@@ -515,6 +592,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P13 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P13.png)
 
 **Visual assessment:** detailed blue-orange kingfisher with clear small fish visibly held at beak tip, perched on branch against dark forest bokeh. Strong prey binding as with SigLIP. **522.621s timing is a measured contention outlier**: a resume process briefly overlapped the original session in separate process namespaces, then the duplicate was stopped before it emitted an image. Only the original PNG and unique row are retained; not representative of isolated CPU inference.
+
+
+- **joint-sft** — 12.15 seconds, seed 42, 50 steps, 326,604 bytes, SHA-256 `09a30a60f94c9cb1e965217f9f872e44090910bd866641b2790c203ff0ae2d47`. [Original PNG](results/joint-sft/P13.png).
+![P13 joint-sft](results/joint-sft/P13.png)
+
+**Visual assessment:** clear blue/orange kingfisher perched by river; no fish in beak. Partial.
 
 
 ### P14 — macro nature
@@ -547,6 +630,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** dramatic macro ladybug on dense dew-covered red petal, gold bokeh; rose identification not explicit and exact petal-edge placement partial.
 
 
+- **joint-sft** — 12.00 seconds, seed 42, 50 steps, 366,964 bytes, SHA-256 `f23d062744130260743a4c28f8fc4099dab40cdeef85a69194a5a0495dea4e2c`. [Original PNG](results/joint-sft/P14.png).
+![P14 joint-sft](results/joint-sft/P14.png)
+
+**Visual assessment:** dew-covered red rose and bokeh, ladybug absent. Partial.
+
+
 ### P15 — urban night
 
 **Exact input:** A rainy Tokyo alley at night with glowing neon shop signs, reflections in puddles, two pedestrians with umbrellas, documentary street photography.
@@ -575,6 +664,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P15 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P15.png)
 
 **Visual assessment:** two visible people under umbrellas in dark narrow neon-lit wet alley, strong red/blue reflections. Correct requested count in foreground, improved over some earlier variants; neon lettering stylized.
+
+
+- **joint-sft** — 12.10 seconds, seed 42, 50 steps, 377,945 bytes, SHA-256 `ac52deea1178c37f85514b526d458d284be2f08b910b7388e28493a9b1cb1515`. [Original PNG](results/joint-sft/P15.png).
+![P15 joint-sft](results/joint-sft/P15.png)
+
+**Visual assessment:** convincing neon rainy alley with puddles and umbrellas; people count not clear, neon labels gibberish. Partial.
 
 
 ### P16 — daylight documentary
@@ -607,6 +702,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** bustling produce market, shoppers and vendors amid vibrant tomatoes and leafy greens under outdoor canopy. Documentary-like composition; foreground details clear, distant faces less distinct. Strong.
 
 
+- **joint-sft** — 12.08 seconds, seed 42, 50 steps, 538,690 bytes, SHA-256 `cc8339f3caf460e8a9a956800f6b7cd1490dcbc3acfcfd886524070c9210308f`. [Original PNG](results/joint-sft/P16.png).
+![P16 joint-sft](results/joint-sft/P16.png)
+
+**Visual assessment:** vivid crowded market with tomatoes and leafy greens, stalls and people. Strong.
+
+
 ### P17 — portrait expression
 
 **Exact input:** A close-up editorial portrait of an elderly man with silver hair and round spectacles, thoughtful expression, soft side lighting, neutral textured backdrop.
@@ -635,6 +736,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P17 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P17.png)
 
 **Visual assessment:** silver-haired older man in round spectacles, expressive serious face and beautifully textured skin against warm neutral backdrop. Strong portrait; matches central requested attributes.
+
+
+- **joint-sft** — 12.06 seconds, seed 42, 50 steps, 375,533 bytes, SHA-256 `03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba`. [Original PNG](results/joint-sft/P17.png).
+![P17 joint-sft](results/joint-sft/P17.png)
+
+**Visual assessment:** strong elderly silver-haired thoughtful portrait with natural skin; round spectacles absent. Partial.
 
 
 ### P18 — full-body anatomy
@@ -667,6 +774,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** ballet dancer balancing on pointe with one leg extended high behind/right, blue dress and arms outstretched; anatomically plausible two-leg pose, but mirror reflection omits dancer and dress not a clear tutu. Partial.
 
 
+- **joint-sft** — 12.24 seconds, seed 42, 50 steps, 254,477 bytes, SHA-256 `59caa30beccfe92e1ab65f5393e1ff1fe747b1721c953ba1dcb6bc00450c025d`. [Original PNG](results/joint-sft/P18.png).
+![P18 joint-sft](results/joint-sft/P18.png)
+
+**Visual assessment:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
+
+
 ### P19 — object interaction
 
 **Exact input:** A child's hands carefully folding a bright yellow paper crane on a wooden table, with three sheets of colored origami paper nearby, close-up photography.
@@ -697,6 +810,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 **Visual assessment:** two hands resting behind a yellow origami bird, three nearby colored folded papers visible, but hands not actually folding or touching crane. Partial action.
 
 
+- **joint-sft** — 12.04 seconds, seed 42, 50 steps, 329,605 bytes, SHA-256 `5c0d0bb4a4213c802795757abe782b79d1eb68afccbbf67a52c9332a1e275e22`. [Original PNG](results/joint-sft/P19.png).
+![P19 joint-sft](results/joint-sft/P19.png)
+
+**Visual assessment:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
+
+
 ### P20 — counting and color
 
 **Exact input:** Exactly four blue coffee mugs arranged in a straight row, and exactly one orange mug at the far right, clean white background, each handle visible.
@@ -725,6 +844,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same of
 ![P20 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P20.png)
 
 **Visual assessment:** two blue mugs and two orange mugs visible, clipped at edges. Requested four blue and one orange, count and framing both fail.
+
+
+- **joint-sft** — 12.00 seconds, seed 42, 50 steps, 220,788 bytes, SHA-256 `3b4fdb4897957b763d468fee843bb40ac3b7366399e941ebfce6e0c44696c651`. [Original PNG](results/joint-sft/P20.png).
+![P20 joint-sft](results/joint-sft/P20.png)
+
+**Visual assessment:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.
 
 
 ### P21 — nested spatial relations
@@ -2715,3 +2840,27 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 | S18 rock python | visibly coiled snake | close-up patterned coils, low clarity | close-up patterned coils, low clarity | 256/800ep |
 | S19 wolf spider | tiny spider on white field | detailed macro, central eyes | strong detailed macro, visible eyes | 512/400ep |
 | S20 macaw | colorful feathered side/back pose | green parrot head | crisp green macaw-like parrot head | 512/400ep |
+
+## GenFirst Joint SFT on Kaggle T4 (Dec 28, 17:50 IST)
+20/20 exact same P01–P20 original 512×512 PNGs, synchronized FP16 prior/text VAE/FP32 image VAE with CUDA autocast, seed42, Euler50 CFG4. 241.7002s total generation, median12.0887s, peak allocated4792.41MiB, separate load8.3181s. Independently retrieved all 20 and verified the first 10 matched the earlier partial ZIP exactly. All selected source tensor verification, model config and original per-case timing rows retained. This is actual GPU timing, not directly comparable to CPU. Visually strong photorealistic rendering but systematic failure to obey numeric and exact-letter constraints. Contact sheets inspected:
+
+- **P01:** strong fox, snow, pine trunks and golden sunrise; individual fur strands and composition convincing.
+- **P02:** five red apples (requested three) and two green pears; count failure despite realistic glossy fruit.
+- **P03:** blue cube and yellow sphere; red cone wrongly on sphere and green cylinder absent. Major spatial failure.
+- **P04:** teal sweater, wooden table, mug, natural smile; only one hand holding the mug, other hand at face. Good portrait but partial action.
+- **P05:** blue road sign white border and sky, gibberish lettering instead of OPEN TODAY; major typography failure.
+- **P06:** rocky ocean at night, lighthouse and glowing lantern; waves and dark clouds visible, no distinct projected beam through mist. Partial.
+- **P07:** convincing watercolor mushroom village with warm cottages, path and pastel palette; more than two cottages. Strong theme but count not exact.
+- **P08:** cream sofa, coffee table, floor-to-ceiling light windows and olive tree; tree centered behind sofa, pot hidden; dark walnut table appears lighter. Partial.
+- **P09:** yellow bicycle, red umbrella and wet street; bench yellow rather than blue, dog absent. Major multiobject failure.
+- **P10:** bowl and convincing noodles with only one egg half, minced-looking topping, scallions and shiitake not clear; black chopsticks at right. Partial.
+- **P11:** glass perfume bottle, silver cap, pink rose, dark reflections; unwanted gibberish lettering on bottle. Partial.
+- **P12:** vector ocean, clouds, right mountain; gibberish labels and no clear correctly directed evaporation/precipitation arrows. Major diagram failure.
+- **P13:** clear blue/orange kingfisher perched by river; no fish in beak. Partial.
+- **P14:** dew-covered red rose and bokeh, ladybug absent. Partial.
+- **P15:** convincing neon rainy alley with puddles and umbrellas; people count not clear, neon labels gibberish. Partial.
+- **P16:** vivid crowded market with tomatoes and leafy greens, stalls and people. Strong.
+- **P17:** strong elderly silver-haired thoughtful portrait with natural skin; round spectacles absent. Partial.
+- **P18:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
+- **P19:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
+- **P20:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.

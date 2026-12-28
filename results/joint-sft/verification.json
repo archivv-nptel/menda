@@ -1,0 +1,38 @@
+{
+  "prior_and_text": {
+    "source": "unified-text-image/e2e-joint/eit-joint-e2e-text-e2e-img-512-sft.pt",
+    "publisher_full_archive_sha256_not_verified": "df8fe9ee136f219cfb7127cb79d75afabf99a75fb4590545fe7076801f884c90",
+    "verification_scope": "CRC32 of selected original storage records only; full training archive not downloaded or SHA-verified",
+    "publisher_revision": "5a2fdd943c444e2b019cab922e0391bf8f9163c3",
+    "records_crc_verified": 722,
+    "source_selected_bytes": 7429183264,
+    "dtype": "float16; nonfloat unchanged",
+    "output_bytes": 3714822315,
+    "sha256": "bfed10eff892ff40b8654970671fb654d8b88f4172fe374912cf095d4697b411",
+    "tensor_counts": {
+      "ema": 1355424241,
+      "text_vae": 501871574
+    }
+  },
+  "vae": {
+    "source": "vae/e2e-joint-gan-l2-330k/e2e-joint-gan-l2-330k.pt",
+    "sha256": "8bdc222ecbd1e223b024ff37f2badb5538e6cf26bc2f1015a2e1aa2c744116a7",
+    "publisher_lfs_sha256": "8bdc222ecbd1e223b024ff37f2badb5538e6cf26bc2f1015a2e1aa2c744116a7",
+    "publisher_git_blob_sha1": "1a39c06453a28f53960d19d4964af78c93b84538",
+    "bytes": 335376026
+  },
+  "cola_config": {
+    "source": "cola_dlm/cola_vae/config.json",
+    "sha256": "f0d31ce51ce295e8d102ce634c707867f773ca7ae2f31045f7e426db42faca0b",
+    "publisher_lfs_sha256": null,
+    "publisher_git_blob_sha1": "027f4472fb4767bff8de23c9133f7379be4c9083",
+    "bytes": 925
+  },
+  "cola_tokenizer": {
+    "source": "tokenizer.json",
+    "sha256": "3ca996cca8afea58b34e95c353e859333592642a5e51d695d7a6dbbaf692dfe9",
+    "publisher_lfs_sha256": null,
+    "publisher_git_blob_sha1": "6fd1b44d29ce5514c6c6033926064f6ed66dfb17",
+    "bytes": 2733190
+  }
+}

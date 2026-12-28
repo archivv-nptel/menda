@@ -66,3 +66,7 @@ The original native-resolution attempts did not complete a clip. A reduced-resol
 ![Kandinsky V02 sampled frames](kandinsky-6-lite-reduced/V02-contact.jpg)
 
 See [detailed comparison](COMPARISON.md) for the observed visual score (1–1); eight paired rankings require verified outputs. 
+
+## Continuation notebook
+
+The [targeted V03–V10 continuation notebook](Kandinsky-Lite-V03-V10-continuation.ipynb) is prepared and statically validated, but not yet executed at this checkpoint. It is not evidence of additional original outputs.

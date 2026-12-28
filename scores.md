@@ -287,3 +287,27 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 | S18 rock python | visibly coiled snake | close-up patterned coils, low clarity | close-up patterned coils, low clarity | 256/800ep |
 | S19 wolf spider | tiny spider on white field | detailed macro, central eyes | strong detailed macro, visible eyes | 512/400ep |
 | S20 macaw | colorful feathered side/back pose | green parrot head | crisp green macaw-like parrot head | 512/400ep |
+
+## GenFirst Joint SFT on Kaggle T4 (Dec 28, 17:50 IST)
+20/20 exact same P01–P20 original 512×512 PNGs, synchronized FP16 prior/text VAE/FP32 image VAE with CUDA autocast, seed42, Euler50 CFG4. 241.7002s total generation, median12.0887s, peak allocated4792.41MiB, separate load8.3181s. Independently retrieved all 20 and verified the first 10 matched the earlier partial ZIP exactly. All selected source tensor verification, model config and original per-case timing rows retained. This is actual GPU timing, not directly comparable to CPU. Visually strong photorealistic rendering but systematic failure to obey numeric and exact-letter constraints. Contact sheets inspected:
+
+- **P01:** strong fox, snow, pine trunks and golden sunrise; individual fur strands and composition convincing.
+- **P02:** five red apples (requested three) and two green pears; count failure despite realistic glossy fruit.
+- **P03:** blue cube and yellow sphere; red cone wrongly on sphere and green cylinder absent. Major spatial failure.
+- **P04:** teal sweater, wooden table, mug, natural smile; only one hand holding the mug, other hand at face. Good portrait but partial action.
+- **P05:** blue road sign white border and sky, gibberish lettering instead of OPEN TODAY; major typography failure.
+- **P06:** rocky ocean at night, lighthouse and glowing lantern; waves and dark clouds visible, no distinct projected beam through mist. Partial.
+- **P07:** convincing watercolor mushroom village with warm cottages, path and pastel palette; more than two cottages. Strong theme but count not exact.
+- **P08:** cream sofa, coffee table, floor-to-ceiling light windows and olive tree; tree centered behind sofa, pot hidden; dark walnut table appears lighter. Partial.
+- **P09:** yellow bicycle, red umbrella and wet street; bench yellow rather than blue, dog absent. Major multiobject failure.
+- **P10:** bowl and convincing noodles with only one egg half, minced-looking topping, scallions and shiitake not clear; black chopsticks at right. Partial.
+- **P11:** glass perfume bottle, silver cap, pink rose, dark reflections; unwanted gibberish lettering on bottle. Partial.
+- **P12:** vector ocean, clouds, right mountain; gibberish labels and no clear correctly directed evaporation/precipitation arrows. Major diagram failure.
+- **P13:** clear blue/orange kingfisher perched by river; no fish in beak. Partial.
+- **P14:** dew-covered red rose and bokeh, ladybug absent. Partial.
+- **P15:** convincing neon rainy alley with puddles and umbrellas; people count not clear, neon labels gibberish. Partial.
+- **P16:** vivid crowded market with tomatoes and leafy greens, stalls and people. Strong.
+- **P17:** strong elderly silver-haired thoughtful portrait with natural skin; round spectacles absent. Partial.
+- **P18:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
+- **P19:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
+- **P20:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.
