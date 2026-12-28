@@ -311,3 +311,6 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 - **P18:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
 - **P19:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
 - **P20:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.
+
+- **SeFi-Image 1B Base / P10 (ramen overhead):** exactly two egg halves, visibly sliced green leaves/scallions, mushroom-like pieces, noodles, black chopsticks on right. Strong prompt adherence and correct count, though noodles look artificially uniform and extreme saturation creates stylized rather than natural food photography. Actual512, 828.7600s (encode11.9153, denoise812.0411, decode/save4.5571), peak5930.74MiB. Original verified.
+- **First ten SeFi Base cases:** 10/20 actual PNGs, total 7496.4946s, median 735.6448s, peak 5984.30MiB. CPU only. Five strong (P01/P03/P06/P08/P10), two partial (P02/P09), three major failures (P04/P05/P07).

@@ -69,4 +69,4 @@ See [detailed comparison](COMPARISON.md) for the observed visual score (1–1); 
 
 ## Continuation notebook
 
-The [targeted V03–V10 continuation notebook](Kandinsky-Lite-V03-V10-continuation.ipynb) is prepared and statically validated, but not yet executed at this checkpoint. It is not evidence of additional original outputs.
+The [targeted V03–V10 continuation notebook](Kandinsky-Lite-V03-V10-continuation.ipynb) was prepared and statically validated, and a targeted interactive run has now started. No additional completed original clip has been independently verified at this checkpoint; the notebook alone is not evidence of output.

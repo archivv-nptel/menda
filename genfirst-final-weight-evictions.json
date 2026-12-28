@@ -1,0 +1,26 @@
+[
+  {
+    "path": "weights/clip/model.safetensors",
+    "bytes": 492265848,
+    "sha256": "7e7b5cc5d68991c50f042031c04547e49f006e468d521d064257a7f465c2910b",
+    "reason": "all GenFirst model outputs independently verified and archived; user authorized obsolete weights eviction"
+  },
+  {
+    "path": "weights/e2e-flux-vae-mmdit-l2-t2i-s2.pt",
+    "bytes": 335377826,
+    "sha256": "7cad9a42f3aaff413003d1b1779e102871ba9b5d37d3b28f63ae8083cd095756",
+    "reason": "all GenFirst model outputs independently verified and archived; user authorized obsolete weights eviction"
+  },
+  {
+    "path": "weights/e2e-flux-vae-sit-imagenet-s2.pt",
+    "bytes": 335377826,
+    "sha256": "b13483498773f5d4b50f604e1b4cbca6e1bb273b8a354dafe4546e1ecd564ddb",
+    "reason": "all GenFirst model outputs independently verified and archived; user authorized obsolete weights eviction"
+  },
+  {
+    "path": "weights/e2e-f16d32.pt",
+    "bytes": 279469132,
+    "sha256": "fce3025c7c675d0682f9713081853fc9ce8ea7174ce59547032795a9e9e67890",
+    "reason": "all GenFirst model outputs independently verified and archived; user authorized obsolete weights eviction"
+  }
+]

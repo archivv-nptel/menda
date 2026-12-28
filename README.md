@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T12:20:51.452361+00:00 UTC.
+Updated 2026-12-28T12:26:14.706474+00:00 UTC.
 
 ## Method
 
@@ -22,7 +22,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-siglip | CPU | 50 | 9496.81 | 188.64 | 4061.4 | N/A |
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
 | joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
-| sefi-1b-base | CPU | 9 | 6667.73 | 731.92 | 5984.3 | N/A |
+| sefi-1b-base | CPU | 10 | 7496.49 | 735.64 | 5984.3 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
 | sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
@@ -43,12 +43,12 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-80ep | class_id | 512 | 20/20 | complete |
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
-| sefi-1b-base | text | 512 | 9/20 | in progress |
+| sefi-1b-base | text | 512 | 10/20 | in progress |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 299/370. Total verified originals (including supplemental): 301. Active scope excludes 0 temporarily deferred cases; active coverage 299/370.
+Planned coverage: 300/370. Total verified originals (including supplemental): 302. Active scope excludes 0 temporarily deferred cases; active coverage 300/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
@@ -63,6 +63,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 ![GPU Joint P01–P10](GPU-Joint-P01-P10.jpg)
 
 ![GPU Joint P11–P20](GPU-Joint-P11-P20.jpg)
+
+## SeFi 1B Base CPU continuation — first 10/20 verified
+
+![SeFi P06–P10](SeFi-1B-Base-P06-P10.jpg)
+
+All completed GenFirst original evidence was retained and archived before obsolete local weight copies were removed to recover space. [Final GenFirst weight-eviction manifest](genfirst-final-weight-evictions.json) records their sizes and verification hashes, not model weights.
 
 ## Verified setup
 
@@ -490,6 +496,12 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 ![P10 joint-sft](results/joint-sft/P10.png)
 
 **Visual assessment:** bowl and convincing noodles with only one egg half, minced-looking topping, scallions and shiitake not clear; black chopsticks at right. Partial.
+
+
+- **sefi-1b-base** — 828.76 seconds, seed 42, 50 steps, 432,266 bytes, SHA-256 `47e37196b49bf4d6a4b3ac971edc496988f4a61a7a4ee9eee495aef2b5bdc6de`. [Original PNG](results/sefi-1b-base/P10.png).
+![P10 sefi-1b-base](results/sefi-1b-base/P10.png)
+
+**Visual assessment:** exactly two egg halves, visibly sliced green leaves/scallions, mushroom-like pieces, noodles, black chopsticks on right. Strong prompt adherence and correct count, though noodles look artificially uniform and extreme saturation creates stylized rather than natural food photography. Actual512, 828.7600s (encode11.9153, denoise812.0411, decode/save4.5571), peak5930.74MiB. Original verified.
 
 
 ### P11 — material and light
@@ -2864,3 +2876,6 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 - **P18:** pale-blue dress, standing dancer, arms extended; toes near frame bottom, left window rather than recognizable mirror. Partial.
 - **P19:** hands, yellow visibly folded paper and several nearby colorful fragments; folded shapes appear boats/tents rather than a bright yellow crane. Major action/object failure.
 - **P20:** exactly two blue mugs and one orange rather than requested four blue + one orange, handles visible. Major counting failure.
+
+- **SeFi-Image 1B Base / P10 (ramen overhead):** exactly two egg halves, visibly sliced green leaves/scallions, mushroom-like pieces, noodles, black chopsticks on right. Strong prompt adherence and correct count, though noodles look artificially uniform and extreme saturation creates stylized rather than natural food photography. Actual512, 828.7600s (encode11.9153, denoise812.0411, decode/save4.5571), peak5930.74MiB. Original verified.
+- **First ten SeFi Base cases:** 10/20 actual PNGs, total 7496.4946s, median 735.6448s, peak 5984.30MiB. CPU only. Five strong (P01/P03/P06/P08/P10), two partial (P02/P09), three major failures (P04/P05/P07).
