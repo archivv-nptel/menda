@@ -68,3 +68,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Heavy crop reveals only two red apples and one pear at times; greater camera motion than FastFrames, but worsens framing and count. FastFrames retains three red apples and one pear, still missing second pear; visual winner FastFrames for observed pair only. Visual score 2–1 across three pairs; seven pending.
 
 ![V03 paired frames](kandinsky-6-lite-reduced/V03-contact.jpg)
+
+## V04 targeted continuation — independently verified original (18:14 IST)
+
+- [Original V04 MP4](kandinsky-6-lite-reduced/V04.mp4); [cumulative V01–V04 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `8daf0896e9c0fa80e6936704658f744320b5d07940f863a4457423ff109953c2`, 64,598 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 372.174816328s, file encoding 0.332608568s, combined 372.507424896s. Exact prompt and seed 45 match FastFrames. Prior three originals and rows unchanged.
+- Darker waves/dusk scene; lighthouse top cropped, vertical beam appears in later sampled frames, no horizontal sweeping mist beam. FastFrames depicts full lighthouse and clearer crashing waves/geography but no sweep either. Visual winner FastFrames for observed pair only, score 3–1 across four pairs; six pending. 
+
+![V04 paired frames](kandinsky-6-lite-reduced/V04-contact.jpg)
