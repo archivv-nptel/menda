@@ -1,0 +1,62 @@
+[
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-turbo",
+    "revision": "88acf40938448963a43765d6f3533a8b289d79c4",
+    "file": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "bytes": 1980323248,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-turbo",
+    "revision": "88acf40938448963a43765d6f3533a8b289d79c4",
+    "file": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+    "bytes": 374935664,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-Base",
+    "revision": "49c8ff198f2a4f9019eaf63d7f1c2d0236dfbbd7",
+    "file": "transformer/diffusion_pytorch_model.safetensors",
+    "bytes": 4353095456,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "e121f28ef9e4a2bd2a5dc7a7e781d441284b871f",
+    "file": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "bytes": 1958964912,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "e121f28ef9e4a2bd2a5dc7a7e781d441284b871f",
+    "file": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "bytes": 1926772872,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "e121f28ef9e4a2bd2a5dc7a7e781d441284b871f",
+    "file": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "bytes": 467357552,
+    "status": 302,
+    "redirect_host": "us.aws.cdn.hf.co",
+    "download": "stopped before contacting user-prohibited host",
+    "inference": "not run"
+  }
+]

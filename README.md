@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T14:50:24.325492+00:00 UTC.
+Updated 2026-12-28T14:54:29.462604+00:00 UTC.
 
 ## Method
 
@@ -44,9 +44,9 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 20/20 | complete |
-| sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
-| sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
-| sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
+| sefi-1b-turbo | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
+| sefi-2b-base | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
+| sefi-2b-turbo | text | 512 | 0/20 | blocked: official weights redirect to user-prohibited CDN; no inference |
 
 Planned coverage: 310/370. Total verified originals (including supplemental): 312. Active scope excludes 0 temporarily deferred cases; active coverage 310/370.
 
@@ -73,6 +73,10 @@ The [Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) ran the official
 ![SeFi P16–P20](SeFi-1B-Base-P16-P20.jpg)
 
 All completed GenFirst original evidence was retained and archived before obsolete local weight copies were removed to recover space. [Final GenFirst weight-eviction manifest](genfirst-final-weight-evictions.json) records their sizes and verification hashes, not model weights.
+
+## Remaining SeFi access evidence
+
+The 60 remaining primary cases have no measured images. See [six original-checkpoint HEAD results](sefi-download-blockers.json), [three official separate Diffusers-distribution HEAD results](sefi-diffusers-access-probe.json) and [completed Base weight-copy eviction manifest](sefi-eviction-manifest.json). No request was made to the prohibited redirect host.
 
 ## Verified setup
 
@@ -2959,3 +2963,8 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 
 ### Completed SeFi 1B Base 20/20
 - All 20 native 512×512 originals SHA-verified; total 15247.6033s (4.24 hours of successful measured generation), median 759.1056s, minimum 711.1901s, maximum 893.2029s, peak 5984.30MiB. Exact BF16 CPU 50 steps CFG4, no upscaling. Visual strengths: spatial geometry, lighthouse, interior, ramen and perfume; recurring proxy-text, count, hand/face realism and action failures. Note partial lost attempts omitted; resumed complete-step times retained. Next 1B Turbo, four steps at CFG1.
+
+### Remaining SeFi variants: verified download blocker (Dec 28, 20:24 IST)
+- Official 1B Turbo, 2B Base and 2B Turbo large transformer files: all six authorized HEAD checks returned HTTP 302 redirecting to `us.aws.cdn.hf.co`, which the user expressly instructed us not to contact. The downloader stopped before any request to that host. 1B Turbo small config files and shared text encoder verified; no new transformer weight completed. This is not lack of authorization for the original gated models and does not establish a model quality or speed defect.
+- Official publisher's separate `-diffusers` distributions were found in the publisher's Hugging Face organization. The corresponding three transformer HEADs returned HTTP 403, no redirect, because access to these separate gated repositories is not granted. They were not downloaded or tested. User notified of concrete acceptance blocker and possible remaining redirect issue. No unverified third-party mirrors, proxy changes, alternate hosts, or substitutes used.
+- 1B Base original 20/20, GenFirst all ten checkpoint tests complete, unchanged. Remaining 60 primary cases await authorized accessible official weights. No fake output. Public publisher source: https://github.com/jmliu206/SeFi-Image and https://huggingface.co/SeFi-Image/models.

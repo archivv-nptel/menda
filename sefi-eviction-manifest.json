@@ -1,0 +1,10 @@
+[
+  {
+    "model": "SeFi-Image/SeFi-Image-1B-Base",
+    "revision": "1899d75bf07774470719b067f84eb90410fec4e1",
+    "path": "sefi-1b-base/transformer/diffusion_pytorch_model.safetensors",
+    "sha256": "252c2c514157ef62b44cf9a4e7f4da1ecf68cce9868d446d1988d18da1b7a319",
+    "bytes": 2355259024,
+    "reason": "Completed all 20 originals; durable verified archive; user authorized clearing tested weights."
+  }
+]
