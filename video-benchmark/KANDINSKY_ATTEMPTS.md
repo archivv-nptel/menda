@@ -104,3 +104,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Extreme close copper crop; green background and warm reflection visible, but kettle spout and lid mostly offscreen and dolly insufficient. FastFrames clearer full polished kettle, emerald silk folds and stable reflection despite non-monotonic camera motion. FastFrames preferred in observed pair. Visual score 5–2 after seven pairs; three pending.
 
 ![V07 paired frames](kandinsky-6-lite-reduced/V07-contact.jpg)
+
+## V08 targeted continuation — independently verified original (18:39 IST)
+
+- [Original V08 MP4](kandinsky-6-lite-reduced/V08.mp4); [cumulative V01–V08 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `93f526e9a85c886048b8e3b10f33fb9adf2b9eb1f4e3c58157ff80bb7c1728e1`, 143,274 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 370.592283907s, file encoding 0.491254389s, combined 371.083538296s. Exact prompt and seed 49 match FastFrames. Prior seven originals and rows unchanged.
+- Kandinsky shows more pronounced bow motion, but live-action-looking cropped male player and cape-like cloth do not match clean anime/scarf. FastFrames preserves anime style, rooftop sunset and character/instrument consistency; modest bow movement and imperfect hands. FastFrames wins observed pair. Visual score 6–2 after eight pairs; two pending.
+
+![V08 paired frames](kandinsky-6-lite-reduced/V08-contact.jpg)
