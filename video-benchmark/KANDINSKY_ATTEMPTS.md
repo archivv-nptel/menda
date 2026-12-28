@@ -77,3 +77,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Darker waves/dusk scene; lighthouse top cropped, vertical beam appears in later sampled frames, no horizontal sweeping mist beam. FastFrames depicts full lighthouse and clearer crashing waves/geography but no sweep either. Visual winner FastFrames for observed pair only, score 3–1 across four pairs; six pending. 
 
 ![V04 paired frames](kandinsky-6-lite-reduced/V04-contact.jpg)
+
+## V05 targeted continuation — independently verified original (18:19 IST)
+
+- [Original V05 MP4](kandinsky-6-lite-reduced/V05.mp4); [cumulative V01–V05 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `c0d11dcc6348c20924e66fdbfd3e741607dcfeda0046db9ed136e65b80938f84`, 217,418 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 370.584850052s, file encoding 0.539364394s, combined 371.124214446s. Exact prompt and seed 46 match FastFrames. Prior four originals and rows unchanged.
+- Water pours directly into soil from a black rounded can; blue pot and pastel scene recognizable, orange robot partially cropped. FastFrames has better full robot framing/detail but visibly increasing soil spills outside pot. Kandinsky preferred in observed pair for coherent interaction. Visual score FastFrames 3–2 after five pairs; five pending.
+
+![V05 paired frames](kandinsky-6-lite-reduced/V05-contact.jpg)
