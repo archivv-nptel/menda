@@ -16,7 +16,7 @@
   "device": "CPU",
   "torch": "2.16.0+cpu",
   "threads": 8,
-  "load_seconds": 4.276739145000192,
+  "load_seconds": 6.08115542699943,
   "prior_params": 1334871360,
   "prior_buffers": 1179648,
   "vae_params": 152274403,

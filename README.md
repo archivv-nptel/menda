@@ -1,10 +1,10 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T06:56:48.991581+00:00 UTC.
+Updated 2026-12-28T08:15:04.022311+00:00 UTC.
 
 ## Method
 
-The unchanged 50 text prompts below are used for each text-conditioned model. Seed 42, target 512×512 where supported, original PNG, no prompt rewriting, no upscaling. SiT native resolution is 256 or 512 depending on checkpoint. Each architecture uses its published sampler settings; measured setup/load time is separated from inference. CPU results are **not** publisher GPU benchmarks. GenFirst SiT is class-conditional and must be reported separately, not as a text-to-image model.
+The original 50 text prompts and 50 class IDs remain unchanged. Three completed EiT variants used all 50; on Dec 28 the user shortened VLM-NLL and every remaining checkpoint to the first 20 fixed cases. Compare P01–P20 within text models and S01–S20 within class models. Additional already-generated outputs are retained as supplemental results. Seed 42, target 512×512 where supported, original PNG, no prompt rewriting, no upscaling. SiT native resolution is 256 or 512 depending on checkpoint. Each architecture uses its published sampler settings; measured setup/load time is separated from inference. CPU results are **not** publisher GPU benchmarks. GenFirst SiT is class-conditional and must be reported separately, not as a text-to-image model.
 
 ## Official release
 
@@ -20,7 +20,7 @@ The unchanged 50 text prompts below are used for each text-conditioned model. Se
 | eit-a | 50 | 7456.02 | 149.64 | 4437.5 |
 | eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
 | eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
-| eit-shared-vlm-nll | 5 | 978.74 | 196.52 | 4044.7 |
+| eit-shared-vlm-nll | 22 | 5207.89 | 213.47 | 4044.7 |
 
 ## Planned coverage (actual completed / expected)
 
@@ -29,21 +29,21 @@ The unchanged 50 text prompts below are used for each text-conditioned model. Se
 | eit-a | text | 512 | 50/50 | complete |
 | eit-b | text | 512 | 50/50 | complete |
 | eit-shared-siglip | text | 512 | 50/50 | complete |
-| eit-shared-vlm-nll | text | 512 | 5/50 | in progress |
-| sit-256-80ep | class_id | 256 | 0/50 | pending |
-| sit-256-480ep | class_id | 256 | 0/50 | pending |
-| sit-256-800ep | class_id | 256 | 0/50 | pending |
-| sit-512-80ep | class_id | 512 | 0/50 | pending |
-| sit-512-400ep | class_id | 512 | 0/50 | pending |
-| joint-sft | text | 512 | 0/50 | pending |
-| sefi-1b-base | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
-| sefi-1b-turbo | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
-| sefi-2b-base | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
-| sefi-2b-turbo | text | 512 | 0/50 | gated at initial access probe; pending authorized access |
+| eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
+| sit-256-80ep | class_id | 256 | 0/20 | pending |
+| sit-256-480ep | class_id | 256 | 0/20 | pending |
+| sit-256-800ep | class_id | 256 | 0/20 | pending |
+| sit-512-80ep | class_id | 512 | 0/20 | pending |
+| sit-512-400ep | class_id | 512 | 0/20 | pending |
+| joint-sft | text | 512 | 0/20 | pending |
+| sefi-1b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
+| sefi-1b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
+| sefi-2b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
+| sefi-2b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
 
-Total verified images: 155/700.
+Planned coverage: 170/370. Total verified originals (including supplemental): 172.
 
-Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use S01–S50 with the same class IDs for every checkpoint. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
+The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
 ## Verified setup
 
@@ -233,6 +233,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** dark stormy shore, rocky cliff, stone lighthouse, waves and mist; unlike A/B, strong visible warm beam projects to the left through sea mist. Better prompt adherence.
 
 
+- **eit-shared-vlm-nll** — 199.44 seconds, seed 42, 50 steps, 295,270 bytes, SHA-256 `41aed169e309079a34f7321d3f4670850f6cfa9cf36b44e2470e1fe8e5f87e34`. [Original PNG](results/eit-shared-vlm-nll/P06.png).
+![P06 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P06.png)
+
+**Visual assessment:** realistic dark stormy cliff and stone lighthouse with lit amber lamp and visible beam projecting through mist, turbulent waves. Strong atmosphere, beam less defined than SigLIP.
+
+
 ### P07 — illustration
 
 **Exact input:** A whimsical watercolor illustration of a tiny village inside a giant mushroom forest, two small cottages with warm windows, winding path, soft pastel colors, visible paper texture.
@@ -255,6 +261,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P07 eit-shared-siglip](results/eit-shared-siglip/P07.png)
 
 **Visual assessment:** two clear cottages with warm windows, giant mushrooms, winding path, soft pastel watercolor and paper texture. Meets exact two-cottage requirement (A also did, B did not).
+
+
+- **eit-shared-vlm-nll** — 214.14 seconds, seed 42, 50 steps, 417,033 bytes, SHA-256 `7f803147fae9ee4ae508e2c3d0324db85c3bcda892a442fec8b57153f0eb445d`. [Original PNG](results/eit-shared-vlm-nll/P07.png).
+![P07 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P07.png)
+
+**Visual assessment:** warm pastel watercolor with two giant mushrooms and winding path, but four visible cottages rather than exactly two. Central count fails.
 
 
 ### P08 — architecture
@@ -281,6 +293,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** modern living room with floor-to-ceiling windows, cream sectional sofa, dark wood coffee table and visible olive-like tree in a terracotta pot. Strong requested composition; exact wood species uncertain.
 
 
+- **eit-shared-vlm-nll** — 231.19 seconds, seed 42, 50 steps, 373,011 bytes, SHA-256 `effa38389dd3a2e2562578bae0937e54ce8faad421315201c62a3ee08d9a511c`. [Original PNG](results/eit-shared-vlm-nll/P08.png).
+![P08 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P08.png)
+
+**Visual assessment:** cream sofa, dark wood rectangular table, floor-to-ceiling window and olive-like tree. Sofa is not sectional and tree pot is dark rather than clearly terracotta (separate smaller plant is in terracotta). Attractive partial match.
+
+
 ### P09 — multisubject action
 
 **Exact input:** A yellow bicycle parked beside a blue bench on a quiet city street while a small black dog walks past, a person carrying a red umbrella in the background, rainy afternoon.
@@ -303,6 +321,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P09 eit-shared-siglip](results/eit-shared-siglip/P09.png)
 
 **Visual assessment:** correctly binds yellow bicycle, blue bench, black dog and person with red umbrella on wet street. Like B, stronger relation fidelity than A's floating red umbrella.
+
+
+- **eit-shared-vlm-nll** — 228.41 seconds, seed 42, 50 steps, 438,117 bytes, SHA-256 `6df79cb104c23fb5d6fac077118a25a7b95755ee6899bf9bf727c7fed9f3bc91`. [Original PNG](results/eit-shared-vlm-nll/P09.png).
+![P09 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P09.png)
+
+**Visual assessment:** yellow bicycle next to blue bench, black dog and walking person carrying red umbrella, wet street. Clear correct object binding, strong.
 
 
 ### P10 — food macro
@@ -329,6 +353,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** overhead ramen, noodles, mushrooms and black chopsticks at right, but one egg half rather than two, green avocado-like slices instead of clear scallions. A/B both showed two egg halves; SigLIP fails number/ingredient.
 
 
+- **eit-shared-vlm-nll** — 254.17 seconds, seed 42, 50 steps, 434,053 bytes, SHA-256 `a92d119f61e45f14c4dfe9d618a8e442b4b95824dca7ae11c4a45628c0e25f8f`. [Original PNG](results/eit-shared-vlm-nll/P10.png).
+![P10 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P10.png)
+
+**Visual assessment:** overhead ramen bowl, two egg halves, noodles, green scallion-like vegetables, brown mushroom-like pieces and chopsticks at right. Better egg count than SigLIP; visually strong, exact mushroom identity uncertain.
+
+
 ### P11 — material and light
 
 **Exact input:** A clear glass perfume bottle with a silver cap resting on black polished marble, a single pink rose beside it, dramatic side lighting, sharp reflections, premium product photography with no lettering.
@@ -351,6 +381,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P11 eit-shared-siglip](results/eit-shared-siglip/P11.png)
 
 **Visual assessment:** clear glass perfume bottle, metallic silver cap, single pink rose, polished black veined marble and believable reflections, no text. Strong product rendering like A/B.
+
+
+- **eit-shared-vlm-nll** — 279.85 seconds, seed 42, 50 steps, 252,867 bytes, SHA-256 `9a7d9ed251339374082e89c1b9c4dcfebc2f4ff3f79ca1ec33d33b09966a2cea`. [Original PNG](results/eit-shared-vlm-nll/P11.png).
+![P11 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P11.png)
+
+**Visual assessment:** transparent perfume bottle with polished silver cap, pink rose placed beside, black marble surface and convincing reflections. Strong dark studio rendering, no added text.
 
 
 ### P12 — technical diagram
@@ -377,6 +413,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** ocean bottom, clouds top, mountain right, rain and upward arrows visible; several arrows detached/misdirected and requested labels unreadable. As A/B, not a reliable water-cycle diagram.
 
 
+- **eit-shared-vlm-nll** — 325.25 seconds, seed 42, 50 steps, 258,617 bytes, SHA-256 `3c2091a2b5dd22b6c29dd3ba9d1bafa049b08a4b54fe4b725338470ac4b1edaa`. [Original PNG](results/eit-shared-vlm-nll/P12.png).
+![P12 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P12.png)
+
+**Visual assessment:** ocean, mountain, clouds, rainfall and blue arrows present, but labels are pseudo-text and circulation arrows misdirected. All four text-conditioned variants tested so far fail exact diagram typography.
+
+
 ### P13 — animal anatomy
 
 **Exact input:** A sharp wildlife photograph of a kingfisher perched on a thin branch above a river, blue and orange feathers, one small fish in its beak, soft forest background.
@@ -399,6 +441,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P13 eit-shared-siglip](results/eit-shared-siglip/P13.png)
 
 **Visual assessment:** recognizable blue-orange kingfisher, branch above river, forest bokeh, detailed feathers, and small fish-like prey visibly held at tip of beak. First of three to depict the prey relation; fish details small but plausible.
+
+
+- **eit-shared-vlm-nll** — 522.62 seconds, seed 42, 50 steps, 299,466 bytes, SHA-256 `cb7144e5baf0857cc5d8e67bd9ea096604a74fe3069ebd0dc99e63bb7a68b4f6`. [Original PNG](results/eit-shared-vlm-nll/P13.png).
+![P13 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P13.png)
+
+**Visual assessment:** detailed blue-orange kingfisher with clear small fish visibly held at beak tip, perched on branch against dark forest bokeh. Strong prey binding as with SigLIP. **522.621s timing is a measured contention outlier**: a resume process briefly overlapped the original session in separate process namespaces, then the duplicate was stopped before it emitted an image. Only the original PNG and unique row are retained; not representative of isolated CPU inference.
 
 
 ### P14 — macro nature
@@ -425,6 +473,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** dew-covered reddish petal and one ladybug, warm macro light and shallow focus. Rose species not as unmistakable as B's full rose; ladybug not precisely at outer edge. Attractive but partial literal detail.
 
 
+- **eit-shared-vlm-nll** — 250.14 seconds, seed 42, 50 steps, 315,167 bytes, SHA-256 `c7e6303b5f9dd5a538229ae59f1a82944d4e4b4f104f32852e07ca1c88a84296`. [Original PNG](results/eit-shared-vlm-nll/P14.png).
+![P14 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P14.png)
+
+**Visual assessment:** dramatic macro ladybug on dense dew-covered red petal, gold bokeh; rose identification not explicit and exact petal-edge placement partial.
+
+
 ### P15 — urban night
 
 **Exact input:** A rainy Tokyo alley at night with glowing neon shop signs, reflections in puddles, two pedestrians with umbrellas, documentary street photography.
@@ -447,6 +501,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P15 eit-shared-siglip](results/eit-shared-siglip/P15.png)
 
 **Visual assessment:** wet night alley, warm/cool neon and realistic puddle reflections; three or more pedestrians under umbrellas rather than two. Lettering stylized and unreadable; atmosphere strong, exact count fails as A/B.
+
+
+- **eit-shared-vlm-nll** — 220.99 seconds, seed 42, 50 steps, 374,069 bytes, SHA-256 `cb2c6f7c25d3965e6c59e620f9a5050a5e59d031b5f01c09af09ed3dc52bd1b4`. [Original PNG](results/eit-shared-vlm-nll/P15.png).
+![P15 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P15.png)
+
+**Visual assessment:** two visible people under umbrellas in dark narrow neon-lit wet alley, strong red/blue reflections. Correct requested count in foreground, improved over some earlier variants; neon lettering stylized.
 
 
 ### P16 — daylight documentary
@@ -473,6 +533,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** dense outdoor market, many shoppers, prominent tomatoes and leafy greens under awnings. Documentary look with convincing foreground; distant faces indistinct.
 
 
+- **eit-shared-vlm-nll** — 233.64 seconds, seed 42, 50 steps, 479,517 bytes, SHA-256 `c2d7bc47d87e80df1ddf53b5da74665162a0d9b396dd0e486469598815996ad9`. [Original PNG](results/eit-shared-vlm-nll/P16.png).
+![P16 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P16.png)
+
+**Visual assessment:** bustling produce market, shoppers and vendors amid vibrant tomatoes and leafy greens under outdoor canopy. Documentary-like composition; foreground details clear, distant faces less distinct. Strong.
+
+
 ### P17 — portrait expression
 
 **Exact input:** A close-up editorial portrait of an elderly man with silver hair and round spectacles, thoughtful expression, soft side lighting, neutral textured backdrop.
@@ -495,6 +561,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P17 eit-shared-siglip](results/eit-shared-siglip/P17.png)
 
 **Visual assessment:** silver-haired elderly man with round spectacles, thoughtful face, textured neutral backdrop and soft side illumination. Strong realistic facial detail across all three.
+
+
+- **eit-shared-vlm-nll** — 202.62 seconds, seed 42, 50 steps, 376,897 bytes, SHA-256 `50256fcae710780e9df4f24612b78488ed1931f1845d505172fc1544c708e9ab`. [Original PNG](results/eit-shared-vlm-nll/P17.png).
+![P17 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P17.png)
+
+**Visual assessment:** silver-haired older man in round spectacles, expressive serious face and beautifully textured skin against warm neutral backdrop. Strong portrait; matches central requested attributes.
 
 
 ### P18 — full-body anatomy
@@ -521,6 +593,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** one foot en pointe and other extended, two plausible legs, graceful outstretched arms, blue tutu and mirror left. Mirror reflects blank wall, not dancer (angle could explain); better anatomical coherence than B's extra leg and A's inconsistent pose reflection.
 
 
+- **eit-shared-vlm-nll** — 202.91 seconds, seed 42, 50 steps, 281,131 bytes, SHA-256 `66ef62fe3c04b1c1441a7320b660cb439036ba7b8528ca993f0af33e23f52a71`. [Original PNG](results/eit-shared-vlm-nll/P18.png).
+![P18 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P18.png)
+
+**Visual assessment:** ballet dancer balancing on pointe with one leg extended high behind/right, blue dress and arms outstretched; anatomically plausible two-leg pose, but mirror reflection omits dancer and dress not a clear tutu. Partial.
+
+
 ### P19 — object interaction
 
 **Exact input:** A child's hands carefully folding a bright yellow paper crane on a wooden table, with three sheets of colored origami paper nearby, close-up photography.
@@ -543,6 +621,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P19 eit-shared-siglip](results/eit-shared-siglip/P19.png)
 
 **Visual assessment:** two child's hands actively pinching/folding yellow paper into a plausible bird/crane shape on wood. Four nearby colored sheets/folds rather than exactly three. Stronger action than A/B but count off.
+
+
+- **eit-shared-vlm-nll** — 212.80 seconds, seed 42, 50 steps, 357,562 bytes, SHA-256 `f672c352cfbcda8cb6c2d6d36b4ccd18e163e92b9563b453e38c9cc9f37f8b15`. [Original PNG](results/eit-shared-vlm-nll/P19.png).
+![P19 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P19.png)
+
+**Visual assessment:** two hands resting behind a yellow origami bird, three nearby colored folded papers visible, but hands not actually folding or touching crane. Partial action.
 
 
 ### P20 — counting and color
@@ -569,6 +653,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** three visible blue mugs and one orange on right, left/right clipping, dark liquid inside. Fourth blue mug absent and handles not all visible. All three fail exact count/framing.
 
 
+- **eit-shared-vlm-nll** — 209.26 seconds, seed 42, 50 steps, 250,793 bytes, SHA-256 `9a37b8a8bfbbe42202dadcd4f750da4b50f5c8c6ee5c328a6389a2470ac67ce2`. [Original PNG](results/eit-shared-vlm-nll/P20.png).
+![P20 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P20.png)
+
+**Visual assessment:** two blue mugs and two orange mugs visible, clipped at edges. Requested four blue and one orange, count and framing both fail.
+
+
 ### P21 — nested spatial relations
 
 **Exact input:** A green book lies underneath a small red apple on a desk. A yellow pencil sits to the right of the book. A blue vase is behind the apple.
@@ -593,6 +683,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 **Visual assessment:** red apple on green book, yellow pencil at right foreground, blue vase behind apple. Correct all requested objects and relative positions; better than A's extra apple.
 
 
+- **eit-shared-vlm-nll** — 211.41 seconds, seed 42, 50 steps, 290,933 bytes, SHA-256 `46265862245d4e3f92a1edbe38b265e4aec9e79dbec7717fd5038761806e92b1`. [Original PNG](results/eit-shared-vlm-nll/P21.png).
+![P21 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P21.png)
+
+**Visual assessment:** red apple on green book, yellow pencil right, blue vase behind, correct nested positions. Strong.
+
+
 ### P22 — attribute binding
 
 **Exact input:** Two cats sitting side by side: the left cat is white with a red collar, and the right cat is black with a blue collar. Plain background, photographic detail.
@@ -615,6 +711,12 @@ Text-conditioned models use exactly P01–P50. Class-conditioned SiT models use 
 ![P22 eit-shared-siglip](results/eit-shared-siglip/P22.png)
 
 **Visual assessment:** white cat left and black cat right correctly, but white cat has no visible collar and black cat wears a red-and-blue collar. Incorrect color-to-object binding.
+
+
+- **eit-shared-vlm-nll** — 230.31 seconds, seed 42, 50 steps, 317,301 bytes, SHA-256 `1bf719afa4d0778e365e763faaa8918ba61e2ddd5b4670e8ddc3afd08f6c760e`. [Original PNG](results/eit-shared-vlm-nll/P22.png).
+![P22 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P22.png)
+
+**Visual assessment:** white left cat, black right cat, blue/red collar on black cat only; white cat has no red collar. Color/attribute binding fails.
 
 
 ### P23 — negative constraint
@@ -1867,3 +1969,23 @@ This is a fixed-prompt qualitative and latency benchmark; it is not the official
 - **EiT shared VLM-NLL / P03:** all four colored solids correct, but yellow sphere sits on blue cube and red cone sits on green cylinder; cylinder not behind sphere. Better attribute recognition than SigLIP but central spatial relations fail.
 - **EiT shared VLM-NLL / P04:** smiling woman in teal sweater, warm window light, ceramic mug held naturally in two hands at wooden table. Realistic facial detail and plausible hand pose. Strong.
 - **EiT shared VLM-NLL / P05:** blue white-bordered sign, exact requested OPEN TODAY replaced by malformed single-line glyphs. Typography fails.
+- **EiT shared VLM-NLL / P06:** realistic dark stormy cliff and stone lighthouse with lit amber lamp and visible beam projecting through mist, turbulent waves. Strong atmosphere, beam less defined than SigLIP.
+- **EiT shared VLM-NLL / P07:** warm pastel watercolor with two giant mushrooms and winding path, but four visible cottages rather than exactly two. Central count fails.
+- **EiT shared VLM-NLL / P08:** cream sofa, dark wood rectangular table, floor-to-ceiling window and olive-like tree. Sofa is not sectional and tree pot is dark rather than clearly terracotta (separate smaller plant is in terracotta). Attractive partial match.
+- **EiT shared VLM-NLL / P09:** yellow bicycle next to blue bench, black dog and walking person carrying red umbrella, wet street. Clear correct object binding, strong.
+- **EiT shared VLM-NLL / P10:** overhead ramen bowl, two egg halves, noodles, green scallion-like vegetables, brown mushroom-like pieces and chopsticks at right. Better egg count than SigLIP; visually strong, exact mushroom identity uncertain.
+- **EiT shared VLM-NLL / P11:** transparent perfume bottle with polished silver cap, pink rose placed beside, black marble surface and convincing reflections. Strong dark studio rendering, no added text.
+- **EiT shared VLM-NLL / P12:** ocean, mountain, clouds, rainfall and blue arrows present, but labels are pseudo-text and circulation arrows misdirected. All four text-conditioned variants tested so far fail exact diagram typography.
+- **EiT shared VLM-NLL / P13:** detailed blue-orange kingfisher with clear small fish visibly held at beak tip, perched on branch against dark forest bokeh. Strong prey binding as with SigLIP. **522.621s timing is a measured contention outlier**: a resume process briefly overlapped the original session in separate process namespaces, then the duplicate was stopped before it emitted an image. Only the original PNG and unique row are retained; not representative of isolated CPU inference.
+- **EiT shared VLM-NLL / P14:** dramatic macro ladybug on dense dew-covered red petal, gold bokeh; rose identification not explicit and exact petal-edge placement partial.
+- **EiT shared VLM-NLL / P15:** two visible people under umbrellas in dark narrow neon-lit wet alley, strong red/blue reflections. Correct requested count in foreground, improved over some earlier variants; neon lettering stylized.
+- **EiT shared VLM-NLL / P16:** bustling produce market, shoppers and vendors amid vibrant tomatoes and leafy greens under outdoor canopy. Documentary-like composition; foreground details clear, distant faces less distinct. Strong.
+- **EiT shared VLM-NLL / P17:** silver-haired older man in round spectacles, expressive serious face and beautifully textured skin against warm neutral backdrop. Strong portrait; matches central requested attributes.
+- **EiT shared VLM-NLL / P18:** ballet dancer balancing on pointe with one leg extended high behind/right, blue dress and arms outstretched; anatomically plausible two-leg pose, but mirror reflection omits dancer and dress not a clear tutu. Partial.
+- **EiT shared VLM-NLL / P19:** two hands resting behind a yellow origami bird, three nearby colored folded papers visible, but hands not actually folding or touching crane. Partial action.
+- **EiT shared VLM-NLL / P20:** two blue mugs and two orange mugs visible, clipped at edges. Requested four blue and one orange, count and framing both fail.
+- **EiT shared VLM-NLL / P21 (supplemental):** red apple on green book, yellow pencil right, blue vase behind, correct nested positions. Strong.
+- **EiT shared VLM-NLL / P22 (supplemental):** white left cat, black right cat, blue/red collar on black cat only; white cat has no red collar. Color/attribute binding fails.
+
+### Revised scope — Dec 28, 13:43 IST
+At the user's instruction, stop VLM-NLL at the completed first 20 matched prompts. P21 and P22 were already generated before interruption, so both original images are preserved as supplemental results, not required benchmark cases. EiT A/B/SigLIP retain all 50 each. Each of the ten remaining checkpoints now uses only the first 20 fixed cases. Revised planned total: 370 primary images plus the two supplemental VLM-NLL images. Comparison scope is P01–P20 for text models and S01–S20 for ImageNet-class models. 170/370 primary cases complete, 172 originals verified.

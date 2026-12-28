@@ -37,120 +37,120 @@
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "shared-latents/vlm-nll/eit-qwenvit-vlm-nll-t2i-512.pt",
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 7,
-    "notes": "Shared visual latent variant; Qwen ViT VAE; check exact CPU load feasibility."
+    "notes": "Shared visual latent variant; Qwen ViT VAE; check exact CPU load feasibility. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sit-256-80ep",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "class-conditional/imagenet256/eit-imagenet256-80ep.pt",
     "condition": "class_id",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 256,
     "steps": 50,
     "cfg": 1.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sit-256-480ep",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "class-conditional/imagenet256/eit-imagenet256-480ep.pt",
     "condition": "class_id",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 256,
     "steps": 50,
     "cfg": 1.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sit-256-800ep",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "class-conditional/imagenet256/eit-imagenet256-800ep.pt",
     "condition": "class_id",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 256,
     "steps": 50,
     "cfg": 1.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sit-512-80ep",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "class-conditional/imagenet512/eit-imagenet512-80ep.pt",
     "condition": "class_id",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 2.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sit-512-400ep",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "class-conditional/imagenet512/eit-imagenet512-400ep.pt",
     "condition": "class_id",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 2.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "joint-sft",
     "repo": "ByteDance-Seed/GenFirst",
     "checkpoint": "unified-text-image/e2e-joint/eit-joint-e2e-text-e2e-img-512-sft.pt",
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 4,
-    "notes": "T2I SFT checkpoint; pre-SFT counterpart is image-to-text captioning, not included in T2I ranking."
+    "notes": "T2I SFT checkpoint; pre-SFT counterpart is image-to-text captioning, not included in T2I ranking. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sefi-1b-base",
     "repo": "SeFi-Image/SeFi-Image-1B-Base",
     "checkpoint": null,
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 4,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sefi-1b-turbo",
     "repo": "SeFi-Image/SeFi-Image-1B-turbo",
     "checkpoint": null,
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 4,
     "cfg": 1,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sefi-2b-base",
     "repo": "SeFi-Image/SeFi-Image-2B-Base",
     "checkpoint": null,
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 50,
     "cfg": 4,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   },
   {
     "tag": "sefi-2b-turbo",
     "repo": "SeFi-Image/SeFi-Image-2B-turbo",
     "checkpoint": null,
     "condition": "text",
-    "expected_count": 50,
+    "expected_count": 20,
     "native_resolution": 512,
     "steps": 4,
     "cfg": 1,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
   }
 ]
