@@ -113,3 +113,12 @@ This is a newly generated original, distinct from the earlier 400.271864501s com
 - Kandinsky shows more pronounced bow motion, but live-action-looking cropped male player and cape-like cloth do not match clean anime/scarf. FastFrames preserves anime style, rooftop sunset and character/instrument consistency; modest bow movement and imperfect hands. FastFrames wins observed pair. Visual score 6–2 after eight pairs; two pending.
 
 ![V08 paired frames](kandinsky-6-lite-reduced/V08-contact.jpg)
+
+## V09 targeted continuation — independently verified original (18:45 IST)
+
+- [Original V09 MP4](kandinsky-6-lite-reduced/V09.mp4); [cumulative V01–V09 evidence](kandinsky-6-lite-reduced/kandinsky-6-lite-reduced.jsonl)
+- SHA-256 `d578ae7cbac5e9bbf91c2289fb4b7dd9d1528967ee8c2c628e65706cfc7053a1`, 68,884 bytes; silent H.264, 352×192, 121 frames / 24 FPS, 5.041667 seconds.
+- Generation 369.830177622s, file encoding 0.253443806s, combined 370.083621428s. Exact prompt and seed 50 match FastFrames. Prior eight originals and rows unchanged.
+- Largely static-looking live-action aerial town with no identifiable sailboat, water or lighthouse and wrong pixel style. FastFrames shows an animated colorful seaside, lighthouse, water and one moving boat, but fails sailboat type and crisp pixel style. FastFrames wins observed pair. Visual score 7–2 after nine pairs; V10 pending.
+
+![V09 paired frames](kandinsky-6-lite-reduced/V09-contact.jpg)
