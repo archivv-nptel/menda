@@ -74,7 +74,8 @@
     "native_resolution": 256,
     "steps": 50,
     "cfg": 1.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained. User explicitly deferred this checkpoint on Dec 28 at 15:13 IST after the failed network download; no inference performed.",
+    "deferred": true
   },
   {
     "tag": "sit-512-80ep",

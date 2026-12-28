@@ -1,0 +1,22 @@
+[
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-Base",
+    "status": 302,
+    "access_granted": true
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-1B-turbo",
+    "status": 302,
+    "access_granted": true
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-Base",
+    "status": 302,
+    "access_granted": true
+  },
+  {
+    "repo": "SeFi-Image/SeFi-Image-2B-turbo",
+    "status": 302,
+    "access_granted": true
+  }
+]

@@ -1,6 +1,6 @@
 # Video benchmark: FastFrames-S vs Kandinsky 6.0 Lite
 
-**Interim checkpoint — 10 FastFrames-S originals verified; Kandinsky evaluation underway.** No paired winner can be determined yet. This folder is independent of the image benchmark in the repository root.
+**Interim checkpoint — 10 FastFrames-S originals verified; Kandinsky V01 reports SUCCESS in the reduced-resolution notebook log, but the original file and JSONL are not yet retrieved or independently verified.** No paired winner can be determined yet. This folder is independent of the image benchmark in the repository root.
 
 ## Matched protocol
 
@@ -52,4 +52,9 @@ Sampled at 0.0, 1.5, 3.0 and 4.9 seconds; this is qualitative visual inspection,
 
 ## Kandinsky 6.0 Lite
 
-The matched Kandinsky benchmark is in progress. No verified results or performance figures are reported here yet. The paired ranking will be based on actual completed cases, not publisher claims.
+The original native-resolution attempts did not complete a clip. A reduced-resolution 352×192, 121-frame, FP16 run logged V01 SUCCESS: 365.3845 seconds generation including text encoding and 0.8970 seconds MP4 encoding, 366.2815 seconds combined. V02 was last observed at 28/50 denoise steps. The V01 original MP4 and JSONL are not yet retrieved or independently verified, so this is a provisional notebook-log measurement, not a verified output or quality assessment. Lower resolution and different frame count also preclude a fair native-quality comparison.
+
+- [Observed Kandinsky attempt evidence](KANDINSKY_ATTEMPTS.md)
+- [Reduced-resolution T4 feasibility notebook](Kandinsky-Lite-reduced-T4.ipynb)
+
+The paired ranking will be based on independently verified comparable outputs, not publisher claims.

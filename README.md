@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T09:16:41.262308+00:00 UTC.
+Updated 2026-12-28T10:26:42.306628+00:00 UTC.
 
 ## Method
 
@@ -21,6 +21,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
 | eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
 | eit-shared-vlm-nll | 22 | 5207.89 | 213.47 | 4044.7 |
+| sefi-1b-base | 2 | 1507.97 | 753.99 | 5850.4 |
 | sit-256-480ep | 20 | 824.93 | 40.47 | 2059.8 |
 | sit-256-80ep | 20 | 899.21 | 45.03 | 2073.2 |
 
@@ -34,18 +35,18 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
 | sit-256-80ep | class_id | 256 | 20/20 | complete |
 | sit-256-480ep | class_id | 256 | 20/20 | complete |
-| sit-256-800ep | class_id | 256 | 0/20 | blocked: incomplete download; see checkpoint access below |
-| sit-512-80ep | class_id | 512 | 0/20 | queued; verified weights required |
-| sit-512-400ep | class_id | 512 | 0/20 | queued; verified weights required |
-| joint-sft | text | 512 | 0/20 | queued; verified weights required |
-| sefi-1b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
-| sefi-1b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
-| sefi-2b-base | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
-| sefi-2b-turbo | text | 512 | 0/20 | gated at initial access probe; pending authorized access |
+| sit-256-800ep | class_id | 256 | 0/20 | deferred by user (download blocked; no inference) |
+| sit-512-80ep | class_id | 512 | 0/20 | pending |
+| sit-512-400ep | class_id | 512 | 0/20 | pending |
+| joint-sft | text | 512 | 0/20 | pending |
+| sefi-1b-base | text | 512 | 2/20 | in progress |
+| sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
+| sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
+| sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 210/370. Total verified originals (including supplemental): 212.
+Planned coverage: 212/370. Total verified originals (including supplemental): 214. Active scope excludes 20 temporarily deferred cases; active coverage 212/350.
 
-The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
+The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
 ## Verified setup
 
@@ -91,6 +92,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Visual assessment:** close photoreal red fox with golden rim light, snow, defocused pine forest at sunrise and detailed individual fur strands. Strong. Native512×512, 194.167s actual CPU generation. Exact publisher VLM-NLL prior EMA 573 CRC-verified records (5,344,204,032 selected FP32 bytes), BF16 compact SHA 6fa4714f9331abce8f8476211f6aaa76a97ca9f5a63617fd911bb3b09142629d; original decoder155 CRC-verified records, FP32 SHA 5a1546bc0da735980f5c0af47cb996da6c8c01cda3b04a14e889870c8a180968. Strict prior/decoder and CLIP load; actual 1,610,206,243 loaded parameters (plus position buffer), publisher decode-only pathway, vision encoder not loaded.
 
 
+- **sefi-1b-base** — 781.63 seconds, seed 42, 50 steps, 404,246 bytes, SHA-256 `05acf22b287335b3ac35b442d0f4e8a095f84bd8e1714f87afcda61ea71cf241`. [Original PNG](results/sefi-1b-base/P01.png).
+![P01 sefi-1b-base](results/sefi-1b-base/P01.png)
+
+**Visual assessment:** recognizable close-up red fox, snow at edges, dark pine forest and warm sunrise rim light; strong prompt adherence. High saturation and stylized-looking eye/ear edges make realism slightly less natural than reference A fox. Actual 512×512 original; 781.6299s generation (encode15.2929, 100 transformer velocity evaluations761.7943, decode+save4.2886, miscellaneous0.2541), peak5837.57MiB. First attempt was interrupted at 70 evaluations; restarted and succeeded uninterrupted, reported time only the successful run, not wasted attempt. Exact BF16 123 source tensor keys strict matched; 1,177,621,504 prior +1,720,574,976 text +84,046,115 VAE=2,982,242,595 loaded parameters, publisher config and pinned source. The local runner checkpoints completed scheduler steps so later transport disruptions can resume without losing whole images; resumed segment times disclosed.
+
+
 ### P02 — counting
 
 **Exact input:** Exactly three red apples and exactly two green pears arranged on a plain white table, each fruit fully visible, studio product photography.
@@ -119,6 +126,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 ![P02 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P02.png)
 
 **Visual assessment:** two red apples and two green pears, missing third apple. Excellent photographic surface detail but exact count fails, as with SigLIP and B.
+
+
+- **sefi-1b-base** — 726.34 seconds, seed 42, 50 steps, 317,351 bytes, SHA-256 `259add8c8f6af104b4698673a1ca2a6382a97f2ff7e7516a917a25e377d70a41`. [Original PNG](results/sefi-1b-base/P02.png).
+![P02 sefi-1b-base](results/sefi-1b-base/P02.png)
+
+**Visual assessment:** exactly three apple-shaped fruits in front and two green pears behind; count matches. Pears are partly occluded and right apple is strongly green/red instead of uniformly red; fruits touch/crop at sides, so partial adherence to fully visible/color condition. Glossy exaggerated texture. Actual512, 726.3404s measured completed-step segments including text re-encoding after interruption, encode21.0893, denoise699.0800, decode+save5.9463, overhead0.2248, peak5850.45MiB. Resumed from step12/50 and completed, proving checkpoint recovery. No missing parts fabricated.
 
 
 ### P03 — spatial relations
@@ -2242,3 +2255,13 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 - SiT 256 800-epoch exact official checkpoint: download was interrupted by environment network policy on huggingface.co and again on us.aws.cdn.hf.co during a scoped authorized retry. Only partial download range files exist; no complete verified model and zero generated images. Do not infer model quality/speed. Subsequent checkpoints require complete verified publisher weights; no substitute or bypass used.
 - SeFi-Image 1B Base/Turbo and 2B Base/Turbo: protected official model files returned HTTP 401; zero tested images, require publisher-approved access.
 - Of the revised 370 required images, 210 are measured and verified, plus two already-generated supplemental VLM-NLL images. Remaining 160 require additional checkpoint access.
+
+### SeFi access restored (Dec 28, 15:04 IST)
+- Authorized protected-weight HEAD requests for all four pinned official SeFi checkpoints now return HTTP 302 (authorized redirect), not 401. Full checkpoint inference is still pending; the first actual 168,120,878-byte Flux2 VAE file downloaded successfully (HTTP 200) and matched the publisher SHA-256. Credential values are excluded from archive, code, and reports.
+- Official code pinned to jmliu206/SeFi-Image commit f5d85ef656b974a25f2e45fce4a17a3eeeea7eef. Local target 512×512 is allowed by publisher resolution validation (divisible by 16), not their default 1024px. Base 50 steps / CFG 4; Turbo 4 / CFG 1. Exact official BF16 tensor loading, native pipeline, no prompt rewrites.
+
+### User scope update (Dec 28, 15:13 IST)
+- SiT-256 800-epoch deferred for now by the user; 20 cases set aside, not a model inference failure. All other previously requested checkpoints remain in scope. Active target 350 primary images, 210 completed before SeFi, plus two supplemental originals; original revised complete target 370 including the deferred 20.
+- Public host HEAD diagnostics: hf-mirror.com, modelscope.cn and github.com HTTP 200; objects.githubusercontent.com and release-assets.githubusercontent.com HTTP 404 at root; all completed TLS verification. Public pinned GenFirst stats-file request to mirror returned HTTP 308 redirect to huggingface.co (not an independent weight download). No credentials sent to mirror. User requests avoiding disallowed CDN.
+- **SeFi-Image 1B Base / P01 (fox in snow, sunrise):** recognizable close-up red fox, snow at edges, dark pine forest and warm sunrise rim light; strong prompt adherence. High saturation and stylized-looking eye/ear edges make realism slightly less natural than reference A fox. Actual 512×512 original; 781.6299s generation (encode15.2929, 100 transformer velocity evaluations761.7943, decode+save4.2886, miscellaneous0.2541), peak5837.57MiB. First attempt was interrupted at 70 evaluations; restarted and succeeded uninterrupted, reported time only the successful run, not wasted attempt. Exact BF16 123 source tensor keys strict matched; 1,177,621,504 prior +1,720,574,976 text +84,046,115 VAE=2,982,242,595 loaded parameters, publisher config and pinned source. The local runner checkpoints completed scheduler steps so later transport disruptions can resume without losing whole images; resumed segment times disclosed.
+- **SeFi-Image 1B Base / P02 (three red apples and two green pears):** exactly three apple-shaped fruits in front and two green pears behind; count matches. Pears are partly occluded and right apple is strongly green/red instead of uniformly red; fruits touch/crop at sides, so partial adherence to fully visible/color condition. Glossy exaggerated texture. Actual512, 726.3404s measured completed-step segments including text re-encoding after interruption, encode21.0893, denoise699.0800, decode+save5.9463, overhead0.2248, peak5850.45MiB. Resumed from step12/50 and completed, proving checkpoint recovery. No missing parts fabricated.

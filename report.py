@@ -23,9 +23,14 @@ if queue:
  for q in queue:
   n=sum(r['tag']==q['tag'] for r in all_rows)
   status='complete' if n>=q['expected_count'] else ('in progress' if n else 'pending')
-  if q['tag'].startswith('sefi-') and n==0:status='gated at initial access probe; pending authorized access'
+  if q.get('deferred'):status='deferred by user (download blocked; no inference)'
+  if q['tag'].startswith('sefi-') and n==0:
+   status='gated at initial access probe; pending authorized access'
+   if (R/'sefi-access-probe.json').exists():
+    probes=json.loads((R/'sefi-access-probe.json').read_text())
+    if any(x['repo'].lower()==q['repo'].lower() and x['access_granted'] for x in probes):status='authorized weight request; inference not yet completed'
   md.append(f"| {q['tag']} | {q['condition']} | {q['native_resolution']} | {min(n,q['expected_count'])}/{q['expected_count']}{' (+%d supplemental)' % (n-q['expected_count']) if n>q['expected_count'] else ''} | {status} |")
- md+=['',f"Planned coverage: {sum(min(sum(r['tag']==q['tag'] for r in all_rows),q['expected_count']) for q in queue)}/{sum(q['expected_count'] for q in queue)}. Total verified originals (including supplemental): {len(all_rows)}.", '', 'The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; do not report blocked variants as tested. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.'] 
+ md+=['',f"Planned coverage: {sum(min(sum(r['tag']==q['tag'] for r in all_rows),q['expected_count']) for q in queue)}/{sum(q['expected_count'] for q in queue)}. Total verified originals (including supplemental): {len(all_rows)}. Active scope excludes {sum(q['expected_count'] for q in queue if q.get('deferred'))} temporarily deferred cases; active coverage {sum(min(sum(r['tag']==q['tag'] for r in all_rows),q['expected_count']) for q in queue if not q.get('deferred'))}/{sum(q['expected_count'] for q in queue if not q.get('deferred'))}.", '', 'The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.'] 
 if (R/'setup-validation.md').exists():md+=['','## Verified setup','',(R/'setup-validation.md').read_text()]
 md+=['','## Fixed prompts and original outputs','']
 for p in prompts:
@@ -40,10 +45,10 @@ fields=['tag','id','category','prompt','seed','steps','cfg','resolution','total_
 with (R/'GenFirst-results.csv').open('w') as f:
  w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');w.writeheader();w.writerows(all_rows)
 with zipfile.ZipFile(R/'GenFirst-checkpoint.zip','w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
- for name in ['prompts.json','model-cache/GenFirst-EiT-A-inference-manifest.json','extend_prompts.py','pack_inference_checkpoint.sh','benchmark-queue.json','sefi-release-meta.json','setup-validation.md','sit-classes.json','imagenet_classes.txt','run_sit.py','run_sit_queue.sh','run_joint.py','cola-meta.json','sit-meta.log','joint-meta.log','GenFirst-comparison.md','GenFirst-results.csv','eviction-manifest.json','release-meta.json','clip-meta.json','remote_meta.py','extract_ema.py','download_components.py','run_eit.py','run_eit_b.sh','run_shared.sh','download_verified_file.py','extract-b.log','components-b.log','run-eit-b.log','wait_and_run.sh','report.py','scores.md','extract-a.log','components.log','run-eit-a.log']:
+ for name in ['prompts.json','model-cache/GenFirst-EiT-A-inference-manifest.json','extend_prompts.py','pack_inference_checkpoint.sh','benchmark-queue.json','sefi-release-meta.json','sefi-access-probe.json','download_sefi.py','run_sefi.py','run_sefi_queue.sh','setup-validation.md','sit-classes.json','imagenet_classes.txt','run_sit.py','run_sit_queue.sh','run_joint.py','cola-meta.json','sit-meta.log','joint-meta.log','GenFirst-comparison.md','GenFirst-results.csv','eviction-manifest.json','release-meta.json','clip-meta.json','remote_meta.py','extract_ema.py','download_components.py','run_eit.py','run_eit_b.sh','run_shared.sh','download_verified_file.py','extract-b.log','components-b.log','run-eit-b.log','wait_and_run.sh','report.py','scores.md','extract-a.log','components.log','run-eit-a.log']:
   if (R/name).is_file():z.write(R/name,name)
  for p in (R/'results').rglob('*'):
-  if p.is_file():z.write(p,p.relative_to(R))
+  if p.is_file() and not p.name.endswith(('.resume.pt','.resume.tmp')):z.write(p,p.relative_to(R))
  for p in (R/'weights').glob('*.json'):
   z.write(p,p.relative_to(R))
 with zipfile.ZipFile(R/'GenFirst-checkpoint.zip') as z:assert z.testzip() is None

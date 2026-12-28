@@ -1,0 +1,19 @@
+{
+  "tag": "sefi-1b-base",
+  "checkpoint": "sefi-1b-base",
+  "source_commit": "f5d85ef656b974a25f2e45fce4a17a3eeeea7eef",
+  "steps": 50,
+  "cfg": 4.0,
+  "seed": 42,
+  "resolution": 512,
+  "precision": "BF16 exact publisher weights (BF16 initial allocation and strict assign only)",
+  "device": "CPU",
+  "torch": "2.16.0+cpu",
+  "threads": 8,
+  "load_seconds": 9.57375467700001,
+  "prior_params": 1177621504,
+  "text_params": 1720574976,
+  "vae_params": 84046115,
+  "text_vision_tower": "removed by publisher wrapper",
+  "max_length": 1024
+}
