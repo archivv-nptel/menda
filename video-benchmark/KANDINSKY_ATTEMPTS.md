@@ -50,3 +50,10 @@ Visual comparison: lateral pan and forest/sunrise are recognizable, but fox crop
 - Teal sweater and two-handed lift of ceramic cup to mouth are clearer than FastFrames, though face is partly cropped and actual sip difficult to verify. Kandinsky preferred visually for observed pair only.
 
 ![V02 sampled frames](kandinsky-6-lite-reduced/V02-contact.jpg)
+
+## V03 log-only output and interactive session cancellation (Dec 28, 17:34 IST)
+
+- The reduced 352×192 V03 run emitted SUCCESS with generation 399.782925474 s and MP4 encoding 0.488939027 s (400.271864501 s combined).
+- Kaggle Active Events listed the Kandinsky 6 Lite reduced T4 interactive GPU T4 ×2 session as **Cancelled**. This was not a manual cancellation by the benchmark operator; no cause is inferred.
+- Latest Quick Save v3 displayed Output Data but no downloadable bundle. V03 MP4 and matching JSONL row/hash were not recovered, so this is log-only evidence and no visual quality is assessed. The cumulative original evidence remains V01 and V02 only.
+- FastFrames remains 10 verified outputs; Kandinsky 2 verified originals. Visual winner count 1–1 across the two verified pairs; eight unpaired cases remain N/A. The separate GenFirst GPU interactive notebook was started after the GPU slot became free.

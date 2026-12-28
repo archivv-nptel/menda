@@ -1,6 +1,6 @@
 # FastFrames-S vs Kandinsky 6.0 Lite — detailed per-prompt comparison
 
-**Evidence status:** FastFrames-S: 10/10 original MP4s independently hash-verified. Kandinsky: 2/10 independently verified reduced 352×192 MP4s (V01 and V02). Availability is tied for those two. Visual winner for V01: FastFrames-S; for V02: Kandinsky. Other eight cases have only FastFrames outputs verified. No fair native-resolution speed ranking is claimed.
+**Evidence status:** FastFrames-S: 10/10 original MP4s independently hash-verified. Kandinsky: 2/10 independently verified reduced 352×192 MP4s (V01 and V02). Availability is tied for those two. Visual winner for V01: FastFrames-S; for V02: Kandinsky. Other eight cases have only FastFrames outputs verified; V03 has an observed SUCCESS log but no recovered original. Kaggle listed the interactive video session as Cancelled at 17:34 IST, not manually by this benchmark operator. No fair native-resolution speed ranking is claimed.
 
 ## Configuration and comparison rules
 
@@ -29,7 +29,7 @@ Timing: FastFrames generation includes CPU text encoding but excludes cold model
 |---|---:|---:|---|---|---|---|
 | V01 | 42 | 144.079 | Partial | Verified reduced clip; 403.866 s combined | Both verified | FastFrames-S (observed pair; unequal resolution) |
 | V02 | 43 | 141.162 | Major | Verified reduced clip; 401.902 s combined | Both verified | Kandinsky (observed pair; unequal resolution) |
-| V03 | 44 | 142.518 | Major | No completed output observed | FastFrames-S only | N/A — no verified pair |
+| V03 | 44 | 142.518 | Major | SUCCESS log only, 400.272 s combined; original not recovered | FastFrames-S only | N/A — no verified pair |
 | V04 | 45 | 143.413 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
 | V05 | 46 | 145.937 | Strong/partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
 | V06 | 47 | 145.500 | Partial | No completed output observed | FastFrames-S only | N/A — no verified pair |
@@ -96,7 +96,7 @@ Timing: FastFrames generation includes CPU text encoding but excludes cold model
 - Generation (including CPU text): 140.791 s; CPU text encoding: 104.091 s; GPU rollout + decode/transfer: 36.700 s; MP4 encoding: 1.726 s; generation + file encoding: 142.518 s; peak GPU0/GPU1: 10273.65/1903.05 MiB.
 - Manual visual assessment — **Major**: Three red apples and only one clearly visible green pear. Count remains stable but incorrect; apparent shallow shift/zoom, not clear circular orbit.
 
-**Kandinsky 6.0 Lite output:** No observed completed output, no measured final timing, no original file link, no visual assessment.
+**Kandinsky 6.0 Lite output:** An actual reduced-resolution V03 SUCCESS log was observed (352×192); generation 399.782925474 s, MP4 encoding 0.488939027 s, combined 400.271864501 s. The original MP4, matching JSONL row and hash were not recovered before Kaggle listed the interactive session as Cancelled. Latest Quick Save v3 displayed Output Data but no downloadable bundle. These are log-only timings, not a verified original or visual assessment. FastFrames combined time 142.518 s vs 400.272 s in the log; unequal settings and missing file prohibit fair speed or quality verdict.
 
 **Availability winner:** FastFrames-S (only verified output). **Head-to-head visual winner:** N/A, pending verified comparable pair.
 
@@ -220,6 +220,6 @@ Timing: FastFrames generation includes CPU text encoding but excludes cold model
 
 ## Summary and limitations
 
-FastFrames-S median generation 141.682 s, median generation + MP4 encoding 143.938 s, median CPU text 105.157 s; 10/10 actual files. Manual adherence grades comprise 1 strong, 1 strong/partial, 5 partial and 3 major misses. Its strength is coherent scene identity and several natural motions; misses include exact count, object/color binding, precise camera movement and boat type. These grades are qualitative, not numeric model rankings. Kandinsky's native-resolution attempts did not finish a clip. Two verified reduced clips are available: V01 achieves the intended lateral pan but loses the fox; V02 better follows teal clothing and mug-lifting action. Visual verdicts are tied 1–1 across the two observed pairs (FastFrames V01, Kandinsky V02); eight remain pending.
+FastFrames-S median generation 141.682 s, median generation + MP4 encoding 143.938 s, median CPU text 105.157 s; 10/10 actual files. Manual adherence grades comprise 1 strong, 1 strong/partial, 5 partial and 3 major misses. Its strength is coherent scene identity and several natural motions; misses include exact count, object/color binding, precise camera movement and boat type. These grades are qualitative, not numeric model rankings. Kandinsky's native-resolution attempts did not finish a clip. Two verified reduced clips are available: V01 achieves the intended lateral pan but loses the fox; V02 better follows teal clothing and mug-lifting action. Visual verdicts are tied 1–1 across the two observed pairs (FastFrames V01, Kandinsky V02); eight remain unavailable for visual comparison. V03 has a SUCCESS log but no recovered original. The interactive video session was listed as Cancelled at 17:34 IST; a separate GenFirst interactive GPU notebook was started once the slot became free.
 
 To declare a visual winner for each remaining prompt, both original clips and timing evidence must be retrieved, validated, and reviewed for temporal coherence, prompt adherence, motion and artifacts. Native-resolution and reduced-resolution tests should be labeled separately, rather than upscaling or substituting output. No missing Kandinsky clips are fabricated.
