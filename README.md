@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T10:26:42.306628+00:00 UTC.
+Updated 2026-12-28T11:03:02.923310+00:00 UTC.
 
 ## Method
 
@@ -21,7 +21,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-b | 50 | 8154.65 | 166.18 | 4406.9 |
 | eit-shared-siglip | 50 | 9496.81 | 188.64 | 4061.4 |
 | eit-shared-vlm-nll | 22 | 5207.89 | 213.47 | 4044.7 |
-| sefi-1b-base | 2 | 1507.97 | 753.99 | 5850.4 |
+| sefi-1b-base | 5 | 3703.62 | 731.92 | 5907.6 |
 | sit-256-480ep | 20 | 824.93 | 40.47 | 2059.8 |
 | sit-256-80ep | 20 | 899.21 | 45.03 | 2073.2 |
 
@@ -35,18 +35,22 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | text | 512 | 20/20 (+2 supplemental) | complete |
 | sit-256-80ep | class_id | 256 | 20/20 | complete |
 | sit-256-480ep | class_id | 256 | 20/20 | complete |
-| sit-256-800ep | class_id | 256 | 0/20 | deferred by user (download blocked; no inference) |
+| sit-256-800ep | class_id | 256 | 0/20 | pending |
 | sit-512-80ep | class_id | 512 | 0/20 | pending |
 | sit-512-400ep | class_id | 512 | 0/20 | pending |
 | joint-sft | text | 512 | 0/20 | pending |
-| sefi-1b-base | text | 512 | 2/20 | in progress |
+| sefi-1b-base | text | 512 | 5/20 | in progress |
 | sefi-1b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-base | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 | sefi-2b-turbo | text | 512 | 0/20 | authorized weight request; inference not yet completed |
 
-Planned coverage: 212/370. Total verified originals (including supplemental): 214. Active scope excludes 20 temporarily deferred cases; active coverage 212/350.
+Planned coverage: 215/370. Total verified originals (including supplemental): 217. Active scope excludes 0 temporarily deferred cases; active coverage 215/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
+
+## GPU continuation (prepared; not yet executed)
+
+The [prepared Kaggle GPU notebook](GenFirst-GPU-remaining-20-each.ipynb) uses the same official pinned public checkpoints and 20 fixed cases each for the three pending SiT variants and Joint SFT, 80 total outputs planned. Kaggle supports one active GPU session for this workflow, so this notebook is queued after the video test. SeFi continues separately on CPU. No GPU inference result is counted before independently verified output.
 
 ## Verified setup
 
@@ -164,6 +168,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Visual assessment:** all four colored solids correct, but yellow sphere sits on blue cube and red cone sits on green cylinder; cylinder not behind sphere. Better attribute recognition than SigLIP but central spatial relations fail.
 
 
+- **sefi-1b-base** — 731.92 seconds, seed 42, 50 steps, 260,523 bytes, SHA-256 `03cff54ab1ebe1c62965ccbbb98a16a663b27e589b24696f27ed7adefdcc2ce8`. [Original PNG](results/sefi-1b-base/P03.png).
+![P03 sefi-1b-base](results/sefi-1b-base/P03.png)
+
+**Visual assessment:** blue cube clearly left, yellow sphere right, red cone on blue cube, green cylindrical/block-like form behind sphere; all requested relative placements and colors are present (green top silhouette somewhat boxy rather than round). Strong spatial adherence, smooth glossy 3D render. Actual512, 731.9196s total (encode11.4550, denoise716.0955, decode/save4.1678), peak5897.69MiB, uninterrupted segment. Verified original SHA and image.
+
+
 ### P04 — portrait and hands
 
 **Exact input:** A natural editorial photograph of an adult woman in a teal sweater sitting at a wooden desk, holding a ceramic mug with both hands, smiling gently, window light, realistic hands and eyes.
@@ -194,6 +204,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 **Visual assessment:** smiling woman in teal sweater, warm window light, ceramic mug held naturally in two hands at wooden table. Realistic facial detail and plausible hand pose. Strong.
 
 
+- **sefi-1b-base** — 724.36 seconds, seed 42, 50 steps, 423,140 bytes, SHA-256 `637a854379b8947c3f326e9c695ee1641c24a233a025c58d45d80aecec6e6c89`. [Original PNG](results/sefi-1b-base/P04.png).
+![P04 sefi-1b-base](results/sefi-1b-base/P04.png)
+
+**Visual assessment:** teal sweater, ceramic mug, two-handed hold, wooden surface and window lighting present. Major realism defect: distorted nose/eyes/mouth and unnaturally elongated/merged finger forms, face looks bent downward with no gentle smile. Composition adheres but realism/hand anatomy fails. Actual512, 724.3558s total (encode9.6147, denoise710.0939, decode/save4.4400), peak5907.65MiB. Original preserved and hash verified; no selective deletion of weak cases.
+
+
 ### P05 — text rendering
 
 **Exact input:** A minimalist blue road sign with a white border against a clear sky. The sign reads exactly 'OPEN TODAY' in large white uppercase letters. No other text.
@@ -222,6 +238,12 @@ The revised shared comparison uses exactly P01–P20 for text models and S01–S
 ![P05 eit-shared-vlm-nll](results/eit-shared-vlm-nll/P05.png)
 
 **Visual assessment:** blue white-bordered sign, exact requested OPEN TODAY replaced by malformed single-line glyphs. Typography fails.
+
+
+- **sefi-1b-base** — 739.37 seconds, seed 42, 50 steps, 269,308 bytes, SHA-256 `ec9f1a6c5122299bb32a4ee487b6e8b67ef28623b4aa7d1c16c7b46da28f4a7b`. [Original PNG](results/sefi-1b-base/P05.png).
+![P05 sefi-1b-base](results/sefi-1b-base/P05.png)
+
+**Visual assessment:** blue sign with white border, but gibberish block shapes instead of legible "OPEN TODAY"; sign cropped at right and white background rather than clearly outdoor sky. Major exact typography failure. Actual512, 739.3700s total (encode9.9461, denoise724.0553, decode/save5.1301), peak5907.65MiB. Original hash verified.
 
 
 ### P06 — complex landscape
@@ -2265,3 +2287,10 @@ At the user's instruction, stop VLM-NLL at the completed first 20 matched prompt
 - Public host HEAD diagnostics: hf-mirror.com, modelscope.cn and github.com HTTP 200; objects.githubusercontent.com and release-assets.githubusercontent.com HTTP 404 at root; all completed TLS verification. Public pinned GenFirst stats-file request to mirror returned HTTP 308 redirect to huggingface.co (not an independent weight download). No credentials sent to mirror. User requests avoiding disallowed CDN.
 - **SeFi-Image 1B Base / P01 (fox in snow, sunrise):** recognizable close-up red fox, snow at edges, dark pine forest and warm sunrise rim light; strong prompt adherence. High saturation and stylized-looking eye/ear edges make realism slightly less natural than reference A fox. Actual 512×512 original; 781.6299s generation (encode15.2929, 100 transformer velocity evaluations761.7943, decode+save4.2886, miscellaneous0.2541), peak5837.57MiB. First attempt was interrupted at 70 evaluations; restarted and succeeded uninterrupted, reported time only the successful run, not wasted attempt. Exact BF16 123 source tensor keys strict matched; 1,177,621,504 prior +1,720,574,976 text +84,046,115 VAE=2,982,242,595 loaded parameters, publisher config and pinned source. The local runner checkpoints completed scheduler steps so later transport disruptions can resume without losing whole images; resumed segment times disclosed.
 - **SeFi-Image 1B Base / P02 (three red apples and two green pears):** exactly three apple-shaped fruits in front and two green pears behind; count matches. Pears are partly occluded and right apple is strongly green/red instead of uniformly red; fruits touch/crop at sides, so partial adherence to fully visible/color condition. Glossy exaggerated texture. Actual512, 726.3404s measured completed-step segments including text re-encoding after interruption, encode21.0893, denoise699.0800, decode+save5.9463, overhead0.2248, peak5850.45MiB. Resumed from step12/50 and completed, proving checkpoint recovery. No missing parts fabricated.
+- **SeFi-Image 1B Base / P03 (colored 3D spatial composition):** blue cube clearly left, yellow sphere right, red cone on blue cube, green cylindrical/block-like form behind sphere; all requested relative placements and colors are present (green top silhouette somewhat boxy rather than round). Strong spatial adherence, smooth glossy 3D render. Actual512, 731.9196s total (encode11.4550, denoise716.0955, decode/save4.1678), peak5897.69MiB, uninterrupted segment. Verified original SHA and image.
+- **SeFi-Image 1B Base / P04 (woman, teal sweater, mug):** teal sweater, ceramic mug, two-handed hold, wooden surface and window lighting present. Major realism defect: distorted nose/eyes/mouth and unnaturally elongated/merged finger forms, face looks bent downward with no gentle smile. Composition adheres but realism/hand anatomy fails. Actual512, 724.3558s total (encode9.6147, denoise710.0939, decode/save4.4400), peak5907.65MiB. Original preserved and hash verified; no selective deletion of weak cases.
+
+### User scope and execution update (Dec 28, 16:23 IST)
+- User restored the formerly deferred SiT-256 800-epoch checkpoint to the active target and requested remaining GenFirst models on Kaggle GPUs, while the four SeFi variants continue on the local CPU. Total active target returns to 370 primary images; hardware-specific latency is reported separately. GPU output is still pending and no result is counted until verified. Video reports and all legitimate outputs are published in the separate video-benchmark folder.
+- **SeFi-Image 1B Base / P05 (exact OPEN TODAY sign):** blue sign with white border, but gibberish block shapes instead of legible "OPEN TODAY"; sign cropped at right and white background rather than clearly outdoor sky. Major exact typography failure. Actual512, 739.3700s total (encode9.9461, denoise724.0553, decode/save5.1301), peak5907.65MiB. Original hash verified.
+- **First five SeFi 1B Base:** five real 512px originals, total3703.6157s (~61m44s), median731.9196s (~12m12s), peak5907.65MiB. P01 strong fox, P02 correct count but visibility/color partial, P03 strong spatial, P04 distorted anatomy, P05 exact typography failed. One resumed case P02; no fake results. This is CPU, not GPU publisher speed.

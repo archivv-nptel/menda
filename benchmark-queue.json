@@ -74,8 +74,8 @@
     "native_resolution": 256,
     "steps": 50,
     "cfg": 1.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained. User explicitly deferred this checkpoint on Dec 28 at 15:13 IST after the failed network download; no inference performed.",
-    "deferred": true
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained. User explicitly deferred this checkpoint on Dec 28 at 15:13 IST after the failed network download; no inference performed. User requested Kaggle GPU execution on Dec 28 at 16:23 IST, including the formerly deferred 800ep.",
+    "planned_environment": "Kaggle T4 GPU"
   },
   {
     "tag": "sit-512-80ep",
@@ -86,7 +86,8 @@
     "native_resolution": 512,
     "steps": 50,
     "cfg": 2.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained. User requested Kaggle GPU execution on Dec 28 at 16:23 IST, including the formerly deferred 800ep.",
+    "planned_environment": "Kaggle T4 GPU"
   },
   {
     "tag": "sit-512-400ep",
@@ -97,7 +98,8 @@
     "native_resolution": 512,
     "steps": 50,
     "cfg": 2.5,
-    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "50-step Euler local profile; same 50 ImageNet IDs, no text. Published gFID uses 250-step SDE plus guidance; weak-20ep is auxiliary, not standalone test. User revised target to first 20 fixed cases on Dec 28; prior complete results retained. User requested Kaggle GPU execution on Dec 28 at 16:23 IST, including the formerly deferred 800ep.",
+    "planned_environment": "Kaggle T4 GPU"
   },
   {
     "tag": "joint-sft",
@@ -119,7 +121,8 @@
     "native_resolution": 512,
     "steps": 50,
     "cfg": 4,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained.",
+    "planned_environment": "local CPU"
   },
   {
     "tag": "sefi-1b-turbo",
@@ -130,7 +133,8 @@
     "native_resolution": 512,
     "steps": 4,
     "cfg": 1,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained.",
+    "planned_environment": "local CPU"
   },
   {
     "tag": "sefi-2b-base",
@@ -141,7 +145,8 @@
     "native_resolution": 512,
     "steps": 50,
     "cfg": 4,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained.",
+    "planned_environment": "local CPU"
   },
   {
     "tag": "sefi-2b-turbo",
@@ -152,6 +157,7 @@
     "native_resolution": 512,
     "steps": 4,
     "cfg": 1,
-    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained."
+    "notes": "512 comparison resolution if supported; publisher native example 1024. Record actual resolution and exact original output. Gated; use only approved-access official weights. Qwen3-VL-2B encoder and Flux2 VAE add to loaded parameter total. User revised target to first 20 fixed cases on Dec 28; prior complete results retained.",
+    "planned_environment": "local CPU"
   }
 ]
