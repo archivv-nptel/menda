@@ -385,3 +385,15 @@ ModelScope official transformer full weights and shared Qwen/VAE SHA-256 verifie
 
 Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexpected off-domain redirect. Shared Qwen weight verified, no 2B generation outputs. The exact official ModelScope CN delivery host `cdn-lfs-cn-1.modelscope.cn` then returned a real HTTP206 range with valid safetensors header in Kaggle. Only this verified official delivery host and ModelScope.cn are permitted, with no Hugging Face requests or credentials. Base GPU staging is active. See [Kaggle delivery probe](modelscope-kaggle-delivery-check.json) and [restricted official-host continuation](sefi_kaggle_modelscope_cn_delivery.py); the earlier GPU notebook remains available as historical initial attempt. No new 2B outputs are claimed.
 
+
+- **Turbo P13:** green backdrop, branch and orange/blue bird-like form; head/beak/feathers broken into laminated fragments, no detectable fish; 37.6455s, major animal realism failure.
+- **Turbo P14:** pink macro surface and many water-droplet-like highlights; no identifiable ladybug or distinct rose petals; 42.4556s, partial texture/color, major object failure.
+- **Turbo P15:** neon/rain reflections and dark street suggested, but overlapping textures and no recognizable two pedestrians/umbrellas; 41.1730s, major scene coherence failure.
+- **Turbo P16:** stall-like lines and produce colors, multiple warped shapes, no coherent faces or market activity; 39.3882s, major realism failure.
+- **Turbo P17:** approximates elderly head, silver hair and glasses, but metallic laminated skin, eyes and frames distorted; 36.6779s, major portrait failure.
+- **Turbo P18:** studio/mirror cues and pale-blue cloth-like central shape, missing coherent dancer/body/feet and arms; 38.2350s, major anatomy/action failure.
+- **Turbo P19:** yellow paper-like blur on wood, hands and crane geometry not identifiable, spare colors absent; 38.0246s, major action/object failure.
+- **Turbo P20:** three fused blue tall vessel-like shapes, partial orange on far-right blue vessel, no coherent complete handles or distinct orange mug; 41.4580s, exact count and color failure.
+
+### SeFi 1B Turbo completed 20/20
+- Native 512x512 originals, all SHAs verified. Total 854.3554s, median 41.8874s, range 36.6779–55.0085s, peak RSS 6071.03125 MiB. Base same fixed prompts 15247.6033s and median759.1056s; Turbo 18.12x faster median (17.85x total), but Base visually stronger in almost all cases. Turbo's recurring extreme laminated/metallic texture, malformed subjects and text/count failures render this matched 512 benchmark unsuitable for production-quality image generation. The config is trained at 1024, so native 1024 quality is not established. No substitute, upscaler or postprocessing. All original outputs preserved and counted.

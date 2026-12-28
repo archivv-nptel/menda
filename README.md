@@ -1,6 +1,6 @@
 # GenFirst — fixed image-generation benchmark
 
-Updated 2026-12-28T16:52:51.134971+00:00 UTC.
+Updated 2026-12-28T16:58:06.384390+00:00 UTC.
 
 ## Method
 
@@ -23,7 +23,7 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | eit-shared-vlm-nll | CPU | 22 | 5207.89 | 213.47 | 4044.7 | N/A |
 | joint-sft | Tesla T4 | 20 | 241.70 | 12.09 | 4456.7 | 4792.4 |
 | sefi-1b-base | CPU | 20 | 15247.60 | 759.11 | 5984.3 | N/A |
-| sefi-1b-turbo | CPU | 12 | 539.30 | 43.51 | 6071.0 | N/A |
+| sefi-1b-turbo | CPU | 20 | 854.36 | 41.89 | 6071.0 | N/A |
 | sit-256-480ep | CPU | 20 | 824.93 | 40.47 | 2059.8 | N/A |
 | sit-256-800ep | Tesla T4 | 20 | 38.05 | 1.59 | 2105.6 | 1717.2 |
 | sit-256-80ep | CPU | 20 | 899.21 | 45.03 | 2073.2 | N/A |
@@ -45,11 +45,11 @@ The original 50 text prompts and 50 class IDs remain unchanged. Three completed 
 | sit-512-400ep | class_id | 512 | 20/20 | complete |
 | joint-sft | text | 512 | 20/20 | complete |
 | sefi-1b-base | text | 512 | 20/20 | complete |
-| sefi-1b-turbo | text | 512 | 12/20 | in progress |
+| sefi-1b-turbo | text | 512 | 20/20 | complete |
 | sefi-2b-base | text | 512 | 0/20 | ModelScope original weight range verified; download/inference pending |
 | sefi-2b-turbo | text | 512 | 0/20 | ModelScope original weight range verified; download/inference pending |
 
-Planned coverage: 322/370. Total verified originals (including supplemental): 324. Active scope excludes 0 temporarily deferred cases; active coverage 322/370.
+Planned coverage: 330/370. Total verified originals (including supplemental): 332. Active scope excludes 0 temporarily deferred cases; active coverage 330/370.
 
 The revised shared comparison uses exactly P01–P20 for text models and S01–S20 for class-only SiT. All original P21–P50 results from completed runs are preserved. These two groups are not conflated. SeFi official Base checkpoints use 50 steps and CFG 4; Turbo uses four steps and CFG 1. Initial protected file probes returned HTTP 401 for all four; later authorized read-only checks returned HTTP 302 for all four. No result is counted without a verified native output. Sources: https://huggingface.co/SeFi-Image and https://github.com/jmliu206/SeFi-Image.
 
@@ -105,13 +105,17 @@ The earlier Hugging Face access diagnostics below are historical. The owner has 
 - Evidence: [repository connectivity probes](modelscope-sefi-probe.json), [file-list metadata](modelscope-sefi-file-list.json), [native transformer range results](modelscope-sefi-delivery.json), [ModelScope.ai delivery sample](modelscope-ai-cdn-check.json).
 - At this historical milestone there were **312 verified original images (310/370 primary plus two supplemental)** and **20 verified original videos**. At that point no new generation results from 1B Turbo, 2B Base or 2B Turbo had been produced; their 60 remaining cases await completed downloads and actual inference. Benchmark output and quality conclusions remain pending.
 
-## SeFi 1B Turbo CPU continuation — 12/20 verified
+## SeFi 1B Turbo CPU continuation — 20/20 complete
 
-ModelScope official transformer full weights and shared Qwen/VAE SHA-256 verified before strict BF16 inference. The 12 actual Turbo PNGs use the same locked P01–P12 text, seed42, 512×512 and four steps CFG1. Median successful generation 43.51s/image, total539.30s, peak6071.0MiB. Important limitation: publisher training resolution 1024; this is the controlled matched 512-resolution test, not a native 1024 quality claim. Turbo is faster but its first 12 images are generally severely distorted, with major count, anatomy and text failures. Exact case notes below.
+ModelScope official transformer full weights and shared Qwen/VAE SHA-256 verified before strict BF16 inference. All 20 actual Turbo PNGs use the same locked P01–P20 text, seed42, 512×512 and four steps CFG1. Median successful generation 41.8874s/image, total854.3554s, range36.6779–55.0085s, peak6071.03MiB. The Base median is 759.1056s/image: Turbo is 18.12× faster by median, but Base is visually stronger in almost all cases. Important limitation: publisher training resolution 1024; this is the controlled matched 512-resolution test, not a native 1024 quality claim. Turbo is faster but its images are generally severely distorted, with major count, anatomy and text failures. Exact case notes below.
 
 ![SeFi Base and Turbo P01–P06](SeFi-1B-Base-vs-Turbo-P01-P06.jpg)
 
 ![SeFi Base and Turbo P08–P11](SeFi-1B-Base-vs-Turbo-P08-P11.jpg)
+
+![SeFi Base and Turbo P13–P16](SeFi-1B-Base-vs-Turbo-P13-P16.jpg)
+
+![SeFi Base and Turbo P17–P20](SeFi-1B-Base-vs-Turbo-P17-P20.jpg)
 
 Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexpected off-domain redirect. Shared Qwen weight verified, no 2B generation outputs. The exact official ModelScope CN delivery host `cdn-lfs-cn-1.modelscope.cn` then returned a real HTTP206 range with valid safetensors header in Kaggle. Only this verified official delivery host and ModelScope.cn are permitted, with no Hugging Face requests or credentials. Base GPU staging is active. See [Kaggle delivery probe](modelscope-kaggle-delivery-check.json) and [restricted official-host continuation](sefi_kaggle_modelscope_cn_delivery.py); the earlier GPU notebook remains available as historical initial attempt. No new 2B outputs are claimed.
 
@@ -747,6 +751,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 **Visual assessment:** recognizable blue/orange kingfisher, branch, river and soft forest background. The supposed fish is an ambiguous dangling double-ring artifact near the beak; oversized dark eye, intensely saturated geometric plumage, and distorted beak/feet make wildlife realism weak. Partial subject adherence with major fish/realism failure. Actual512, 791.6440s (encode11.0374, denoise775.5766, decode/save4.7870), peak5930.74MiB. Original verified.
 
 
+- **sefi-1b-turbo** — 37.65 seconds, seed 42, 4 steps, 339,443 bytes, SHA-256 `e7b9fa30cd39fdd602a82019c8138c3dab62f833545a799086295d2f6e12ef63`. [Original PNG](results/sefi-1b-turbo/P13.png).
+![P13 sefi-1b-turbo](results/sefi-1b-turbo/P13.png)
+
+**Visual assessment:** green backdrop, branch and orange/blue bird-like form; head/beak/feathers broken into laminated fragments, no detectable fish; 37.6455s, major animal realism failure.
+
+
 ### P14 — macro nature
 
 **Exact input:** An extreme macro photograph of a dew-covered rose petal with a small ladybug near its edge, soft morning light, shallow depth of field.
@@ -787,6 +797,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 ![P14 sefi-1b-base](results/sefi-1b-base/P14.png)
 
 **Visual assessment:** close-up pink petals and droplet-like highlights, strongly shallow macro composition; dark black-and-yellow blob is not anatomically recognizable as a normal ladybug (no clear legs/head). Strong color/detail but unrealistic over-textured dew and major insect failure. Actual512, 797.2357s (encode11.3568, denoise780.6690, decode/save5.0104), peak5930.74MiB. Original verified.
+
+
+- **sefi-1b-turbo** — 42.46 seconds, seed 42, 4 steps, 387,364 bytes, SHA-256 `7ea6e0f078e931b1f760702ee0480eed1193c1ab62a0f36f2d3ed69962399671`. [Original PNG](results/sefi-1b-turbo/P14.png).
+![P14 sefi-1b-turbo](results/sefi-1b-turbo/P14.png)
+
+**Visual assessment:** pink macro surface and many water-droplet-like highlights; no identifiable ladybug or distinct rose petals; 42.4556s, partial texture/color, major object failure.
 
 
 ### P15 — urban night
@@ -831,6 +847,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 **Visual assessment:** vivid neon storefront, dark rainy setting and strong wet reflections, but central dark figure is barely identifiable and second distinct pedestrian with umbrella is not visible; no definite umbrellas. Neon lettering is unreadable, high contrast overly stylized. Partial setting adherence and pedestrian count/action failure. Actual512, 893.2029s (encode15.9031, denoise871.6053, decode/save5.3753), peak5930.74MiB. Original verified.
 
 
+- **sefi-1b-turbo** — 41.17 seconds, seed 42, 4 steps, 544,767 bytes, SHA-256 `5fcc05f302a3ee69bf32bcb861695512f2e4e767a9c22fad9abc90b56276a2cb`. [Original PNG](results/sefi-1b-turbo/P15.png).
+![P15 sefi-1b-turbo](results/sefi-1b-turbo/P15.png)
+
+**Visual assessment:** neon/rain reflections and dark street suggested, but overlapping textures and no recognizable two pedestrians/umbrellas; 41.1730s, major scene coherence failure.
+
+
 ### P16 — daylight documentary
 
 **Exact input:** A crowded outdoor vegetable market at midday, stalls of fresh tomatoes and leafy greens, people shopping, natural candid reportage composition.
@@ -871,6 +893,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 ![P16 sefi-1b-base](results/sefi-1b-base/P16.png)
 
 **Visual assessment:** colorful tomatoes, leafy greens, stall awnings and multiple shoppers clearly present. Major realism failure: many facial features are melted or duplicated, overlapping body/hand anatomies visually confused; midday cue partly present but heavily saturated/high contrast. Actual512, 768.4229s (encode12.7088, denoise751.4988, decode/save3.9973), peak5836.81MiB. First attempt lost on cloud snapshot rollback; successful measured run only, original hash verified.
+
+
+- **sefi-1b-turbo** — 39.39 seconds, seed 42, 4 steps, 572,884 bytes, SHA-256 `6bcdf185f30978dceff4a23c09c9fd50c8479db1417454af0742974712303f26`. [Original PNG](results/sefi-1b-turbo/P16.png).
+![P16 sefi-1b-turbo](results/sefi-1b-turbo/P16.png)
+
+**Visual assessment:** stall-like lines and produce colors, multiple warped shapes, no coherent faces or market activity; 39.3882s, major realism failure.
 
 
 ### P17 — portrait expression
@@ -915,6 +943,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 **Visual assessment:** silver hair, round spectacles and textured backdrop present; extreme crop, unnatural repeating scale-like skin texture, right eye/mouth region poorly rendered and glasses asymmetric. Major natural-face realism failure despite matching requested age/hair/accessory cues. Actual512,729.5256s (encode10.2433,denoise714.1739,decode/save4.8872), peak5962.02MiB. Original hash verified.
 
 
+- **sefi-1b-turbo** — 36.68 seconds, seed 42, 4 steps, 498,815 bytes, SHA-256 `8627c7b6ba4716e0b50855e95d07a152a9593c0c567c37b92a367fbbc6da708e`. [Original PNG](results/sefi-1b-turbo/P17.png).
+![P17 sefi-1b-turbo](results/sefi-1b-turbo/P17.png)
+
+**Visual assessment:** approximates elderly head, silver hair and glasses, but metallic laminated skin, eyes and frames distorted; 36.6779s, major portrait failure.
+
+
 ### P18 — full-body anatomy
 
 **Exact input:** A full-length photograph of a ballet dancer balancing on one foot in an empty dance studio, pale blue dress, arms stretched elegantly, mirror on the left.
@@ -955,6 +989,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 ![P18 sefi-1b-base](results/sefi-1b-base/P18.png)
 
 **Visual assessment:** pale blue dress, empty studio and mirror on left, extended arms and one-foot balance all broadly present. Major anatomy failure: raised leg ends in an apparent hand-like shape rather than a foot, face distorted, right hand cropped, and supporting foot malformed. Not a realistic full-body photograph. Actual512,724.0321s (encode12.2068,denoise706.8529,decode/save4.7497), peak5962.02MiB. Original verified.
+
+
+- **sefi-1b-turbo** — 38.23 seconds, seed 42, 4 steps, 295,305 bytes, SHA-256 `207913054453dc1294d7de682ec1f8d5bd3b274fdeb4b4fdd61c58703b36af52`. [Original PNG](results/sefi-1b-turbo/P18.png).
+![P18 sefi-1b-turbo](results/sefi-1b-turbo/P18.png)
+
+**Visual assessment:** studio/mirror cues and pale-blue cloth-like central shape, missing coherent dancer/body/feet and arms; 38.2350s, major anatomy/action failure.
 
 
 ### P19 — object interaction
@@ -999,6 +1039,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 **Visual assessment:** two hands fold bright yellow paper on a wooden table, nearby red/blue/green paper and apparent extra yellow scrap. Depicts an in-progress angular paper fold, not a recognizable crane; fingers unusually thick/distorted and crop prevents child-age verification. Partial action and color adherence, crane identity and precise number not confirmed. Actual512,736.0217s (encode11.6632,denoise719.5473,decode/save4.5493), peak5962.02MiB. Original verified.
 
 
+- **sefi-1b-turbo** — 38.02 seconds, seed 42, 4 steps, 304,175 bytes, SHA-256 `b8793b59d680fb6dd75a5e59ccb38f5247bef7a0ac0bbd6e26ca62b7dea5a301`. [Original PNG](results/sefi-1b-turbo/P19.png).
+![P19 sefi-1b-turbo](results/sefi-1b-turbo/P19.png)
+
+**Visual assessment:** yellow paper-like blur on wood, hands and crane geometry not identifiable, spare colors absent; 38.0246s, major action/object failure.
+
+
 ### P20 — counting and color
 
 **Exact input:** Exactly four blue coffee mugs arranged in a straight row, and exactly one orange mug at the far right, clean white background, each handle visible.
@@ -1039,6 +1085,12 @@ Kaggle 2B native Base/Turbo GPU staging: first guarded attempt refused the unexp
 ![P20 sefi-1b-base](results/sefi-1b-base/P20.png)
 
 **Visual assessment:** three blue cup-like forms with visible handles, first two appear fused; zero orange mugs. White background/row broadly present but counts, orange far right and separate mug shapes failed. Actual512,792.5800s (encode11.4469,denoise776.4001,save4.4382), peak5962.02MiB. Original verified.
+
+
+- **sefi-1b-turbo** — 41.46 seconds, seed 42, 4 steps, 222,599 bytes, SHA-256 `6d636aa1c50cd71aac87a02aa1035b687c97b7fcefd807639cd2571d4ac82c8d`. [Original PNG](results/sefi-1b-turbo/P20.png).
+![P20 sefi-1b-turbo](results/sefi-1b-turbo/P20.png)
+
+**Visual assessment:** three fused blue tall vessel-like shapes, partial orange on far-right blue vessel, no coherent complete handles or distinct orange mug; 41.4580s, exact count and color failure.
 
 
 ### P21 — nested spatial relations
@@ -3093,3 +3145,14 @@ All 60 original PNGs directly downloaded from interactive Kaggle, independently 
 - **Turbo P10:** approximate bowl, scallions, egg-like center and right dark cutlery; noodle/broth geometry tangled, egg count wrong and no photoreal texture; 39.6601s, major realism/count fail.
 - **Turbo P11:** recognizable pink rose and bottle-like glass shape on black; cap malformed, extraneous etched surface/glyphs and inconsistent reflection; partial product layout. 43.8467s.
 - **Turbo P12:** clouds, blue water and dark slope cues but nonsensical rows of vertical marks, illegible labels, no recognizable directional water-cycle arrows; major diagram fail.
+- **Turbo P13:** green backdrop, branch and orange/blue bird-like form; head/beak/feathers broken into laminated fragments, no detectable fish; 37.6455s, major animal realism failure.
+- **Turbo P14:** pink macro surface and many water-droplet-like highlights; no identifiable ladybug or distinct rose petals; 42.4556s, partial texture/color, major object failure.
+- **Turbo P15:** neon/rain reflections and dark street suggested, but overlapping textures and no recognizable two pedestrians/umbrellas; 41.1730s, major scene coherence failure.
+- **Turbo P16:** stall-like lines and produce colors, multiple warped shapes, no coherent faces or market activity; 39.3882s, major realism failure.
+- **Turbo P17:** approximates elderly head, silver hair and glasses, but metallic laminated skin, eyes and frames distorted; 36.6779s, major portrait failure.
+- **Turbo P18:** studio/mirror cues and pale-blue cloth-like central shape, missing coherent dancer/body/feet and arms; 38.2350s, major anatomy/action failure.
+- **Turbo P19:** yellow paper-like blur on wood, hands and crane geometry not identifiable, spare colors absent; 38.0246s, major action/object failure.
+- **Turbo P20:** three fused blue tall vessel-like shapes, partial orange on far-right blue vessel, no coherent complete handles or distinct orange mug; 41.4580s, exact count and color failure.
+
+### SeFi 1B Turbo completed 20/20
+- Native 512x512 originals, all SHAs verified. Total 854.3554s, median 41.8874s, range 36.6779–55.0085s, peak RSS 6071.03125 MiB. Base same fixed prompts 15247.6033s and median759.1056s; Turbo 18.12x faster median (17.85x total), but Base visually stronger in almost all cases. Turbo's recurring extreme laminated/metallic texture, malformed subjects and text/count failures render this matched 512 benchmark unsuitable for production-quality image generation. The config is trained at 1024, so native 1024 quality is not established. No substitute, upscaler or postprocessing. All original outputs preserved and counted.
