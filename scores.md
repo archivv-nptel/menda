@@ -189,3 +189,26 @@
 
 ### Revised scope — Dec 28, 13:43 IST
 At the user's instruction, stop VLM-NLL at the completed first 20 matched prompts. P21 and P22 were already generated before interruption, so both original images are preserved as supplemental results, not required benchmark cases. EiT A/B/SigLIP retain all 50 each. Each of the ten remaining checkpoints now uses only the first 20 fixed cases. Revised planned total: 370 primary images plus the two supplemental VLM-NLL images. Comparison scope is P01–P20 for text models and S01–S20 for ImageNet-class models. 170/370 primary cases complete, 172 originals verified.
+- **SiT-256 80ep / S01 (class ID 277 red fox):** recognizable pale reddish fox seated in snow, side/back view, soft texture and snowy woodland. True class-only output, not the corresponding text prompt. 50.19s native 256×256. Exact official EMA 298 CRC32-verified tensors, compact BF16 SHA d7ce5e1efe3fe97ee2abac69d817f37e6d367c8fa06f1a2eef33719f5dbb1eb3; exact decoder-finetuned VAE SHA fce3025c7c675d0682f9713081853fc9ce8ea7174ce59547032795a9e9e67890 and matching stats strictly verified. Actual parameter counts prior 683,279,392 + VAE 69,836,067 = 753,115,459. 50-step local Euler CFG1.5 [.2,.7], no weak autoguidance. Not official 250-step SDE gFID.
+- **SiT-256 80ep / S02 (tabby):** recognizable gray striped tabby cat sitting indoors, soft/lower-resolution fur, greenish reflective eyes.
+- **SiT-256 80ep / S03 (golden retriever):** recognizable broadly golden long-haired retriever-like dog facing away; face unavailable for precise breed confirmation.
+- **SiT-256 80ep / S04 (giant panda):** recognizable black-white giant panda climbing a tree in enclosure, second pale animal/body sliver foreground.
+- **SiT-256 80ep / S05 (balloon):** overlapping blue/white partially inflated hot-air balloons; recognizable balloon class.
+- **SiT-256 80ep / S06 (candle):** two blue pillar candles, one clearly lit; recognizable even with unreadable surface lettering.
+- **SiT-256 80ep / S07 (castle):** recognizable historic gray stone castle/fortification, ruin-like walls, blue sky.
+- **SiT-256 80ep / S08 (folding chair):** two blue fabric folding chairs with metal cross frames, recognizable.
+- **SiT-256 80ep / S09 (mountain bike):** multiple cyclists and mountain bikes traversing rugged dusty trail, recognizable class; distant anatomy soft.
+- **SiT-256 80ep / S10 (pirate):** wooden sailing ship with rigging and masts, appropriate ImageNet pirate/pirate ship concept; no clear person.
+- **SiT-256 80ep / S11 (Granny Smith):** two distinctly green apples on white plate; surface has stray red glyph-like texture, cultivar visually plausible but not independently identifiable.
+- **SiT-256 80ep / S12 (banana):** spotted yellow bananas on plate, recognizable, one unusually broad/short.
+- **SiT-256 80ep / S13 (cock/rooster):** clear rooster with red comb/wattle, blue-black tail feathers, recognizable.
+- **SiT-256 80ep / S14 (indigo bunting):** small blue bird perched on a branch, plausible class but head/face partially obscured and blurry; exact bird species uncertain.
+- **SiT-256 80ep / S15 (kite bird):** raptor in flight with long wings and slightly forked tail, plausible kite; species distinction uncertain.
+- **SiT-256 80ep / S16 (bullfrog):** large frog with prominent eye and crouched body, recognizable frog; species not certain.
+- **SiT-256 80ep / S17 (African chameleon):** pale green chameleon-like reptile with curled grasping limb and bulging eye, species identification uncertain.
+- **SiT-256 80ep / S18 (rock python):** coiled gray patterned snake, identifiable as snake/python-like; exact rock python species uncertain.
+- **SiT-256 80ep / S19 (wolf spider):** brown spider on pale textured ground with several extended legs; unmistakably spider, wolf-spider species uncertain.
+- **SiT-256 80ep / S20 (macaw):** close cropped bright blue parrot plumage; head hidden, no clear beak, therefore macaw class only weakly identifiable.
+
+### SiT 256 80-epoch: complete 20/20 class labels
+- Actual 20 unique native 256×256 PNGs; total 899.2086s (~14m59s), median45.0316s, range31.9813–60.6479s, peak2073.19MiB. Recognizable broad objects/animal classes across most examples, 256px softness/fine species limits; shared fixed seed repeats some indoor backdrop compositions. No text conditioning or text-adherence score. These are local manual observations, not official ImageNet classifier accuracy.
