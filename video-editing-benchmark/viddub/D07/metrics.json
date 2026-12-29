@@ -1,0 +1,68 @@
+{
+  "case": "D07",
+  "fixture": {
+    "case": "D07",
+    "scenario": "English pause and low lighting",
+    "source_video": "inputs/D07.mp4",
+    "video_sha256": "4db8121b9a2fcbda04008f5831bae8bc41c224c2f6ef15c09155b1c3791c9907",
+    "audio": "inputs/D07.wav",
+    "audio_sha256": "256f72677fa076942b2f2cb3691a1edcff89ecb82c3c3b90e10ec65560dc682a",
+    "speech_text": "Stop. Now, please continue.",
+    "language": "en",
+    "tts": "flite",
+    "source_audio": "inputs/D07-native.wav",
+    "source_audio_sha256": "59467f9255c099b618b6dfbf547cd3c4f42b8a680f4c921da04f2c8e222b346a",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "source_image_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "controlled_transform": "dark",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 683.5377628439992,
+  "bytes": 100055,
+  "sha256": "57bc8abb622ece67604bb5be8dda4d11aaa604aec7738d21e0a7236da323a32d",
+  "frames_differed": 81,
+  "pixel_mae": 1.271071775459949,
+  "pixel_changed_gt10_fraction": 0.007437576482325424,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 161
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 170
+    }
+  },
+  "gpu_samples": 335,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": 0.9998820011698434,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 1685660,
+  "checkpoint_sha256": "ff731636cb7181117f4edf22b7fdc4b175376b3f7e597e2ef7d0f69ad4ef7930",
+  "completed": 7,
+  "head": "0087eb4e18c7066b0df232d36aff813fdc355b21",
+  "tree": "b6a001fb65f3f1023f766fe76a06a5c6a23d5ccd"
+}
