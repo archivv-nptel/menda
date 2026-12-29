@@ -1,0 +1,59 @@
+{
+  "completed": 9,
+  "rows": [
+    {
+      "case": "D01",
+      "exit": 0,
+      "seconds": 720.3686008899999,
+      "sha256": "ba6be09bc3acdd4c7fbf110f17201f8d0571820634519f95b69368e38309d74a"
+    },
+    {
+      "case": "D02",
+      "exit": 0,
+      "seconds": 692.55340264,
+      "sha256": "05acde83dbed5220dc0f3aabd8e7c81b24741e28f548ac72f671b918805cce7e"
+    },
+    {
+      "case": "D03",
+      "exit": 0,
+      "seconds": 675.276787062,
+      "sha256": "f3bdc93bd29fbde3b40ab76c644e502a611ca00c4c779c0bba95ab5d9552c082"
+    },
+    {
+      "case": "D04",
+      "exit": 0,
+      "seconds": 679.4168051269999,
+      "sha256": "fb08997d490aa3a85baf6ff1c5e92c45a0e7f0a812b92b16c2f6e320b7579513"
+    },
+    {
+      "case": "D05",
+      "exit": 0,
+      "seconds": 678.5896709419994,
+      "sha256": "03a0bc8602bcaac07c7c92caa4a2137d746cceb4d4981e5e59565932204086f2"
+    },
+    {
+      "case": "D06",
+      "exit": 0,
+      "seconds": 681.6292218379995,
+      "sha256": "e9b1b07b51ed33a65c33eda18a093ac4d04575d8a49e17ec88b65ed5397be4d2"
+    },
+    {
+      "case": "D07",
+      "exit": 0,
+      "seconds": 683.5377628439992,
+      "sha256": "57bc8abb622ece67604bb5be8dda4d11aaa604aec7738d21e0a7236da323a32d"
+    },
+    {
+      "case": "D08",
+      "exit": 0,
+      "seconds": 679.810320691,
+      "sha256": "ccdabc4454db484ad7ca3e2e129df41d1648f2f3bcc98b38b23bcda10fa4f5d1"
+    },
+    {
+      "case": "D09",
+      "exit": 0,
+      "seconds": 681.7230590219997,
+      "sha256": "90990c72f0b863a74b75a56e4fbda35b00b5fb033ec2d4d1a326f15239ac82ad"
+    }
+  ]
+}

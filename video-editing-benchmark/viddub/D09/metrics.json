@@ -1,0 +1,68 @@
+{
+  "case": "D09",
+  "fixture": {
+    "case": "D09",
+    "scenario": "English multiple synthetic faces",
+    "source_video": "inputs/D09.mp4",
+    "video_sha256": "29a1a2b97b44384df509ac496e2dd55eae11aa198631ba8a5d76fedd65426329",
+    "audio": "inputs/D09.wav",
+    "audio_sha256": "81d510bad2e0ef5428edb230b0b837628526f6a179dab0867732bbd22f07a497",
+    "speech_text": "One person should be speaking.",
+    "language": "en",
+    "tts": "flite",
+    "source_audio": "inputs/D09-native.wav",
+    "source_audio_sha256": "650c87de8aef0e4a464eebf8e94710595772442203e3f0a39a93b58b9528cfbf",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-a/P04.png",
+    "source_image_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "controlled_transform": "two",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 681.7230590219997,
+  "bytes": 96667,
+  "sha256": "90990c72f0b863a74b75a56e4fbda35b00b5fb033ec2d4d1a326f15239ac82ad",
+  "frames_differed": 81,
+  "pixel_mae": 1.3477529046957384,
+  "pixel_changed_gt10_fraction": 0.006232226336443865,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 158
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 169
+    }
+  },
+  "gpu_samples": 334,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": 0.9998940362068544,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 2134747,
+  "checkpoint_sha256": "82d4836e1be3aea551e3caf780933740ce3ec0770e3497ef9c4186273d2d01fb",
+  "completed": 9,
+  "head": "324a30e1dd615615925a2cfa7f29285eb060f99f",
+  "tree": "c1aa62597b395f6e44fcb2ba81b5955b5c1d53ce"
+}
