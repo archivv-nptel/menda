@@ -1,0 +1,68 @@
+{
+  "case": "D05",
+  "fixture": {
+    "case": "D05",
+    "scenario": "Spanish, prior MMS voice, mild occlusion",
+    "source_video": "inputs/D05.mp4",
+    "video_sha256": "41a42184dc5076a51f4013cdc73482100f514969b73907bf45def373175f0837",
+    "audio": "inputs/D05.wav",
+    "audio_sha256": "3dce122afe43b341866596eedf4210fa2392b6f811409c97ded0c36894ee9a81",
+    "speech_text": "Explícame cómo se forma la lluvia.",
+    "language": "es",
+    "tts": "MMS-TTS es",
+    "source_audio": "../s2s-studio/multilingual/evidence/es-2-input.wav",
+    "source_audio_sha256": "de1d24faa2f1ace7e86a56a53efef7d5709bc1339bccb04a3d21dacf0822747c",
+    "tempo": 1.2722306525037936,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-a/P04.png",
+    "source_image_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "controlled_transform": "occlusion",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 678.5896709419994,
+  "bytes": 144748,
+  "sha256": "03a0bc8602bcaac07c7c92caa4a2137d746cceb4d4981e5e59565932204086f2",
+  "frames_differed": 81,
+  "pixel_mae": 1.5803279170283564,
+  "pixel_changed_gt10_fraction": 0.011485394136405286,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 160
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 167
+    }
+  },
+  "gpu_samples": 333,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": 0.9999556755758567,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 1391902,
+  "checkpoint_sha256": "8b8ddc09b444660de73a102f95be8692bf7abc8f8f991c3e448b66aebead9aa3",
+  "completed": 5,
+  "head": "d15f9b77a374790a02f4e37e28ca6667e382c1c5",
+  "tree": "26cbefb03baf799ccbf4b452feb4939c357c540a"
+}

@@ -1,0 +1,2 @@
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+window 0: 0-81, seed 0, chroma MAE 2.688->2.759
