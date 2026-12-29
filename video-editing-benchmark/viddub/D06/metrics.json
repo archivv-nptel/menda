@@ -1,0 +1,68 @@
+{
+  "case": "D06",
+  "fixture": {
+    "case": "D06",
+    "scenario": "French, prior MMS voice, glasses",
+    "source_video": "inputs/D06.mp4",
+    "video_sha256": "e91650bd7bae6c8031f7436f950513181657de702722eb8e4d1e3144fa0f6f74",
+    "audio": "inputs/D06.wav",
+    "audio_sha256": "8d2f93c6782039430df9c546943608295ee29c05064fbf297104bb56eb09beab",
+    "speech_text": "Explique-moi comment se forme la pluie.",
+    "language": "fr",
+    "tts": "MMS-TTS fr",
+    "source_audio": "../s2s-studio/multilingual/evidence/fr-2-input.wav",
+    "source_audio_sha256": "fa7ba7f0352535accb318b439af319188d1ab93abce182e26555ff57da83124d",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-b/P17.png",
+    "source_image_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "controlled_transform": "static",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 681.6292218379995,
+  "bytes": 181688,
+  "sha256": "e9b1b07b51ed33a65c33eda18a093ac4d04575d8a49e17ec88b65ed5397be4d2",
+  "frames_differed": 81,
+  "pixel_mae": 2.404071211324307,
+  "pixel_changed_gt10_fraction": 0.043693730860580635,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 159
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 168
+    }
+  },
+  "gpu_samples": 334,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": 0.9998433011987514,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 1580008,
+  "checkpoint_sha256": "51ab7ed96b578161fb637daaba5992146a2d12bb24f1dd9532df363f4214a9be",
+  "completed": 6,
+  "head": "b7e10fe718efeb11ea8790360fac9bf0a365e8e2",
+  "tree": "5b9f08f4129becf5a2459b7ed55b82d326e165bf"
+}
