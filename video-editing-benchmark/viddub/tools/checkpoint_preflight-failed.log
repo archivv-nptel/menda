@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/kaggle/working/viddub-teacher/checkpoint_preflight.py", line 9, in <module>
+    assert hashlib.sha256(pathlib.Path(flow_match.__file__).read_bytes()).hexdigest()=='32ad0849ce6b5477608f82f041cd778785c9ecd3c33934d266198fe3dc2c1'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

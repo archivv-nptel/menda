@@ -1,0 +1,12 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 24.26770611900065
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 65.78833734900036 steps 48 CFG 2.0
+Traceback (most recent call last):
+  File "/kaggle/working/viddub-teacher/run_batch.py", line 52, in <module>
+    assert hashlib.sha256(pathlib.Path(flow_match.__file__).read_bytes()).hexdigest()=="32ad0849ce6b5477608f82f041cd778785c9ecd3c33934d266198fe3dc2c1"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
