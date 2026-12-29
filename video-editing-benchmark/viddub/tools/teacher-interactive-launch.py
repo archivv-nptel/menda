@@ -1,0 +1,30 @@
+# Execute exactly one missing 48-step teacher case after verified student 10/10.
+import pathlib,os,subprocess,json,time,hashlib,urllib.request
+student=pathlib.Path('/kaggle/working/viddub-student');ss=json.loads((student/'summary.json').read_text());assert ss['completed']==10 and len(ss['rows'])==10
+for row in ss['rows']:
+ assert row['exit']==0 and hashlib.sha256((student/row['case']/'output.mp4').read_bytes()).hexdigest()==row['sha256']
+work=pathlib.Path('/kaggle/working/viddub-teacher');work.mkdir(exist_ok=True)
+root='https://raw.githubusercontent.com/archivv-nptel/menda/ae44a4864ee5c60d67e35614376fdaceb37cfefa/video-editing-benchmark/viddub/tools/'
+for remote,local,expected in [('teacher_runner_checkpointed.py','run_batch.py','369e194b2396c0ca78c36cc37d80ba365ecd4daf87786be1ac28e4a666eaab1c'),('teacher_checkpoint_preflight.py','checkpoint_preflight.py','31eb75448b4c95f4b9a4ea051dea89c627bbade2ab875a41153efe9c7b7ab4e1')]:
+ dst=work/local
+ if not dst.exists():
+  with urllib.request.urlopen(root+remote,timeout=30) as response: data=response.read()
+  assert hashlib.sha256(data).hexdigest()==expected
+  tmp=dst.with_suffix('.tmp');tmp.write_bytes(data);tmp.replace(dst)
+ assert hashlib.sha256(dst.read_bytes()).hexdigest()==expected
+ compile(dst.read_text(),str(dst),'exec')
+casefile=next(pathlib.Path('/kaggle/input').rglob('cases.json'));env=dict(os.environ,MPLBACKEND='Agg',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_IMPLICIT_TOKEN='1',PYTHONUNBUFFERED='1',OMP_NUM_THREADS='4',PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True',VIDDUB_ONE_CASE='1')
+py='/kaggle/temp/viddub-env/bin/python';preflight=work/'checkpoint_preflight.log'
+if not preflight.exists() or 'TEACHER CHECKPOINT PREFLIGHT PASSED; NO MODEL INFERENCE' not in preflight.read_text():
+ with preflight.open('w') as log:
+  proc=subprocess.Popen([py,'-u',str(work/'checkpoint_preflight.py')],cwd='/kaggle/temp/VidDub',env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
+  for line in proc.stdout:log.write(line);log.flush();print(line,end='',flush=True)
+  assert proc.wait()==0
+else:print('Verified existing teacher checkpoint mechanics preflight. No model inference in preflight.',flush=True)
+assert 'TEACHER CHECKPOINT PREFLIGHT PASSED; NO MODEL INFERENCE' in preflight.read_text()
+logpath=work/('teacher-batch-'+str(int(time.time()))+'.log')
+with logpath.open('w') as log:
+ proc=subprocess.Popen([py,'-u',str(work/'run_batch.py'),str(casefile),str(work)],cwd='/kaggle/temp/VidDub',env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
+ for line in proc.stdout:log.write(line);log.flush();print(line,end='',flush=True)
+ rc=proc.wait();print('TEACHER SINGLE CASE BATCH EXIT',rc,flush=True);assert rc==0
+assert (work.parent/'viddub-teacher-results.zip').exists();print('TEACHER CHECKPOINT READY',str(work.parent/'viddub-teacher-results.zip'),flush=True)
