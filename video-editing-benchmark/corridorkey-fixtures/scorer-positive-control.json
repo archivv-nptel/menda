@@ -1,0 +1,17 @@
+{
+  "shape": [
+    512,
+    288,
+    48,
+    "24/1"
+  ],
+  "metrics": {
+    "alpha_mae": 0.0,
+    "alpha_mse": 0.0,
+    "fractional_alpha_mae": 0.0,
+    "background_false_opacity_mean": 0.0,
+    "foreground_missing_opacity_mean": null,
+    "threshold_iou_0_5": 1.0,
+    "temporal_delta_mae": 0.0
+  }
+}
