@@ -12,10 +12,10 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 | Video editing | DreamID-V 1.3B DWPose | Weight source blocked | 0/10 | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. | Face replacement |
 | Video editing | DirectSwap VACE / JoyAI | Weight source blocked | 0/10 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | Head replacement |
 | Video editing | Kiwi-Edit 5B | Weight source blocked | 0/10 | Exact reference-trained checkpoint and matching dependencies. | Reference-guided video editing |
-| Video editing | VidDub 2-step | In progress | 2/10 | D01 and D02 exact BF16 outputs verified; eight student cases remain. | Audio-driven mouth edit |
+| Video editing | VidDub 2-step | In progress | 3/10 | D01–D03 exact BF16 outputs verified; seven student cases remain. | Audio-driven mouth edit |
 | Video editing | VidDub-SFT 48-step | Weights verified; pending student batch | 0/10 | Same inputs; teacher override 48 steps and audio CFG 2.0. | Audio-driven mouth edit |
 
-**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 32/90 actual; 40 blocked, 18 pending. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
+**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 33/90 actual; 40 blocked, 17 pending. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
 
 ## 7. All outstanding tests and dependency register (start-to-finish)
 
@@ -44,7 +44,7 @@ See the [complete report](ALL-MODELS-BENCHMARK.md) for completed models, exact p
 
 Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). Further fairness tests are separate research.
 
-**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **58 remaining (40 blocked + 18 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
+**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **57 remaining (40 blocked + 17 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
 
 
 ### VidDub student D01 actual result (30 December, 00:09 IST)
@@ -55,3 +55,8 @@ Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). 
 ### VidDub student D02 actual result (30 December, 01:30 IST)
 
 [Original D02 source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D02/README.md). Same native 2-step BF16 CFG1, seed0, 81 frames at 512×512/24 fps. Verified case inference 692.553s plus separately recorded load 76.334s; GPU0/1 peaks 9,605/8,507 MiB, both reached 100%. Original output SHA `05acde83dbed5220dc0f3aabd8e7c81b24741e28f548ac72f671b918805cce7e`; all 81 frames differed, RGB MAE 2.1321/255; no formal lip-sync score. The prior session ended; all model files were restored, D01 was read from GitHub (no regeneration), and D02 completed independently. **2/10 student, 0/10 teacher; 32/90 actual video editing cases, 58 remaining (40 blocked + 18 VidDub).** Subsequent cases run one at a time and are archived before continuing.
+
+
+### VidDub student D03 actual result (30 December, 01:50 IST)
+
+[Original D03 Hindi source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D03/README.md). Same native 2-step BF16 CFG1 seed0, 81 frames at 512×512/24 fps. Verified inference 675.277s, separate model load 70.024s. GPU0/1 peaks 9,605/8,507 MiB, both reached 100%; output SHA `f3bdc93bd29fbde3b40ab76c644e502a611ca00c4c779c0bba95ab5d9552c082`; RGB MAE 1.7529/255, all 81 frames differed. No formal lip-sync score. D01/D02 were skipped by hash. **3/10 student, 0/10 teacher; 33/90 actual video editing cases, 57 remaining (40 blocked + 17 VidDub).**

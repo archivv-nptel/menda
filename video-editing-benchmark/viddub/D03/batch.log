@@ -1,0 +1,20 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 18.102368582000054
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 70.0237890000003 steps 2 CFG 1.0
+CASE VERIFIED SKIP D01
+CASE VERIFIED SKIP D02
+CASE START D03 Hindi, natural prior Phonon voice
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798574867.393761    1204 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798574867.409602    1204 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798574867.413109    1203 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+significant head motion detected; enabling stabilized per-frame face tracking
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+window 0: 0-81, seed 0, chroma MAE 2.713->2.779
+CASE RESULT D03 0 675.276787062 f3bdc93bd29fbde3b40ab76c644e502a611ca00c4c779c0bba95ab5d9552c082
+STUDENT CASES VERIFIED 3 /10
