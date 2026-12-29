@@ -1,0 +1,325 @@
+{
+  "type": "synthetic deterministic compositing fixture, not a trained-model result",
+  "cases": [
+    {
+      "id": "CK01",
+      "scenario": "solid foreground, uniform green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.005816565619574654,
+      "fixture_generation_and_verification_seconds": 1.2433187060000819,
+      "files": {
+        "input.mkv": {
+          "sha256": "0f52bb6261d05128ea29c4c605f7f8d66deb1a4fbbb8d862a24ea6b4d4044346",
+          "decoded_raw_sha256": "5177a339f4999949473eff44aaaf00dcef8c668130ac4c0823e9351b689cc22c",
+          "bytes": 323044,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "6789f9fa35359e56310da5112c0d942cbee7c5ed599530f581289db63047ed65",
+          "decoded_raw_sha256": "c2825f35d504dc4e0dbcaa79f026554bc128cdcc3f5909d005bfdd2c8fa85b77",
+          "bytes": 107560,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "e2aeb9b59eb5f17a811dacb241dde2940f8ebf2383b4fe7a5c75fe4ee6a25f11",
+          "decoded_raw_sha256": "313c27ae535c20210fa0e1c83f4648577a26bddb6bb6275cdeb0d49882623857",
+          "bytes": 135773,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK02",
+      "scenario": "fine strands and fractional edges, green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.015413213659215858,
+      "fixture_generation_and_verification_seconds": 2.620259848999922,
+      "files": {
+        "input.mkv": {
+          "sha256": "a98b25aa947cae068279e1159f320f4110fc38b876b7ecbe0433f59c08424aca",
+          "decoded_raw_sha256": "9acbdc643d3d0f8ebc04cc03870357ca582d1c02bc098bc31370219ac3e0f3e9",
+          "bytes": 686512,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "eb264fc6cd24765f56600abb601db1db8cef6bcf02322d1a475d33cac6c04b06",
+          "decoded_raw_sha256": "83230b85261b399b42fd50cd5d3996b01f2890d2c58816fe3b9fbff65b7b3e02",
+          "bytes": 227407,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "5317354b34615b2d1ac1e144245e4abda035b41141982e38cf86c63979a2f279",
+          "decoded_raw_sha256": "a4326e3a57e1f80e70c1860fb93e53ea341ca62cc45af14f0ca0a371ecc7b3ab",
+          "bytes": 425798,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK03",
+      "scenario": "rapid motion blur, green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.11065716213650174,
+      "fixture_generation_and_verification_seconds": 3.4281242339998244,
+      "files": {
+        "input.mkv": {
+          "sha256": "c244e3902dde909cc56fd9daaa5830f03d11dec325cda107f3e800c2fc2e985d",
+          "decoded_raw_sha256": "475a71084dd3d82685dd9efd411b840215d3a209c0975f23c037d58fb2d87093",
+          "bytes": 803046,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "574371fc53009b502d0ce567b143e838c8be4675697e48e7314be308ffc181e0",
+          "decoded_raw_sha256": "1afb25b4b4939e1c3557e07b6c21056db72bc19306ca9305a81b81baceee866f",
+          "bytes": 350109,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "8a14e9b600af86f7a98c8ff17fb96abf9e7f13ecb826d6344c2ea1c35f7d9039",
+          "decoded_raw_sha256": "10b4dc8bc8231f1563e28cd241fbfaba5071aeac2f09de66966fd3ccd5fd84f5",
+          "bytes": 33317,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK04",
+      "scenario": "translucent glass and reflection, green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.161731861255787,
+      "fixture_generation_and_verification_seconds": 1.2126458830000502,
+      "files": {
+        "input.mkv": {
+          "sha256": "9906f26f478727146d5deb1a7f6d606b0225a8b7bd15df860a4833e5b3670f5e",
+          "decoded_raw_sha256": "4c04d28dc1533336619ac90e20f7dae5feffb2d00ac90a384ebaa70c2406c248",
+          "bytes": 499466,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "e9e062bb9cec4fefa8409d909b0db1b2d9eb186f6f06f70e2015c71b15d53adf",
+          "decoded_raw_sha256": "52aab43fe6180ad93c31c0e266937660c29ac4303c95b0ef360adf5fdf83b193",
+          "bytes": 158965,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "cf7970931d371164705dedc6b95f807a8f225b0de2e90563da89ccefd1621551",
+          "decoded_raw_sha256": "217c1135845ff7805d3d964473975132a36c44c74bbe7233519d1bd16dd74a56",
+          "bytes": 138589,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK05",
+      "scenario": "blurred depth-of-field edges, green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.06321221810800058,
+      "fixture_generation_and_verification_seconds": 1.3815185939999992,
+      "files": {
+        "input.mkv": {
+          "sha256": "cd6fbe1cbbd47ae7f32da8b5849f280b8edcca41fe99588a32685b23e9388788",
+          "decoded_raw_sha256": "8df61e609a28d394075ef64d09a46f672e95d109d466d24dbd045f85d4894142",
+          "bytes": 546540,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "5e0e0037615ac6ab0afb9c1a14f912b064e484b5ec459d808f7ff106e12eb904",
+          "decoded_raw_sha256": "62b5774ce8922e69c01ffa4a622bbe54b804ed29fe8c2a6d03601c1e9151e91c",
+          "bytes": 179802,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "3e678dfba33931a847d6714d002a106625fc142141ab39050857cddff2121bef",
+          "decoded_raw_sha256": "313c27ae535c20210fa0e1c83f4648577a26bddb6bb6275cdeb0d49882623857",
+          "bytes": 135773,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK06",
+      "scenario": "blue screen, moving subject",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.008875528971354166,
+      "fixture_generation_and_verification_seconds": 1.1897778380000545,
+      "files": {
+        "input.mkv": {
+          "sha256": "79b060df650bc334e66ba0ce79b62d0eb6a5097f645c9be40d52e22bc8bc4c2a",
+          "decoded_raw_sha256": "86be1379f8d205fe692fa57ca4c0784c650287aa94eab28e3342e052e3fd9132",
+          "bytes": 317315,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "ac713d33b62e5d1c64941436a7c5ac2546f7b09c80d811125c4f82fb2fe77ffd",
+          "decoded_raw_sha256": "62e9dda73162cfcfa40e8664c14c02878c6a2f31fffe9cd0d85e9ac8d98c10bf",
+          "bytes": 109394,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "a3ee73241b2c105c9643e7a76637b27bfb5e7025b33bb59aad14387a21e36fb0",
+          "decoded_raw_sha256": "ea4424ae1c18b535309b8a37c92d88cd204592a676121afa5e625f5159ba5e7c",
+          "bytes": 132373,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK07",
+      "scenario": "uneven green lighting and cast shadow",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.005816565619574654,
+      "fixture_generation_and_verification_seconds": 1.192784839000069,
+      "files": {
+        "input.mkv": {
+          "sha256": "5ab1ec4b59f70e087e68d5f9dddb0fff950e0100fd4f3f8dc6a2d4423f5edb46",
+          "decoded_raw_sha256": "b56ce0095f8bbaf73ab973f38cc9d47b3a479a5508f6f76349bc3fc0d13a04a8",
+          "bytes": 2044727,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "7de788a1f47e4affc0e414b0778828831a2eab53f2155d74d4c13fc574b465c1",
+          "decoded_raw_sha256": "c2825f35d504dc4e0dbcaa79f026554bc128cdcc3f5909d005bfdd2c8fa85b77",
+          "bytes": 107560,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "ddf54b091066981f30599325dacde8431bd1ba07e419f0da268c721f973582b4",
+          "decoded_raw_sha256": "313c27ae535c20210fa0e1c83f4648577a26bddb6bb6275cdeb0d49882623857",
+          "bytes": 135773,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK08",
+      "scenario": "foreground edges with simulated green spill",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.02707177621346933,
+      "fixture_generation_and_verification_seconds": 1.1450532009998824,
+      "files": {
+        "input.mkv": {
+          "sha256": "be68cb4c3cc51be98a7f025dfe8f9191162f704fce6ac9e3a10b712150975f97",
+          "decoded_raw_sha256": "6e68eb243763042348fa9cf7f4f80c26fc917f850cf0241cf57e253c6de6639c",
+          "bytes": 429842,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "cb4d0b5c718c9ccb57d44c6353ec2a65a4878a1815fe2d4e086c24cd6ca37a0c",
+          "decoded_raw_sha256": "d6c4e3d334dbcf66cdefad3a409ae932dc5c5624e5d80baa301ffddbffb700a1",
+          "bytes": 136369,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "a8908213203c7327c92fd15358fb33f3b3a71a656513a4ea742eebc9fc8eaec7",
+          "decoded_raw_sha256": "313c27ae535c20210fa0e1c83f4648577a26bddb6bb6275cdeb0d49882623857",
+          "bytes": 135773,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK09",
+      "scenario": "two intersecting moving subjects on blue",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.009405489321108218,
+      "fixture_generation_and_verification_seconds": 1.3143525020000197,
+      "files": {
+        "input.mkv": {
+          "sha256": "51292dc580819801ecafa7123748b2a86516962d5f991c89020d4f9ecef2fbb9",
+          "decoded_raw_sha256": "a30873430921bb398e6f84f900c211b984e493a7700ffef1d154f67211e8fad8",
+          "bytes": 502716,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "113b2ca0a6e35818f1ee037dbd3d5ea3d7113cfa496e02c113510147d7fc5d7b",
+          "decoded_raw_sha256": "a4f54b84552bd88f695604f9478e903469606bfdfc6e850c5132109dd18a6363",
+          "bytes": 166505,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "19d3f1d3ca3905eaf7b21580637315edca52fa5e457c4d1775d06e0486aac104",
+          "decoded_raw_sha256": "49a460bd79eb13d87162a4b633142a73e236317fbdb237599f76cd416cab3615",
+          "bytes": 325836,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    },
+    {
+      "id": "CK10",
+      "scenario": "mixed fine strands, fabric detail, green",
+      "width": 512,
+      "height": 288,
+      "frames": 48,
+      "fps": 24,
+      "seconds": 2.0,
+      "fractional_alpha_fraction": 0.015413213659215858,
+      "fixture_generation_and_verification_seconds": 2.237050962000012,
+      "files": {
+        "input.mkv": {
+          "sha256": "121d10089672e6c5054bc747870d7ce70a3ff0134c6a0639a65e7cd36f4f56b6",
+          "decoded_raw_sha256": "857ec908418479df368bf232872df61c2d65c80d8b3c2d67b3bf1b71c96b73c7",
+          "bytes": 1130069,
+          "pixel_format": "rgb24"
+        },
+        "alpha-ground-truth.mkv": {
+          "sha256": "8de9c14e309f6774bf01b7d4f3b46306e2f2dca8a9b5e23b7f9cd4d555b57ca7",
+          "decoded_raw_sha256": "83230b85261b399b42fd50cd5d3996b01f2890d2c58816fe3b9fbff65b7b3e02",
+          "bytes": 227407,
+          "pixel_format": "gray"
+        },
+        "foreground-ground-truth.mkv": {
+          "sha256": "4c4d0fd246fc2ffc39d822cfab0205973b837bb4fe6bb87c174fc2f42103ed99",
+          "decoded_raw_sha256": "5e36410c43ad2132988afbf32d67042df4e5db2e5c869c23933bea7f80f208c9",
+          "bytes": 2467934,
+          "pixel_format": "rgb24"
+        }
+      },
+      "model_inference": "NOT_RUN"
+    }
+  ]
+}
