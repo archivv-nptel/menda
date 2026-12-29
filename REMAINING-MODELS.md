@@ -12,10 +12,10 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 | Video editing | DreamID-V 1.3B DWPose | Weight source blocked | 0/10 | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. | Face replacement |
 | Video editing | DirectSwap VACE / JoyAI | Weight source blocked | 0/10 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | Head replacement |
 | Video editing | Kiwi-Edit 5B | Weight source blocked | 0/10 | Exact reference-trained checkpoint and matching dependencies. | Reference-guided video editing |
-| Video editing | VidDub 2-step | Inputs ready; GPU pending | 0/10 | Official pinned release component checksums verified; GPU inference pending. | Audio-driven mouth edit |
-| Video editing | VidDub-SFT 48-step | Inputs ready; GPU pending | 0/10 | Same inputs; teacher override 48 steps and audio CFG 2.0. | Audio-driven mouth edit |
+| Video editing | VidDub 2-step | In progress | 1/10 | Real D01 BF16 output verified; remaining 9 running. | Audio-driven mouth edit |
+| Video editing | VidDub-SFT 48-step | Weights verified; pending student batch | 0/10 | Same inputs; teacher override 48 steps and audio CFG 2.0. | Audio-driven mouth edit |
 
-**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 30/90 actual; 40 blocked, 20 prepared. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
+**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 31/90 actual; 40 blocked, 19 pending. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
 
 ## 7. All outstanding tests and dependency register (start-to-finish)
 
@@ -44,4 +44,9 @@ See the [complete report](ALL-MODELS-BENCHMARK.md) for completed models, exact p
 
 Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). Further fairness tests are separate research.
 
-**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **60 remaining (40 blocked + 20 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
+**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **59 remaining (40 blocked + 19 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
+
+
+### VidDub student D01 actual result (30 December, 00:09 IST)
+
+[Original D01 source, audio, output, contact sheet and execution receipts](video-editing-benchmark/viddub/D01/README.md). Exact 2-step BF16 CFG1, seed0; 512×512, 81 frames, 24fps, 637.942s inference, 720.369s total, T4 peaks 9,605/11,295 MiB. First VAE OOM repaired with actual VAE offload to GPU1 while generator remains GPU0. No formal lip-sync score. 1/10 student complete, 9 student and 10 teacher pending; 31/90 actual editing cases, 59 remaining (40 other cases blocked). All 39 exact official downloads verified. Remaining student batch started.

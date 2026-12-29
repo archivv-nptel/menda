@@ -10,7 +10,7 @@
 | Additional Libra vs Phonon multilingual suite | 143 recorded cases = 142 actual outputs + 1 unsupported-language rejection; seven 120-second dialogues | Exact transcript and timing supplement published; originals retained in owner-held evidence archive | [All 143 cases](speech-benchmark/Libra-Phonon-143-cases.md) |
 | Text / class image generation | 372 original PNGs (370 of 370 planned primary + 2 supplemental) | 100% primary; 14 of 14 checkpoints complete | [Every prompt and original](README.md) · [2B Turbo](SeFi-2B-Turbo-comparison.md) |
 | Text-to-video generation | 20 original MP4s, 10 matched prompts × two models | 20/20 complete | [Complete comparison](video-benchmark/COMPARISON.md) |
-| Video editing | 30 actual cases, 40 blocked, 20 prepared; 90 target | 30/90 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
+| Video editing | 31 actual cases, 40 blocked, 19 pending; 90 target | 31/90 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
 | Production voice assistant | Real prototype turns, ten scenarios, classroom and interpreter | Prototype only; real-device sustained and multilingual validation remains | [Prototype evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/benchmarks/prototype-v2/) |
 
 **Important:** speech counts are archived inventory, not a sum of independent model calls. Supplemental Libra audio is not counted in the baseline archive total. MatAnyone-E demo media is owner-held, not publicly redistributed; reports and allowable evidence are published. No model weights, secrets or private source files are part of the GitHub report. [Machine-readable scorecard](MODEL-SCORECARD.csv).
@@ -510,10 +510,10 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](video-editing-benchmark/corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
 | Kiwi-Edit 5B | Reference-guided video editing | 0/10 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
-| VidDub 2-step | Audio-driven mouth edit | 0/10 | Inputs ready; GPU pending | Official publisher manifests and all three trained component checksums verified; no inference yet. |
-| VidDub-SFT 48-step | Audio-driven mouth edit | 0/10 | Inputs ready; GPU pending | Same inputs; teacher override 48 steps and audio CFG 2.0. |
+| VidDub 2-step | Audio-driven mouth edit | 1/10 | In progress | Real D01 BF16 output verified; 637.94 s inference. Remaining 9 running. |
+| VidDub-SFT 48-step | Audio-driven mouth edit | 0/10 | Weights verified; pending student batch | Same inputs; teacher override 48 steps and audio CFG 2.0. |
 
-[MatAnyone-E originals/metrics and source notes](video-editing-benchmark/matanyone-e/README.md) · [HyperSwap actual synthetic test media and metrics](video-editing-benchmark/hyperswap-1c/README.md) · [Exact blockers, VidDub prepared scenarios](video-editing-benchmark/README.md). MatAnyone-E actual 774 frames and 422.002 s model / 514.030 s E2E; original publisher demo material/derived examples are retained privately, not redistributed. HyperSwap 240 frames, 489.407 s E2E, 0.490 FPS CPU. CorridorKey 2.0 also completed ten actual matched cases; [full report and original outputs](video-editing-benchmark/corridorkey/README.md). No actual video-editing results claimed for the remaining six variants.
+[MatAnyone-E originals/metrics and source notes](video-editing-benchmark/matanyone-e/README.md) · [HyperSwap actual synthetic test media and metrics](video-editing-benchmark/hyperswap-1c/README.md) · [Exact blockers, VidDub prepared scenarios](video-editing-benchmark/README.md). MatAnyone-E actual 774 frames and 422.002 s model / 514.030 s E2E; original publisher demo material/derived examples are retained privately, not redistributed. HyperSwap 240 frames, 489.407 s E2E, 0.490 FPS CPU. CorridorKey 2.0 also completed ten actual matched cases; [full report and original outputs](video-editing-benchmark/corridorkey/README.md). The student has one verified case, with nine remaining; no inference is claimed for the other five incomplete variants.
 
 ## 7. All outstanding tests and dependency register (start-to-finish)
 
@@ -551,3 +551,8 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 - [Complete CSV model status and measured scorecard](MODEL-SCORECARD.csv).
 
 Final [four-way comparison](SeFi-four-way-comparison.md): 370/370 primary +2 supplemental.
+
+
+### VidDub student D01 actual result (30 December, 00:09 IST)
+
+[Original D01 source, audio, output, contact sheet and execution receipts](video-editing-benchmark/viddub/D01/README.md). Exact 2-step BF16 CFG1, seed0; 512×512, 81 frames, 24fps, 637.942s inference, 720.369s total, T4 peaks 9,605/11,295 MiB. First VAE OOM repaired with actual VAE offload to GPU1 while generator remains GPU0. No formal lip-sync score. 1/10 student complete, 9 student and 10 teacher pending; 31/90 actual editing cases, 59 remaining (40 other cases blocked). All 39 exact official downloads verified. Remaining student batch started.
