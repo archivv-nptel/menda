@@ -44,7 +44,7 @@
 "Image","sit-256-80ep","Complete","20 actual originals","45.03 s median / CPU","Class only; do not compare with T2I","https://github.com/archivv-nptel/menda/blob/main/README.md"
 "Image","sit-512-400ep","Complete","20 actual originals","7.36 s median / Tesla T4","Class only; do not compare with T2I","https://github.com/archivv-nptel/menda/blob/main/README.md"
 "Image","sit-512-80ep","Complete","20 actual originals","7.26 s median / Tesla T4","Class only; do not compare with T2I","https://github.com/archivv-nptel/menda/blob/main/README.md"
-"Image","sefi-2b-base","In progress","0/20 verified originals","CPU staging pending; prior P01 log only","Resume verified weights then dual T4; no result yet","https://github.com/archivv-nptel/menda/blob/main/README.md"
+"Image","sefi-2b-base","Complete","20 actual originals","251.03 s median generation / dual Tesla T4","15/20 subjective SeFi visual preferences; single seed","https://github.com/archivv-nptel/menda/blob/main/SeFi-four-way-comparison.md"
 "Video generation","FastFrames-S","Complete","10/10","143.938s median combined; 7/10 visual","Observed winner speed and visual; 832x480","https://github.com/archivv-nptel/menda/blob/main/video-benchmark/COMPARISON.md"
 "Video generation","Kandinsky 6.0 Lite","Complete","10/10","371.104s median combined; 3/10 visual","352x192 reduced; native attempt incomplete","https://github.com/archivv-nptel/menda/blob/main/video-benchmark/COMPARISON.md"
 "Video editing","MatAnyone-E","Complete","10/10","774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor.","Video alpha matting / background replacement","https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md"

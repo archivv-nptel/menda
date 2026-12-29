@@ -1,0 +1,155 @@
+[
+  {
+    "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+    "size": 5502,
+    "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "f858f04175cf6876dadbf2770a7a12f70bb593e2",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/config.json",
+    "size": 1505,
+    "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "f858f04175cf6876dadbf2770a7a12f70bb593e2",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+    "size": 269,
+    "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "b7d5083a084a4c3136aa69d0540c3146bca50553",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/merges.txt",
+    "size": 1671839,
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "b7d5083a084a4c3136aa69d0540c3146bca50553",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+    "size": 4255140312,
+    "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "6e97ead394b31f31f19c779e01063f92bc4bce35",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+    "size": 390,
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "6e97ead394b31f31f19c779e01063f92bc4bce35",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+    "size": 7032403,
+    "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "1a35784b282e034ce41b928ec9375dd6cfb49850",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+    "size": 10868,
+    "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "1a35784b282e034ce41b928ec9375dd6cfb49850",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+    "size": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "7805c4e51ad9687046f4c5d6170a467ef92fcfa0",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/vocab.json",
+    "size": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "7805c4e51ad9687046f4c5d6170a467ef92fcfa0",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "model_index.json",
+    "size": 378,
+    "sha256": "259a4df6f030b6899d9d69bdfad2dc616a060d540804b8e0334b0faace99dc69",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "3c1fa7366887a52e4edc179b9d47c3674eb568b3",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "scheduler/scheduler_config.json",
+    "size": 486,
+    "sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "3c1fa7366887a52e4edc179b9d47c3674eb568b3",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "sefi_config.yaml",
+    "size": 556,
+    "sha256": "9afc8d639c593e9ffc7f73f96c0619ee98eb7b5e5e02193222772fc36ee2721a",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "b1a31f5311f10f1afe858954fec377abe54bd6e4",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "transformer/config.json",
+    "size": 531,
+    "sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "b1a31f5311f10f1afe858954fec377abe54bd6e4",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "transformer/diffusion_pytorch_model.safetensors",
+    "size": 4353095456,
+    "sha256": "81aee346d1df4948523397cb9596f0e4c53ad51093d7a1a869b297362a73d812",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "8aa9c00abcec7ed98a0dec7802ae5192f752eb3b",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "vae/config.json",
+    "size": 823,
+    "sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "8aa9c00abcec7ed98a0dec7802ae5192f752eb3b",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  },
+  {
+    "path": "vae/diffusion_pytorch_model.safetensors",
+    "size": 168120878,
+    "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+    "source": "SeFi-Image/SeFi-Image-2B-Base",
+    "modelscope_pinned_file_revision": "625d572b103636cb9da3aa13d8a8020ab3958c48",
+    "listing_verified": true,
+    "stage_source": "verified private CPU notebook output"
+  }
+]

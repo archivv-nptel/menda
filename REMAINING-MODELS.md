@@ -8,7 +8,6 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 | TTS | Ming 3.0 larger Tiny MoE | Blocked | 0 verified | Hardware unavailable | Need viable memory and exact weights |
 | S2ST | LIVoice-Simul 4B | Blocked | 0 verified | Full system approx 14GB; inaccessible local weights/runtime | Need authorized files and greater hardware |
 | S2ST | LIVoice-Simul 0.6B | Blocked | 0 verified | Exact repository previously 404 / API 401 | English↔Chinese only; obtain official checkpoint |
-| Image | sefi-2b-base | In progress | 0/20 verified originals | CPU staging pending; prior P01 log only | Resume verified weights then dual T4; no result yet |
 | Video editing | GRNEdit-2B Stage-LoRA | Weight source blocked | 0/10 | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. | Instruction-guided video editing |
 | Video editing | DreamID-V 1.3B DWPose | Weight source blocked | 0/10 | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. | Face replacement |
 | Video editing | DirectSwap VACE / JoyAI | Weight source blocked | 0/10 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | Head replacement |
@@ -17,13 +16,12 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 | Video editing | VidDub 2-step | Inputs ready; GPU pending | 0/10 | ModelScope community-mirror exact file manifest and package checksums examined. | Audio-driven mouth edit |
 | Video editing | VidDub-SFT 48-step | Inputs ready; GPU pending | 0/10 | Same inputs; teacher override 48 steps and audio CFG 2.0. | Audio-driven mouth edit |
 
-**Overall image:** 350/370 primary (352 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 20/90 actual; 50 blocked, 20 prepared. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. No further Hugging Face / prohibited CDN access.
+**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 20/90 actual; 50 blocked, 20 prepared. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. No further Hugging Face / prohibited CDN access.
 
 ## 7. All outstanding tests and dependency register (start-to-finish)
 
 | Priority | Model or system | Remaining concrete work | Acceptance / gating |
 |---|---|---|---|
-| P0 | SeFi 2B Base | 20/20 fixed primary images P01–P20 | Verified ModelScope hashes before load; dual T4 smoke test; each original PNG and JSON saved atomically; upload append-only; compare four SeFi variants. |
 | P1 | GRNEdit-2B Stage-LoRA | 10 instruction editing tests | Publisher official full stage checkpoint or verified split, HBQ tokenizer and UMT5-XXL; source unavailable through approved hosts. |
 | P1 | DreamID-V 1.3B DWPose | 10 face-replacement cases using fictional adults | Exact dreamidv.pth + Wan2.1 VAE/T5, DWPose, viable GPU. |
 | P1 | DirectSwap 1.3B VACE / JoyAI | 10 full head/hair cases | Exact VACE adaptation or JoyAI LoRA/base from authorized source, research license. |
@@ -45,3 +43,5 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 
 
 See the [complete report](ALL-MODELS-BENCHMARK.md) for completed models, exact prompts, all original outputs available in GitHub, winners, per-case shortcomings and prioritization. This is a status snapshot; update it as verified evidence arrives.
+
+Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). Further fairness tests are separate research.

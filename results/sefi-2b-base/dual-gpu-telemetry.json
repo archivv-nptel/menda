@@ -1,0 +1,465 @@
+{
+  "tag": "sefi-2b-base",
+  "hardware": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "total_bytes": 15636037632
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "total_bytes": 15636037632
+    }
+  ],
+  "preload_vram": [
+    {
+      "device": 0,
+      "allocated_mib": 0.0,
+      "reserved_mib": 0.0,
+      "peak_allocated_mib": 0.0
+    },
+    {
+      "device": 1,
+      "allocated_mib": 0.0,
+      "reserved_mib": 0.0,
+      "peak_allocated_mib": 0.0
+    }
+  ],
+  "strategy": "single pipeline: GPU0 transformer and latents; GPU1 text encoder and texture VAE; explicit activation transfers",
+  "token_note": "padded Qwen context and real nonpadding tokens; image diffusion generates latents, not autoregressive text tokens",
+  "resume": "per-case fixed seed and original hash-verified PNG/JSON checkpoints; no rerun of completed cases",
+  "placement": {
+    "transformer": {
+      "parameters": 2176538624,
+      "devices": [
+        "cuda:0"
+      ],
+      "dtypes": [
+        "torch.float32"
+      ]
+    },
+    "text_encoder": {
+      "parameters": 1720574976,
+      "devices": [
+        "cuda:1"
+      ],
+      "dtypes": [
+        "torch.float16"
+      ]
+    },
+    "vae": {
+      "parameters": 84046115,
+      "devices": [
+        "cuda:1"
+      ],
+      "dtypes": [
+        "torch.float16"
+      ]
+    }
+  },
+  "after_load": [
+    {
+      "device": 0,
+      "allocated_mib": 8359.8359375,
+      "reserved_mib": 8364.0,
+      "peak_allocated_mib": 8359.8359375
+    },
+    {
+      "device": 1,
+      "allocated_mib": 3447.0693359375,
+      "reserved_mib": 3460.0,
+      "peak_allocated_mib": 3447.0693359375
+    }
+  ],
+  "encode_calls": 40,
+  "token_counts": [
+    {
+      "nonpadding": [
+        44
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        34
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        53
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        45
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        40
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        45
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        44
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        45
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        42
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        52
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        45
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        58
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        44
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        37
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        35
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        35
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        36
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        40
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        38
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        38
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    },
+    {
+      "nonpadding": [
+        8
+      ],
+      "context": 1024,
+      "max_length": 1024,
+      "embedding_device": "cuda:1"
+    }
+  ],
+  "encode_vram": [
+    {
+      "device": 0,
+      "allocated_mib": 8391.9921875,
+      "reserved_mib": 9154.0,
+      "peak_allocated_mib": 8433.9921875
+    },
+    {
+      "device": 1,
+      "allocated_mib": 3480.2255859375,
+      "reserved_mib": 4720.0,
+      "peak_allocated_mib": 4067.81982421875
+    }
+  ],
+  "denoise_calls": 2000,
+  "denoise_vram": [
+    {
+      "device": 0,
+      "allocated_mib": 8419.43896484375,
+      "reserved_mib": 9154.0,
+      "peak_allocated_mib": 8853.03369140625
+    },
+    {
+      "device": 1,
+      "allocated_mib": 3456.1943359375,
+      "reserved_mib": 4720.0,
+      "peak_allocated_mib": 4067.81982421875
+    }
+  ],
+  "decode_calls": 20,
+  "decode_vram": [
+    {
+      "device": 0,
+      "allocated_mib": 8419.68896484375,
+      "reserved_mib": 9154.0,
+      "peak_allocated_mib": 8853.03369140625
+    },
+    {
+      "device": 1,
+      "allocated_mib": 3458.1943359375,
+      "reserved_mib": 4720.0,
+      "peak_allocated_mib": 4067.81982421875
+    }
+  ],
+  "latest_vram": [
+    {
+      "device": 0,
+      "allocated_mib": 8367.9609375,
+      "reserved_mib": 9154.0,
+      "peak_allocated_mib": 8853.03369140625
+    },
+    {
+      "device": 1,
+      "allocated_mib": 3456.1943359375,
+      "reserved_mib": 4720.0,
+      "peak_allocated_mib": 4067.81982421875
+    }
+  ],
+  "nvidia_smi": "0, Tesla T4, 15360, 9285, 5627, 1\n1, Tesla T4, 15360, 4859, 10053, 56\n"
+}
