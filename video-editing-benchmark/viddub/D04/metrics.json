@@ -1,0 +1,68 @@
+{
+  "case": "D04",
+  "fixture": {
+    "case": "D04",
+    "scenario": "Bengali, prior MMS voice",
+    "source_video": "inputs/D04.mp4",
+    "video_sha256": "282fc0f12593c4ef33baa9fb149016dd8fb397fd5c421dfeb6fb93f7d1881e0c",
+    "audio": "inputs/D04.wav",
+    "audio_sha256": "b85fee4549335856db17ba8491a371ac881612cf05879bcf00a0038395aea6a6",
+    "speech_text": "আমার নাম আর প্রিয় রং কী ছিল?",
+    "language": "bn",
+    "tts": "MMS-TTS bn",
+    "source_audio": "../s2s-studio/multilingual/evidence/bn-3-input.wav",
+    "source_audio_sha256": "8b171ced97625e2aed8fe44a0e91ed32649348570df19fdbd1c13cb5bb5c8961",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/joint-sft/P17.png",
+    "source_image_sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "controlled_transform": "roll",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 679.4168051269999,
+  "bytes": 415826,
+  "sha256": "fb08997d490aa3a85baf6ff1c5e92c45a0e7f0a812b92b16c2f6e320b7579513",
+  "frames_differed": 81,
+  "pixel_mae": 2.123868008209354,
+  "pixel_changed_gt10_fraction": 0.02322463047357253,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 160
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 167
+    }
+  },
+  "gpu_samples": 333,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": 0.9996360392666355,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 1242026,
+  "checkpoint_sha256": "81af608792fa679f35d6c6241a2b8e9593373420e843ac8af26cab7a3d721d5c",
+  "completed": 4,
+  "head": "d0e1f363eb705da8f78bae6d3df5fcf6a0d70bdf",
+  "tree": "786cda6e40f370bee01431664b201226799c2346"
+}
