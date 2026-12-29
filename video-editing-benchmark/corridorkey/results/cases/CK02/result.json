@@ -1,0 +1,51 @@
+{
+  "id": "CK02",
+  "scenario": "fine strands and fractional edges, green",
+  "gpu": 0,
+  "input_sha256": "a98b25aa947cae068279e1159f320f4110fc38b876b7ecbe0433f59c08424aca",
+  "seconds": 54.84431276800001,
+  "fps": 0.8752046944784865,
+  "returncode": 0,
+  "status": "complete",
+  "model_config": "publisher BF16/autocast; flash SDP disabled; low_vram; foundation_chunk4; query_chunk2048; hann_chunk16 stride8; swin_window_batch2; 48 native frames",
+  "metrics": {
+    "alpha_mae": 0.003091790247708559,
+    "alpha_mse": 0.0005450102617032826,
+    "fractional_alpha_mae": 0.1305645853281021,
+    "background_false_opacity_mean": 0.0011054821079596877,
+    "foreground_missing_opacity_mean": 0.0010537897469475865,
+    "threshold_iou_0_5": 0.9847180836773075,
+    "temporal_delta_mae": 0.003628163132816553,
+    "display_encoded_foreground_alpha_weighted_mae": 0.030507227405905724
+  },
+  "frame_spec": [
+    512,
+    288,
+    48,
+    "24/1"
+  ],
+  "peak_gpu_mib": 5649,
+  "max_gpu_util_percent": 100,
+  "files": [
+    {
+      "name": "CK02_alpha.mp4",
+      "bytes": 119715,
+      "sha256": "4cb1d7fd6682ff2d5d79628b3707095a126c5c2a62b57c519ce6a63ebd9325b7"
+    },
+    {
+      "name": "CK02_fg.mp4",
+      "bytes": 148191,
+      "sha256": "2c38eeccdb5a1eafc248e8f229b6369ddfd9656692f5bdb4668def17d387b9f8"
+    },
+    {
+      "name": "CK02_settings.txt",
+      "bytes": 663,
+      "sha256": "69f23d4abbf2453f1bb5bca1de99b2af3d0a59bff04e7e77942bd1bd6a1798c2"
+    },
+    {
+      "name": "model.log",
+      "bytes": 1021,
+      "sha256": "07ba8e7d75068d604adeedc2f54557828a1f51c54cdf219998bf1705e10c5f34"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "CK09",
+  "scenario": "two intersecting moving subjects on blue",
+  "gpu": 1,
+  "input_sha256": "51292dc580819801ecafa7123748b2a86516962d5f991c89020d4f9ecef2fbb9",
+  "seconds": 52.89306585600002,
+  "fps": 0.9074913549288055,
+  "returncode": 0,
+  "status": "complete",
+  "model_config": "publisher BF16/autocast; flash SDP disabled; low_vram; foundation_chunk4; query_chunk2048; hann_chunk16 stride8; swin_window_batch2; 48 native frames",
+  "metrics": {
+    "alpha_mae": 0.0010264002485200763,
+    "alpha_mse": 0.0001025082528940402,
+    "fractional_alpha_mae": 0.07026883959770203,
+    "background_false_opacity_mean": 0.0002419855009065941,
+    "foreground_missing_opacity_mean": 0.0006303628906607628,
+    "threshold_iou_0_5": 0.9978302702233386,
+    "temporal_delta_mae": 0.0017206583870574832,
+    "display_encoded_foreground_alpha_weighted_mae": 0.02447866089642048
+  },
+  "frame_spec": [
+    512,
+    288,
+    48,
+    "24/1"
+  ],
+  "peak_gpu_mib": 5649,
+  "max_gpu_util_percent": 100,
+  "files": [
+    {
+      "name": "CK09_alpha.mp4",
+      "bytes": 70174,
+      "sha256": "78225bd21c7deffe8503e6ef08a204589bff6304f33af56bd076d0c45fab6f4e"
+    },
+    {
+      "name": "CK09_fg.mp4",
+      "bytes": 115597,
+      "sha256": "bce2c47ae792f8ef71ef6252bd07acdc29ef3ae53d6e91f53247ebdbf3517a70"
+    },
+    {
+      "name": "CK09_settings.txt",
+      "bytes": 663,
+      "sha256": "7c53e6e9d289c56dbc5d452df7624af90ca60df2917c57e7af04683c19d149cc"
+    },
+    {
+      "name": "model.log",
+      "bytes": 1021,
+      "sha256": "99b03add11f0b8001bff4af655d6e16863ee249d79b1cc8039ad4e0c42a97eab"
+    }
+  ]
+}

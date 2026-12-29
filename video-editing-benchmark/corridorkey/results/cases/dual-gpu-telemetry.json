@@ -1,0 +1,4402 @@
+[
+  {
+    "t": 0.046310724000022674,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 1774
+  },
+  {
+    "t": 1.0917717939998965,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2272
+  },
+  {
+    "t": 2.146094790999996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2368
+  },
+  {
+    "t": 3.1923179729999447,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2769
+  },
+  {
+    "t": 4.262758134000023,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3930
+  },
+  {
+    "t": 5.3202214159998675,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 157,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4088
+  },
+  {
+    "t": 6.367151593000017,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3845
+  },
+  {
+    "t": 7.411955753000029,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3804
+  },
+  {
+    "t": 8.455949535999935,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3781
+  },
+  {
+    "t": 9.501486868000029,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3777
+  },
+  {
+    "t": 10.546890760999986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3771
+  },
+  {
+    "t": 11.590687118000005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3766
+  },
+  {
+    "t": 12.635449209999933,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3781
+  },
+  {
+    "t": 13.679828802999964,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3781
+  },
+  {
+    "t": 14.724513735000073,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3772
+  },
+  {
+    "t": 15.779758258999891,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2313,
+        "util_percent": 36
+      },
+      {
+        "gpu": 1,
+        "mib": 1671,
+        "util_percent": 19
+      }
+    ],
+    "host_used_mib": 3862
+  },
+  {
+    "t": 16.829173342999866,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 7
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4285
+  },
+  {
+    "t": 17.873765797000033,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4368
+  },
+  {
+    "t": 18.92052800800002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5186
+  },
+  {
+    "t": 19.965340554000022,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6060
+  },
+  {
+    "t": 21.01072874600004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6902
+  },
+  {
+    "t": 22.05598712799997,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7677
+  },
+  {
+    "t": 23.103803295000034,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8591
+  },
+  {
+    "t": 24.18979093600001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2507,
+        "util_percent": 2
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8951
+  },
+  {
+    "t": 25.23540339500005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2511,
+        "util_percent": 32
+      },
+      {
+        "gpu": 1,
+        "mib": 2515,
+        "util_percent": 38
+      }
+    ],
+    "host_used_mib": 9217
+  },
+  {
+    "t": 26.30045356400001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 97
+      },
+      {
+        "gpu": 1,
+        "mib": 2517,
+        "util_percent": 98
+      }
+    ],
+    "host_used_mib": 9270
+  },
+  {
+    "t": 27.347185008999986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 10165
+  },
+  {
+    "t": 28.395402098999966,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 12291
+  },
+  {
+    "t": 29.448265627999945,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 32
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 16
+      }
+    ],
+    "host_used_mib": 12822
+  },
+  {
+    "t": 30.496380155999987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5309,
+        "util_percent": 94
+      },
+      {
+        "gpu": 1,
+        "mib": 2989,
+        "util_percent": 91
+      }
+    ],
+    "host_used_mib": 12291
+  },
+  {
+    "t": 31.54551720099994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12306
+  },
+  {
+    "t": 32.589990870000065,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 96
+      }
+    ],
+    "host_used_mib": 12324
+  },
+  {
+    "t": 33.63528233300008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12304
+  },
+  {
+    "t": 34.682218335000016,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12228
+  },
+  {
+    "t": 35.728742842999964,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12198
+  },
+  {
+    "t": 36.773328856000035,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 97
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12165
+  },
+  {
+    "t": 37.81900659400003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 12149
+  },
+  {
+    "t": 38.866824380000025,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 72
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12082
+  },
+  {
+    "t": 39.91186945599998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 43
+      }
+    ],
+    "host_used_mib": 12034
+  },
+  {
+    "t": 40.959344826000006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 17
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 12988
+  },
+  {
+    "t": 42.022290730999885,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 80
+      }
+    ],
+    "host_used_mib": 13902
+  },
+  {
+    "t": 43.06799514499994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 72
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14133
+  },
+  {
+    "t": 44.11564527299993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 84
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14141
+  },
+  {
+    "t": 45.16102533100002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 81
+      }
+    ],
+    "host_used_mib": 14140
+  },
+  {
+    "t": 46.21357813700001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 84
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 81
+      }
+    ],
+    "host_used_mib": 14139
+  },
+  {
+    "t": 47.262820780000084,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 81
+      }
+    ],
+    "host_used_mib": 14152
+  },
+  {
+    "t": 48.31050438800003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 88
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 86
+      }
+    ],
+    "host_used_mib": 14161
+  },
+  {
+    "t": 49.35751262200006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14190
+  },
+  {
+    "t": 50.41173676499989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14223
+  },
+  {
+    "t": 51.45406571299986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 22
+      }
+    ],
+    "host_used_mib": 14176
+  },
+  {
+    "t": 52.498097615000006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 84
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13495
+  },
+  {
+    "t": 53.542526914000064,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 12819
+  },
+  {
+    "t": 54.58663728600004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7541
+  },
+  {
+    "t": 55.63044624700001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7384
+  },
+  {
+    "t": 56.73573031899991,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2152
+  },
+  {
+    "t": 57.78381334300002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2195
+  },
+  {
+    "t": 58.829510637999874,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2518
+  },
+  {
+    "t": 59.87521729600007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2680
+  },
+  {
+    "t": 60.92223909199993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3185
+  },
+  {
+    "t": 61.96789982799987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3573
+  },
+  {
+    "t": 63.04985340899998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 165,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4425
+  },
+  {
+    "t": 64.12036927400004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 165,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4310
+  },
+  {
+    "t": 65.16524575699987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4301
+  },
+  {
+    "t": 66.21023568999999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4330
+  },
+  {
+    "t": 67.25676296200004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4355
+  },
+  {
+    "t": 68.30239285199991,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4417
+  },
+  {
+    "t": 69.36063585900001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4472
+  },
+  {
+    "t": 70.40713246299993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4534
+  },
+  {
+    "t": 71.451078714,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4615
+  },
+  {
+    "t": 72.495724656,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4628
+  },
+  {
+    "t": 73.54131287599989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2313,
+        "util_percent": 31
+      }
+    ],
+    "host_used_mib": 4724
+  },
+  {
+    "t": 74.58779827800004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2313,
+        "util_percent": 31
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5071
+  },
+  {
+    "t": 75.63487417800002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 6
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5340
+  },
+  {
+    "t": 76.67830937500003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5789
+  },
+  {
+    "t": 77.72336506500005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6622
+  },
+  {
+    "t": 78.76742032499988,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7464
+  },
+  {
+    "t": 79.820949251,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8154
+  },
+  {
+    "t": 80.86640516199986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8618
+  },
+  {
+    "t": 81.90657434800005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2507,
+        "util_percent": 2
+      }
+    ],
+    "host_used_mib": 9133
+  },
+  {
+    "t": 82.97935058799999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2507,
+        "util_percent": 2
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 35
+      }
+    ],
+    "host_used_mib": 9444
+  },
+  {
+    "t": 84.03025624899988,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 2517,
+        "util_percent": 88
+      }
+    ],
+    "host_used_mib": 9619
+  },
+  {
+    "t": 85.07864242400001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 10052
+  },
+  {
+    "t": 86.12684243800004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 8
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 11944
+  },
+  {
+    "t": 87.17594372200006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 28
+      }
+    ],
+    "host_used_mib": 12927
+  },
+  {
+    "t": 88.23674767800003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 28
+      },
+      {
+        "gpu": 1,
+        "mib": 5309,
+        "util_percent": 90
+      }
+    ],
+    "host_used_mib": 11903
+  },
+  {
+    "t": 89.28375046499991,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5309,
+        "util_percent": 73
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11937
+  },
+  {
+    "t": 90.32835201800003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 90
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11981
+  },
+  {
+    "t": 91.38273732800008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 98
+      }
+    ],
+    "host_used_mib": 11997
+  },
+  {
+    "t": 92.42446496399998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 75
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 97
+      }
+    ],
+    "host_used_mib": 11945
+  },
+  {
+    "t": 93.46837682099999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 11879
+  },
+  {
+    "t": 94.51483190199997,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11855
+  },
+  {
+    "t": 95.56546069199999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11824
+  },
+  {
+    "t": 96.61547087500003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11769
+  },
+  {
+    "t": 97.66591209800004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 9
+      }
+    ],
+    "host_used_mib": 11977
+  },
+  {
+    "t": 98.71713946999989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 425,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 13470
+  },
+  {
+    "t": 99.80375939099986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 709,
+        "util_percent": 47
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 71
+      }
+    ],
+    "host_used_mib": 14248
+  },
+  {
+    "t": 100.84885405199998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 14261
+  },
+  {
+    "t": 101.89674652300005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14265
+  },
+  {
+    "t": 102.94352915700006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 78
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14268
+  },
+  {
+    "t": 103.99373453899989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14281
+  },
+  {
+    "t": 105.04410820899989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14254
+  },
+  {
+    "t": 106.11673427400001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 77
+      }
+    ],
+    "host_used_mib": 14306
+  },
+  {
+    "t": 107.16478877400004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14350
+  },
+  {
+    "t": 108.21970938799996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 14393
+  },
+  {
+    "t": 109.26481208099995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 87
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13660
+  },
+  {
+    "t": 110.31045389799988,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13619
+  },
+  {
+    "t": 111.35326363500008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 9936
+  },
+  {
+    "t": 112.40229367799998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7437
+  },
+  {
+    "t": 113.44717263100006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4132
+  },
+  {
+    "t": 114.50828388199989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2131
+  },
+  {
+    "t": 115.56623729600005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2412
+  },
+  {
+    "t": 116.61080453,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2571
+  },
+  {
+    "t": 117.65596279500005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3054
+  },
+  {
+    "t": 118.70780263300003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3468
+  },
+  {
+    "t": 119.79877492399987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 165,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4159
+  },
+  {
+    "t": 120.84776935500008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4131
+  },
+  {
+    "t": 121.89297170999998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 14
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3780
+  },
+  {
+    "t": 122.93841391199999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3773
+  },
+  {
+    "t": 123.98362163999991,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3772
+  },
+  {
+    "t": 125.02887107700008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3800
+  },
+  {
+    "t": 126.07402873799992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3839
+  },
+  {
+    "t": 127.12176197300005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3919
+  },
+  {
+    "t": 128.166467733,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3966
+  },
+  {
+    "t": 129.21062237699994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4036
+  },
+  {
+    "t": 130.25593518300002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2313,
+        "util_percent": 33
+      }
+    ],
+    "host_used_mib": 4208
+  },
+  {
+    "t": 131.30048302499995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 7
+      }
+    ],
+    "host_used_mib": 4524
+  },
+  {
+    "t": 132.347278512,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 1
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4698
+  },
+  {
+    "t": 133.39672280600007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5335
+  },
+  {
+    "t": 134.44055819799996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6088
+  },
+  {
+    "t": 135.4881997099999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6782
+  },
+  {
+    "t": 136.53473633599992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7599
+  },
+  {
+    "t": 137.58801823299996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8411
+  },
+  {
+    "t": 138.64729937099992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2515,
+        "util_percent": 80
+      }
+    ],
+    "host_used_mib": 8885
+  },
+  {
+    "t": 139.69575072299995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2517,
+        "util_percent": 95
+      }
+    ],
+    "host_used_mib": 9327
+  },
+  {
+    "t": 140.75446080400002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2515,
+        "util_percent": 56
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 34
+      }
+    ],
+    "host_used_mib": 9651
+  },
+  {
+    "t": 141.79872573600005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 9
+      }
+    ],
+    "host_used_mib": 10715
+  },
+  {
+    "t": 142.84069199300006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 96
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 13
+      }
+    ],
+    "host_used_mib": 11696
+  },
+  {
+    "t": 143.883921869,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 7
+      },
+      {
+        "gpu": 1,
+        "mib": 2449,
+        "util_percent": 68
+      }
+    ],
+    "host_used_mib": 11453
+  },
+  {
+    "t": 144.93681624300007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12595
+  },
+  {
+    "t": 145.98082401400006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2153,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11828
+  },
+  {
+    "t": 147.02696515699995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5309,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11845
+  },
+  {
+    "t": 148.0734703579999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 34
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11821
+  },
+  {
+    "t": 149.121974766,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 34
+      }
+    ],
+    "host_used_mib": 11838
+  },
+  {
+    "t": 150.16710041300007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 13
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11795
+  },
+  {
+    "t": 151.21445637500005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 67
+      }
+    ],
+    "host_used_mib": 11770
+  },
+  {
+    "t": 152.25979471699998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11778
+  },
+  {
+    "t": 153.30527806999999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 11827
+  },
+  {
+    "t": 154.35555058299997,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 12704
+  },
+  {
+    "t": 155.40183631800005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 12835
+  },
+  {
+    "t": 156.45222346299988,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 44
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 12980
+  },
+  {
+    "t": 157.49660874899996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 8
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14030
+  },
+  {
+    "t": 158.541184596,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 63
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14334
+  },
+  {
+    "t": 159.59189254900002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 93
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14333
+  },
+  {
+    "t": 160.65684420699995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 80
+      }
+    ],
+    "host_used_mib": 14321
+  },
+  {
+    "t": 161.71000459099992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 87
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 14318
+  },
+  {
+    "t": 162.75828953299992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 81
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14335
+  },
+  {
+    "t": 163.81521016199986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 84
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14357
+  },
+  {
+    "t": 164.86174928800006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 91
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 14314
+  },
+  {
+    "t": 165.90351358199996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13632
+  },
+  {
+    "t": 166.94850252900005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13626
+  },
+  {
+    "t": 167.99512799500008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 20
+      }
+    ],
+    "host_used_mib": 8173
+  },
+  {
+    "t": 169.05481111699987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8164
+  },
+  {
+    "t": 170.09822568100003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7593
+  },
+  {
+    "t": 171.1434782209999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7756
+  },
+  {
+    "t": 172.18802713900004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5012
+  },
+  {
+    "t": 173.2888562999999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2491
+  },
+  {
+    "t": 174.33534684899996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3159
+  },
+  {
+    "t": 175.38676172700002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3236
+  },
+  {
+    "t": 176.43105711599992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3058
+  },
+  {
+    "t": 177.47624629999996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3108
+  },
+  {
+    "t": 178.51965958699998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3816
+  },
+  {
+    "t": 179.56360569799995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3942
+  },
+  {
+    "t": 180.60738770299986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3728
+  },
+  {
+    "t": 181.65129151199994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3783
+  },
+  {
+    "t": 182.694134608,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3790
+  },
+  {
+    "t": 183.7379323739999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3829
+  },
+  {
+    "t": 184.78222748300004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3852
+  },
+  {
+    "t": 185.82901214499998,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1893,
+        "util_percent": 34
+      }
+    ],
+    "host_used_mib": 3941
+  },
+  {
+    "t": 186.87471673100003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4153
+  },
+  {
+    "t": 187.91817469500006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4233
+  },
+  {
+    "t": 188.9619229719999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4697
+  },
+  {
+    "t": 190.01073579400008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2313,
+        "util_percent": 11
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5253
+  },
+  {
+    "t": 191.0567153699999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 2
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6017
+  },
+  {
+    "t": 192.1000288759999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6551
+  },
+  {
+    "t": 193.14856602600003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7384
+  },
+  {
+    "t": 194.19675778400006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2515,
+        "util_percent": 90
+      }
+    ],
+    "host_used_mib": 7871
+  },
+  {
+    "t": 195.2404739829999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2517,
+        "util_percent": 96
+      }
+    ],
+    "host_used_mib": 8311
+  },
+  {
+    "t": 196.29076137399989,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 7
+      }
+    ],
+    "host_used_mib": 8927
+  },
+  {
+    "t": 197.33443782799986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 10474
+  },
+  {
+    "t": 198.38332250100007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2515,
+        "util_percent": 4
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 4
+      }
+    ],
+    "host_used_mib": 11541
+  },
+  {
+    "t": 199.42943113399997,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 2469,
+        "util_percent": 91
+      }
+    ],
+    "host_used_mib": 10684
+  },
+  {
+    "t": 200.48740607399986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 10676
+  },
+  {
+    "t": 201.53147619900005,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11677
+  },
+  {
+    "t": 202.58124912900007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12749
+  },
+  {
+    "t": 203.63077631099986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11397
+  },
+  {
+    "t": 204.67674960699992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5309,
+        "util_percent": 70
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 62
+      }
+    ],
+    "host_used_mib": 11457
+  },
+  {
+    "t": 205.721355637,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 38
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11415
+  },
+  {
+    "t": 206.76496256299993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 11411
+  },
+  {
+    "t": 207.8116403449999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11426
+  },
+  {
+    "t": 208.860832416,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 11926
+  },
+  {
+    "t": 209.91000740100003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 11
+      }
+    ],
+    "host_used_mib": 12833
+  },
+  {
+    "t": 210.95552940699986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 12821
+  },
+  {
+    "t": 211.99973118599996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 12785
+  },
+  {
+    "t": 213.0428046049999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 86
+      }
+    ],
+    "host_used_mib": 12731
+  },
+  {
+    "t": 214.086258863,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 13565
+  },
+  {
+    "t": 215.13204787099994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1075,
+        "util_percent": 42
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 77
+      }
+    ],
+    "host_used_mib": 14270
+  },
+  {
+    "t": 216.17975105799997,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 82
+      }
+    ],
+    "host_used_mib": 14262
+  },
+  {
+    "t": 217.22504274900007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 87
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 86
+      }
+    ],
+    "host_used_mib": 14270
+  },
+  {
+    "t": 218.300728855,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 87
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 81
+      }
+    ],
+    "host_used_mib": 14299
+  },
+  {
+    "t": 219.347459222,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 74
+      }
+    ],
+    "host_used_mib": 14342
+  },
+  {
+    "t": 220.39045639100004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 1
+      }
+    ],
+    "host_used_mib": 13664
+  },
+  {
+    "t": 221.44747616900008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13627
+  },
+  {
+    "t": 222.49053296900001,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13396
+  },
+  {
+    "t": 223.53488342600008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 72
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8180
+  },
+  {
+    "t": 224.58076722400006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 66
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8333
+  },
+  {
+    "t": 225.62586430800002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8291
+  },
+  {
+    "t": 226.66842356300003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7776
+  },
+  {
+    "t": 227.71434120999993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7782
+  },
+  {
+    "t": 228.75888495899994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 20
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2733
+  },
+  {
+    "t": 229.82014703000004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3097
+  },
+  {
+    "t": 230.870724634,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3495
+  },
+  {
+    "t": 231.91585801299993,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3406
+  },
+  {
+    "t": 232.96168567900008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3439
+  },
+  {
+    "t": 234.01058579300002,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 3843
+  },
+  {
+    "t": 235.054284694,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4314
+  },
+  {
+    "t": 236.10231800299994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 459,
+        "util_percent": 7
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4465
+  },
+  {
+    "t": 237.14609352699995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4456
+  },
+  {
+    "t": 238.1905648679999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4455
+  },
+  {
+    "t": 239.23579638499996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4428
+  },
+  {
+    "t": 240.280968518,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 671,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4421
+  },
+  {
+    "t": 241.32648633000008,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2153,
+        "util_percent": 34
+      }
+    ],
+    "host_used_mib": 4508
+  },
+  {
+    "t": 242.36909013600007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 7
+      }
+    ],
+    "host_used_mib": 4787
+  },
+  {
+    "t": 243.41481699399992,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 4924
+  },
+  {
+    "t": 244.457324256,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5381
+  },
+  {
+    "t": 245.5056707189999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 671,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 5851
+  },
+  {
+    "t": 246.5507198759999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2313,
+        "util_percent": 6
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6238
+  },
+  {
+    "t": 247.59837465300006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 1
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 6671
+  },
+  {
+    "t": 248.65688488199999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2441,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7071
+  },
+  {
+    "t": 249.7275607879999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2511,
+        "util_percent": 38
+      }
+    ],
+    "host_used_mib": 7592
+  },
+  {
+    "t": 250.77222464700003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2517,
+        "util_percent": 96
+      }
+    ],
+    "host_used_mib": 8028
+  },
+  {
+    "t": 251.823752366,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 9
+      }
+    ],
+    "host_used_mib": 8983
+  },
+  {
+    "t": 252.87192571700007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 9
+      }
+    ],
+    "host_used_mib": 10423
+  },
+  {
+    "t": 253.92087639700003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2441,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 2509,
+        "util_percent": 32
+      }
+    ],
+    "host_used_mib": 10963
+  },
+  {
+    "t": 255.00995609300003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2477,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 5309,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 10895
+  },
+  {
+    "t": 256.05515546499987,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 80
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11039
+  },
+  {
+    "t": 257.10737429999995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2517,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 11062
+  },
+  {
+    "t": 258.15453402799994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 8
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 63
+      }
+    ],
+    "host_used_mib": 11795
+  },
+  {
+    "t": 259.19863572500003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2509,
+        "util_percent": 9
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12926
+  },
+  {
+    "t": 260.248456132,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 25
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 12772
+  },
+  {
+    "t": 261.29567866599996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5309,
+        "util_percent": 100
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12732
+  },
+  {
+    "t": 262.34171276300003,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 100
+      }
+    ],
+    "host_used_mib": 12648
+  },
+  {
+    "t": 263.39421717100004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 5649,
+        "util_percent": 99
+      }
+    ],
+    "host_used_mib": 12603
+  },
+  {
+    "t": 264.44449994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 52
+      },
+      {
+        "gpu": 1,
+        "mib": 2113,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 12709
+  },
+  {
+    "t": 265.494972447,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 427,
+        "util_percent": 10
+      }
+    ],
+    "host_used_mib": 13500
+  },
+  {
+    "t": 266.559737066,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 46
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 79
+      }
+    ],
+    "host_used_mib": 13434
+  },
+  {
+    "t": 267.6064612969999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 98
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 13429
+  },
+  {
+    "t": 268.66278699400004,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 64
+      }
+    ],
+    "host_used_mib": 13399
+  },
+  {
+    "t": 269.71930525900007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 5649,
+        "util_percent": 99
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 13367
+  },
+  {
+    "t": 270.76390378999986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 3909,
+        "util_percent": 24
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 13283
+  },
+  {
+    "t": 271.81289971,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 2113,
+        "util_percent": 8
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14239
+  },
+  {
+    "t": 272.86278609099986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1203,
+        "util_percent": 68
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 83
+      }
+    ],
+    "host_used_mib": 14375
+  },
+  {
+    "t": 273.90737054400006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 84
+      }
+    ],
+    "host_used_mib": 14390
+  },
+  {
+    "t": 274.956733062,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 84
+      },
+      {
+        "gpu": 1,
+        "mib": 1205,
+        "util_percent": 85
+      }
+    ],
+    "host_used_mib": 14388
+  },
+  {
+    "t": 276.00035531799995,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13678
+  },
+  {
+    "t": 277.04363151999996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 85
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13607
+  },
+  {
+    "t": 278.08954499599986,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 1077,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 13576
+  },
+  {
+    "t": 279.13978626900007,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 8
+      }
+    ],
+    "host_used_mib": 8143
+  },
+  {
+    "t": 280.198856323,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 82
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8219
+  },
+  {
+    "t": 281.24591230400006,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8555
+  },
+  {
+    "t": 282.28696687699994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 86
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8346
+  },
+  {
+    "t": 283.33148974899996,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1205,
+        "util_percent": 83
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 8348
+  },
+  {
+    "t": 284.3693290859999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7644
+  },
+  {
+    "t": 285.40908582,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 1077,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 7610
+  },
+  {
+    "t": 286.45576351499994,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 20
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2110
+  },
+  {
+    "t": 287.5098019489999,
+    "gpu": [
+      {
+        "gpu": 0,
+        "mib": 155,
+        "util_percent": 0
+      },
+      {
+        "gpu": 1,
+        "mib": 155,
+        "util_percent": 0
+      }
+    ],
+    "host_used_mib": 2135
+  }
+]

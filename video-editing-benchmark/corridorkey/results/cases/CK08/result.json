@@ -1,0 +1,51 @@
+{
+  "id": "CK08",
+  "scenario": "foreground edges with simulated green spill",
+  "gpu": 1,
+  "input_sha256": "be68cb4c3cc51be98a7f025dfe8f9191162f704fce6ac9e3a10b712150975f97",
+  "seconds": 54.06944677399997,
+  "fps": 0.8877472003852914,
+  "returncode": 0,
+  "status": "complete",
+  "model_config": "publisher BF16/autocast; flash SDP disabled; low_vram; foundation_chunk4; query_chunk2048; hann_chunk16 stride8; swin_window_batch2; 48 native frames",
+  "metrics": {
+    "alpha_mae": 0.0058202422223985195,
+    "alpha_mse": 0.0017290725372731686,
+    "fractional_alpha_mae": 0.20824354887008667,
+    "background_false_opacity_mean": 7.061954966047779e-05,
+    "foreground_missing_opacity_mean": 0.000765039527323097,
+    "threshold_iou_0_5": 0.9531113211893961,
+    "temporal_delta_mae": 0.0047958423383533955,
+    "display_encoded_foreground_alpha_weighted_mae": 0.03432762995362282
+  },
+  "frame_spec": [
+    512,
+    288,
+    48,
+    "24/1"
+  ],
+  "peak_gpu_mib": 5649,
+  "max_gpu_util_percent": 100,
+  "files": [
+    {
+      "name": "CK08_alpha.mp4",
+      "bytes": 43666,
+      "sha256": "e489ebecbc949178989ae2c280ba83591c5f3b09aa43be0d6f372da40a5c35c6"
+    },
+    {
+      "name": "CK08_fg.mp4",
+      "bytes": 67861,
+      "sha256": "84937b21ca6d8881b74f9f1089db8f76c300552907a5c5260a289bd31a25d4c3"
+    },
+    {
+      "name": "CK08_settings.txt",
+      "bytes": 663,
+      "sha256": "ea6efa03bc834716b316addab12552639fd762677fac4c784a9cabde56c19139"
+    },
+    {
+      "name": "model.log",
+      "bytes": 1021,
+      "sha256": "fda3dedbe415ec6e7d734c1fd483e797274ada6c4e7a23a3c04d8a225fc3f115"
+    }
+  ]
+}

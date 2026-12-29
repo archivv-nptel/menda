@@ -1,0 +1,315 @@
+[
+  {
+    "path": "weights/corridorkey_v2.safetensors",
+    "bytes": 2661698720,
+    "sha256": "c43596de98cc8866d577c8a9f9ea239acdf3f7a130ff24e25db4375a50590436",
+    "official_lfs_sha256": "c43596de98cc8866d577c8a9f9ea239acdf3f7a130ff24e25db4375a50590436",
+    "official_git_blob": null,
+    "repo": "nikopueringer/CorridorKey2.0",
+    "revision": "cf44a8db3f024bb49fd59daa408848ccf05f7477"
+  },
+  {
+    "path": "weights/foundation_stats.safetensors",
+    "bytes": 18864,
+    "sha256": "924783ceddd293fd470126332ce328166faea6c4c8d2f36402d5b95187166af3",
+    "official_lfs_sha256": "924783ceddd293fd470126332ce328166faea6c4c8d2f36402d5b95187166af3",
+    "official_git_blob": null,
+    "repo": "nikopueringer/CorridorKey2.0",
+    "revision": "cf44a8db3f024bb49fd59daa408848ccf05f7477"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/.gitattributes",
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/README.md",
+    "bytes": 14000,
+    "sha256": "af7881b8207e7060b8df5b8df4df4e87e628faffc188b494836bbec086233b33",
+    "official_lfs_sha256": null,
+    "official_git_blob": "50d8db78effa543819dc32ae2eb0b72b8757e5b5",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_attn.py",
+    "bytes": 1796,
+    "sha256": "baa112b58158d75077e9bba8baba51b2c75f6a6deed2d8046aa5e5f2d5cb669a",
+    "official_lfs_sha256": null,
+    "official_git_blob": "8f5cd7e3fc96a7a497c304a9af2747da285e7049",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_base.py",
+    "bytes": 1693,
+    "sha256": "f9d285cc76e70f977f9c78e748f610765f0bd068a13f86d804c07c765cece577",
+    "official_lfs_sha256": null,
+    "official_git_blob": "b8bdeb867f292f32078b1fa7d0054828357a8b6a",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_generic.py",
+    "bytes": 3747,
+    "sha256": "3d1b5a015ff3754a9eb64cd56b4d04cae01e537a1ffa606adaf904c55fff07a1",
+    "official_lfs_sha256": null,
+    "official_git_blob": "67b220b9499ead894a7486df0172d2d0c8d8b086",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_mlp.py",
+    "bytes": 4025,
+    "sha256": "e75a9ed1f7f58c749dec5a510d699f36f32fdb7f3b61cd8a7e3ccd5afd2c9b77",
+    "official_lfs_sha256": null,
+    "official_git_blob": "8343bd55ed548eba018f0632d9a79c002e771686",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_module_factory.py",
+    "bytes": 3278,
+    "sha256": "2beac17dc5824c7d9f925dc782cdd4b49bd15cf206bf1cbaa9108a8966e33316",
+    "official_lfs_sha256": null,
+    "official_git_blob": "f7df3bedd782348014f177df4a17da9dee94fa21",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/adaptor_registry.py",
+    "bytes": 1371,
+    "sha256": "16963e07de300e5f3cbd5e343aed111d04e4e55a50e07f50ccc2ab930883ea1e",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a1dea8e898fe3b49fac1b647e20b6d818cb82bd1",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/cls_token.py",
+    "bytes": 1787,
+    "sha256": "64ee35f128380c3bb9bc1a913e98ac328220be88964f2092686c637ef866fc79",
+    "official_lfs_sha256": null,
+    "official_git_blob": "b41351238f557303456575916d7d520cc789b487",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/common.py",
+    "bytes": 7160,
+    "sha256": "6cc79e1f7b61f4917602d2efc9e0a833fa74d60563f6aac74e4625de23723bab",
+    "official_lfs_sha256": null,
+    "official_git_blob": "d1df62c1e68bc33d31967c9c3b15423e0d23017e",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/config.json",
+    "bytes": 7571,
+    "sha256": "6e49e911ff6e980125c208b10ed4b51bb4a92061862cbb8947473f1b33f88fd4",
+    "official_lfs_sha256": null,
+    "official_git_blob": "f9f5dc124f4e5f06c22f7185670035ddc094a026",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/dinov2_arch.py",
+    "bytes": 35529,
+    "sha256": "5433d08522c28f46a69e710da1a86fc1d76fc03562dbb9b2b49baf5db21195d3",
+    "official_lfs_sha256": null,
+    "official_git_blob": "1ba9e8ba645194b4b9c742b2e80e712e3af8d67a",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/dual_hybrid_vit.py",
+    "bytes": 7179,
+    "sha256": "86853ae2ed28c902529cd9b78201350e7dba1cf54ea9e57578241ecc0d88d867",
+    "official_lfs_sha256": null,
+    "official_git_blob": "da30449d526001e7c918ad02cf55ff810aab5270",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/enable_cpe_support.py",
+    "bytes": 6557,
+    "sha256": "3c1e3df656960f5c83b38ba5f632fc5b335edf1d6de67731396a865aaa5ce1ed",
+    "official_lfs_sha256": null,
+    "official_git_blob": "b81378307edea10f616fa70a4be925b65e3d9a27",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/enable_damp.py",
+    "bytes": 1290,
+    "sha256": "7e2a0b6f8934ac6e4a4768e5ca84cb4ff09ba3726a470f1cf046bd5169b2e334",
+    "official_lfs_sha256": null,
+    "official_git_blob": "9f139f8848dab1d487fbb8b8953e036335e11efe",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/enable_spectral_reparam.py",
+    "bytes": 11004,
+    "sha256": "b8e703400604ee5f9cdfac0de9b857b7f5126aad8bba03604b04f52f7641d6cb",
+    "official_lfs_sha256": null,
+    "official_git_blob": "dc2d6d10f8809e32b630e5660fd9f1ad35497119",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/eradio_model.py",
+    "bytes": 58289,
+    "sha256": "bf76c60b991813eef45c76246cd7dcee3fefbf39bde3d2b6ac8576067012d05f",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a8733a97030f49257650a9592e6ee082610c9753",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/extra_models.py",
+    "bytes": 5763,
+    "sha256": "a938b96715266d2f65325e56d0d8e42465d23e944e905d2820023472785c55a9",
+    "official_lfs_sha256": null,
+    "official_git_blob": "1a80626ef1ba28caf6581c7404ea0ba464b6cf47",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/extra_timm_models.py",
+    "bytes": 9892,
+    "sha256": "d7364d5abf5b617782366948f0e593d7a2df275b076094afa1ebc5276a9f7102",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a578c9c3ef17632ad7ba861887157353b70f3a00",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/feature_normalizer.py",
+    "bytes": 4399,
+    "sha256": "a74401f5220c2e5960d39addce9ba40f481efca9ab44bb9d96535ed23e1ef62b",
+    "official_lfs_sha256": null,
+    "official_git_blob": "7d4cd2706328bdea36bc9857102545102ef136d7",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/forward_intermediates.py",
+    "bytes": 5604,
+    "sha256": "eb5a562d11edc655876eeb95bc1c3b4c7484b963dae41a3f76f7acd2a6906b9e",
+    "official_lfs_sha256": null,
+    "official_git_blob": "364137c8c991ad1eacabfd478d8550d335e2640e",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/hf_model.py",
+    "bytes": 7935,
+    "sha256": "d28c0a0238ca8854a9af5a9f003761332bfc9182601b3b7466d9242be91ee96f",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a5bc580d2918249c16199c48aa0bfda45b24b7f8",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/input_conditioner.py",
+    "bytes": 1492,
+    "sha256": "72062d3b71877e1469e069cf090e5f35d6ad7abaeb451e56502f7f32dc6c1075",
+    "official_lfs_sha256": null,
+    "official_git_blob": "63ad07a0c95ee1f45e0a977f59de5252d16e68ef",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/model.safetensors",
+    "bytes": 1724986512,
+    "sha256": "23e0c117de49d4ce909150fe6658d470829e6639647c7a5b035ce82e0d5b763c",
+    "official_lfs_sha256": "23e0c117de49d4ce909150fe6658d470829e6639647c7a5b035ce82e0d5b763c",
+    "official_git_blob": null,
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/open_clip_adaptor.py",
+    "bytes": 1623,
+    "sha256": "c2eb9166de48f5eb5f90f8a750e8ebe67da93698e794dc0bbdab5f013bab8e66",
+    "official_lfs_sha256": null,
+    "official_git_blob": "c96766a179a8a8120e18384aa1d09a77af72f399",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/preprocessor_config.json",
+    "bytes": 331,
+    "sha256": "6ca88d165592015b02a183d26a20fc96748e837d1cb21bde5f611141aca593cf",
+    "official_lfs_sha256": null,
+    "official_git_blob": "005782cf4a3da74a8e0503e1bd7305525dc520f8",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/radio_model.py",
+    "bytes": 14018,
+    "sha256": "2be659f5cd5b9db9c49db70387b65253c74bc16b3eb86e976f0f693271d4b183",
+    "official_lfs_sha256": null,
+    "official_git_blob": "4acf510d5341b7b3835a96480d5df2398469ef69",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/siglip2_adaptor.py",
+    "bytes": 3307,
+    "sha256": "1f40f7d77beefd69ad86aac61b12c82ed915b4012e6bea1628fc8abe80782851",
+    "official_lfs_sha256": null,
+    "official_git_blob": "a9bca7b1612d896f0652cb6e3b67709add42aca9",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/utils.py",
+    "bytes": 1109,
+    "sha256": "3b83163ce2650ef04973538dd79716ab015d24344ea25d52cfb0c37b093ba4ba",
+    "official_lfs_sha256": null,
+    "official_git_blob": "5026c70fa30fc97b13706278dc49311155d816fa",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/vit_patch_generator.py",
+    "bytes": 11475,
+    "sha256": "092e9a0b8eca4fee162484ef3ef77b399f686e5e0ffc7be85fb2d69bc2f9ebd9",
+    "official_lfs_sha256": null,
+    "official_git_blob": "704b82851a4d70c130c42e84a2a9869b4caa08f1",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/cradio/C-RADIOv4-SO400M/vitdet.py",
+    "bytes": 6318,
+    "sha256": "5b83b4c7b90b797d854a6da2fd4093ce9210a52533d3f7ba6bf505793b6c68c3",
+    "official_lfs_sha256": null,
+    "official_git_blob": "bfd1b413fbc38ae6c49d7feab806803de566f7a9",
+    "repo": "nvidia/C-RADIOv4-SO400M",
+    "revision": "c0457f5dc26ca145f954cd4fc5bb6114e5705ad8"
+  },
+  {
+    "path": "vfms/moge/model.pt",
+    "bytes": 419110160,
+    "sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "official_lfs_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "official_git_blob": null,
+    "repo": "Ruicheng/moge-2-vitb-normal",
+    "revision": "ca5f0e07ff01d3e5a364c1d954ed12ee1814b368"
+  },
+  {
+    "path": "vfms/rvm/pretrain_rvm_small16_256_204031069.npz",
+    "bytes": 270086372,
+    "sha256": "8821ba9f5d983b9a3746bb5fe86b9c2ea834fe9985ab7b02438b917438bf2ede",
+    "official_lfs_sha256": null,
+    "official_git_blob": null
+  }
+]

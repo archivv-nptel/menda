@@ -1,0 +1,26 @@
+CorridorKey v2 Inference Settings Log
+====================================
+Input: /kaggle/input/datasets/rejoankawakaze/corridorkey-10-verified-synthetic-fixtures/CK02/input.mkv
+Output Directory: /kaggle/working/corridorkey-full-results/CK02
+Resolution: 512x288
+FPS: 24.0
+Outputs: alpha, fg
+Output Format: video
+Hint First Frame: None
+Hint Video: None
+Hint Quality (Trust): 0.95
+Carry Hint: True
+Carry Hint Quality: 0.95
+Despill Strength: 0.5
+Cutout Linear: False
+Frame Dir Linear: False
+Hann Chunk: 16
+Hann Stride: 8
+Low VRAM: True
+Model Scale: 1.0
+Num Frames: -1
+Start Mode: begin
+Seed: 0
+Linear Brightness: 1.0
+Linear Contrast: 1.0
+Linear Contrast Pivot: 0.18
