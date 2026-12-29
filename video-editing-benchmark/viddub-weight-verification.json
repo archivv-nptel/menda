@@ -1,0 +1,353 @@
+[
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/.gitattributes",
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "publisher_lfs_sha256": null,
+    "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/LICENSE",
+    "bytes": 5491,
+    "sha256": "f0ca31bad05a3fe17c0aa5695d8800214ffc53dfd33ea771ce33cf066d424e97",
+    "publisher_lfs_sha256": null,
+    "git_blob": "df3ad92e6fb59100811e02b9dbca3acca8836ce2"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/README.md",
+    "bytes": 7766,
+    "sha256": "f202dcbe70f32fd31ba66fa430563d140501de788f429c2b00e48181bc6b4337",
+    "publisher_lfs_sha256": null,
+    "git_blob": "3c868cef13d1723adb736a097dd4719a5e8c64c7"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/audio_adapter/model.safetensors",
+    "bytes": 1147967620,
+    "sha256": "f286dce4e75525b3e10800182693a337e490cb254aff4f6a56948490f74080d5",
+    "publisher_lfs_sha256": "f286dce4e75525b3e10800182693a337e490cb254aff4f6a56948490f74080d5",
+    "git_blob": null
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/checksums.json",
+    "bytes": 1751,
+    "sha256": "5ef0dbf4d93c75ed132f6d3261de8e1b6c3535cd6acf7eaa570ab10b674b2a47",
+    "publisher_lfs_sha256": null,
+    "git_blob": "87a14ccd4128899c0a415cbeba17cab31166eb8f"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/config.json",
+    "bytes": 1050,
+    "sha256": "9ee6a2a4e136314ef6f57494b3ed866beb42ce117a71e15793eed550328444ba",
+    "publisher_lfs_sha256": null,
+    "git_blob": "6b8cedfd3b718da7f89ae0096e4e36ef18c13a2a"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/dit/diffusion_pytorch_model.safetensors",
+    "bytes": 2838077384,
+    "sha256": "633f1352543fecec25fb5125eb3aabc5dc8d3eaa6c9cf678a1599650203e77be",
+    "publisher_lfs_sha256": "633f1352543fecec25fb5125eb3aabc5dc8d3eaa6c9cf678a1599650203e77be",
+    "git_blob": null
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/model_index.json",
+    "bytes": 225,
+    "sha256": "aade6344e5f50bf1aaf428e016d9b2b0a717bc277575b4eb529dc935783c1b77",
+    "publisher_lfs_sha256": null,
+    "git_blob": "9b969792b8cbc02143adb99ba64bfb83523b1ffa"
+  },
+  {
+    "repo": "AIPeanutman/VidDub",
+    "revision": "1d0209596ba8babc185246b5067126ff687316f0",
+    "path": "VidDub/vace/diffusion_pytorch_model.safetensors",
+    "bytes": 1469996840,
+    "sha256": "ea50597841f963c364a54dd19405560c453a82ec7ce91c993eac7a620a593716",
+    "publisher_lfs_sha256": "ea50597841f963c364a54dd19405560c453a82ec7ce91c993eac7a620a593716",
+    "git_blob": null
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/Wan2.1_VAE.pth",
+    "bytes": 507609880,
+    "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+    "publisher_lfs_sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+    "git_blob": null
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/config.json",
+    "bytes": 349,
+    "sha256": "e19df24acf3f440e0aea37d299f22b96f88d164f3349ae696daecd960a35ab1e",
+    "publisher_lfs_sha256": null,
+    "git_blob": "75c3b83dcd4d66a530e6f6049069f41b6c5c3f5a"
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/diffusion_pytorch_model.safetensors",
+    "bytes": 7146067848,
+    "sha256": "c46a6f5f7d32c453c3983bbc59761ea41cd02ad584fb55d1a7ee2b76145847a2",
+    "publisher_lfs_sha256": "c46a6f5f7d32c453c3983bbc59761ea41cd02ad584fb55d1a7ee2b76145847a2",
+    "git_blob": null
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/google/umt5-xxl/special_tokens_map.json",
+    "bytes": 6623,
+    "sha256": "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d",
+    "publisher_lfs_sha256": null,
+    "git_blob": "14855e7052ffbb595057dfd791d293c1c940db2c"
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/google/umt5-xxl/spiece.model",
+    "bytes": 4548313,
+    "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+    "publisher_lfs_sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+    "git_blob": null
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/google/umt5-xxl/tokenizer.json",
+    "bytes": 16837417,
+    "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+    "publisher_lfs_sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+    "git_blob": null
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/google/umt5-xxl/tokenizer_config.json",
+    "bytes": 61728,
+    "sha256": "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05",
+    "publisher_lfs_sha256": null,
+    "git_blob": "4e1cc1cd85599ce0b47fd0a746af188fe4043ff2"
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-VACE-1.3B",
+    "revision": "574e6a744642ce3bee319afc31496b88bde8aac4",
+    "path": "Wan2.1-VACE-1.3B/models_t5_umt5-xxl-enc-bf16.pth",
+    "bytes": 11361920418,
+    "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+    "publisher_lfs_sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+    "git_blob": null
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/.gitattributes",
+    "bytes": 1438,
+    "sha256": "20cb01c2bd9b0ae0863422f9da41b20f10f93e009e657f411a41402f51ccf391",
+    "publisher_lfs_sha256": null,
+    "git_blob": "3476589a58942b0e9ef94ae0efb29355707f95bb"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/README.md",
+    "bytes": 20153,
+    "sha256": "967fa44eefe5d3436e040b0f171fc54da67aad96923bae10af37dac9be5bb6b0",
+    "publisher_lfs_sha256": null,
+    "git_blob": "0277360c2131c5d741658f7fe5d26c1377bcfb9a"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/added_tokens.json",
+    "bytes": 34604,
+    "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1",
+    "publisher_lfs_sha256": null,
+    "git_blob": "e3d256c988462aa153dcabe2aa38b8e9b436c06f"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/config.json",
+    "bytes": 1967,
+    "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4",
+    "publisher_lfs_sha256": null,
+    "git_blob": "113bb3efe3a7396f2ea629eef12637bd8085238d"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/generation_config.json",
+    "bytes": 3868,
+    "sha256": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53",
+    "publisher_lfs_sha256": null,
+    "git_blob": "d3823179a367fa912e3b911b3d2e71ab2a028290"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/merges.txt",
+    "bytes": 493869,
+    "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+    "publisher_lfs_sha256": null,
+    "git_blob": "6038932a2a1f09a66991b1c2adae0d14066fa29e"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/model.safetensors",
+    "bytes": 966995080,
+    "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+    "publisher_lfs_sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+    "git_blob": null
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/normalizer.json",
+    "bytes": 52666,
+    "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+    "publisher_lfs_sha256": null,
+    "git_blob": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/preprocessor_config.json",
+    "bytes": 184990,
+    "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666",
+    "publisher_lfs_sha256": null,
+    "git_blob": "c2048dfa9fd94a052e62e908d2c4dfb18534b4d2"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/special_tokens_map.json",
+    "bytes": 2194,
+    "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691",
+    "publisher_lfs_sha256": null,
+    "git_blob": "bf69932dca4b3719b59fdd8f6cc1978109509f6c"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/tokenizer.json",
+    "bytes": 2480466,
+    "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566",
+    "publisher_lfs_sha256": null,
+    "git_blob": "1e95340ff836fad1b5932e800fb7b8c5e6d78a74"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/tokenizer_config.json",
+    "bytes": 282683,
+    "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce",
+    "publisher_lfs_sha256": null,
+    "git_blob": "d13b786c04765fb1a06492b53587752cd67665ea"
+  },
+  {
+    "repo": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "path": "whisper-small/vocab.json",
+    "bytes": 835550,
+    "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9",
+    "publisher_lfs_sha256": null,
+    "git_blob": "d7016e21da8776c8a9d577d0f559600f09a240eb"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/.gitattributes",
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "publisher_lfs_sha256": null,
+    "git_blob": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/LICENSE",
+    "bytes": 5491,
+    "sha256": "f0ca31bad05a3fe17c0aa5695d8800214ffc53dfd33ea771ce33cf066d424e97",
+    "publisher_lfs_sha256": null,
+    "git_blob": "df3ad92e6fb59100811e02b9dbca3acca8836ce2"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/README.md",
+    "bytes": 7906,
+    "sha256": "da29e44463094ee1a734867903b150abf0fec3111774f556c771d6a44ff867a4",
+    "publisher_lfs_sha256": null,
+    "git_blob": "17e390ceac3aec5dc0af3b8c0dd9f94f1f839912"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/audio_adapter/model.safetensors",
+    "bytes": 1147967620,
+    "sha256": "8a5cf90594f5eb58016122d7ac3aa14a686c4711c5e0db45b4446013dd56d150",
+    "publisher_lfs_sha256": "8a5cf90594f5eb58016122d7ac3aa14a686c4711c5e0db45b4446013dd56d150",
+    "git_blob": null
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/checksums.json",
+    "bytes": 1709,
+    "sha256": "9f60c7fd6eee33c8eab16cd5ea912f90cad8f32092d91a1f40bd4bcada290401",
+    "publisher_lfs_sha256": null,
+    "git_blob": "5896d340acb4a33cd09256cbc0c34756162ee861"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/config.json",
+    "bytes": 994,
+    "sha256": "be6fce5ef7b11edceeeab5c34854c163f99e5e69c3b1d80947bf94fee55e4f0d",
+    "publisher_lfs_sha256": null,
+    "git_blob": "45889f32d8401140f7dab6a92dd3b908127082c3"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/dit/diffusion_pytorch_model.safetensors",
+    "bytes": 2838077384,
+    "sha256": "af05aab822b19f185a1e42067bc2de47bd44ec7c7d1bad2dbfdaaa2818f5fa39",
+    "publisher_lfs_sha256": "af05aab822b19f185a1e42067bc2de47bd44ec7c7d1bad2dbfdaaa2818f5fa39",
+    "git_blob": null
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/model_index.json",
+    "bytes": 225,
+    "sha256": "aade6344e5f50bf1aaf428e016d9b2b0a717bc277575b4eb529dc935783c1b77",
+    "publisher_lfs_sha256": null,
+    "git_blob": "9b969792b8cbc02143adb99ba64bfb83523b1ffa"
+  },
+  {
+    "repo": "AIPeanutman/VidDub-SFT",
+    "revision": "229dfa8b4ce36cf70d66d5c05ac4bd9a5aa149b6",
+    "path": "VidDub-SFT/vace/diffusion_pytorch_model.safetensors",
+    "bytes": 1469996840,
+    "sha256": "4ae77b9ad216dc7e2d66eeabc99a4601d7303f785a0d77ab5fcc96881e2331c3",
+    "publisher_lfs_sha256": "4ae77b9ad216dc7e2d66eeabc99a4601d7303f785a0d77ab5fcc96881e2331c3",
+    "git_blob": null
+  }
+]
