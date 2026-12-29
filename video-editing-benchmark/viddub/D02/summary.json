@@ -1,0 +1,17 @@
+{
+  "completed": 2,
+  "rows": [
+    {
+      "case": "D01",
+      "exit": 0,
+      "seconds": 720.3686008899999,
+      "sha256": "ba6be09bc3acdd4c7fbf110f17201f8d0571820634519f95b69368e38309d74a"
+    },
+    {
+      "case": "D02",
+      "exit": 0,
+      "seconds": 692.55340264,
+      "sha256": "05acde83dbed5220dc0f3aabd8e7c81b24741e28f548ac72f671b918805cce7e"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Video editing benchmark — verified status (28 December 2026)
 
-Ten cases per requested variant; nine variants, 90 target cases. **31/90 completed** through actual inference. 40 cases across four models are blocked on permitted exact weights/hardware, and 19 paired VidDub cases remain, with one student case complete on dual T4. Results are not fabricated or equated across unrelated tasks.
+Ten cases per requested variant; nine variants, 90 target cases. **32/90 completed** through actual inference. 40 cases across four models are blocked on permitted exact weights/hardware, and 18 paired VidDub cases remain, with two student cases complete on dual T4. Results are not fabricated or equated across unrelated tasks.
 
 | Model / variant | Requested task | Actual tests | Status | Result / next requirement |
 |---|---|---:|---|---|
@@ -11,7 +11,7 @@ Ten cases per requested variant; nine variants, 90 target cases. **31/90 complet
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
 | Kiwi-Edit 5B | Reference-guided video editing | 0/10 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
-| VidDub 2-step | Audio-driven mouth edit | 1/10 | In progress | Real D01 BF16 output verified; 637.94 s inference. Remaining 9 running. |
+| VidDub 2-step | Audio-driven mouth edit | 2/10 | In progress | D01 and D02 exact BF16 outputs verified; 637.94 / 692.55 s inference. Eight student cases remain. |
 | VidDub-SFT 48-step | Audio-driven mouth edit | 0/10 | Weights verified; pending student batch | Same inputs; teacher override 48 steps and audio CFG 2.0. |
 
 ## Source and access findings
@@ -26,7 +26,7 @@ Historically the owner prohibited Hugging Face. On 29 December they explicitly a
 - [VidDub](https://github.com/LAW1223/VidDub), code pinned `175ec80a7b02292c0d374f2c9cdc4374cc1efea8`: ModelScope.cn file listings 200 for `AIPeanutman/VidDub` and `AIPeanutman/VidDub-SFT`; .ai 404. The namespace is explicitly identified as an unclaimed community mirror on ModelScope, not publisher-operated. README, license, config and checksum JSONs downloaded from ModelScope.cn and exact bytes/SHA checked against its metadata. Component SHA values listed by the mirror match the release checksum files in the same archive; not independently verified against a separate publisher source. This was the historical ModelScope status, superseded by the authorized official publisher downloads and D01 inference below.
   - Student: full-context DMD, 2 steps, 2,440,958,285 trained parameters; external VAE/T5/Whisper excluded. Teacher: SFT default 30, target override 48 and audio CFG 2.0. Both require matching 5.456 GB trained components plus Wan VAE and UMT5 encoder/tokenizer and Whisper-small. `Wan-AI/Wan2.1-VACE-1.3B` and `openai-mirror/whisper-small` ModelScope.cn file lists 200. Publisher uses hard-coded BF16 and documents 16–20 GB+ CUDA VRAM. Current local CPU has no GPU; Kaggle T4 per-card memory/native BF16 are constraints, and CorridorKey completed before VidDub starts. No hosted functionality permitted by VidDub's individual/research license; only isolated research evaluation intended.
 
-## Agreed paired VidDub scenarios (D01 student verified; others pending)
+## Agreed paired VidDub scenarios (D01 and D02 student verified; others pending)
 
 Fixed 81 frames, 24 fps, 512×512 synthetic fictional adult portraits, 3.375 seconds of speech/negative control. English original flite speech and prior generated multilingual speech inputs (Hindi Phonon, Bengali/Spanish/French MMS). Exact prompts, source hashes, transforms and audio resampling stored in prepared evidence archive. No real likeness, copyrighted music or unauthorized audio.
 
@@ -51,13 +51,18 @@ No head-to-head winner determined when models solve different problems. These me
 
 The owner authorized public token-free official CorridorKey and VidDub model downloads. CorridorKey official 35 files (5,076,141,689 bytes) verified against publisher metadata or checksums in 62.78 s; exact code revision `485f5e9ab759ead6138cc990776184b59d6ea971`, publisher model revision `cf44a8db3f024bb49fd59daa408848ccf05f7477`. Actual Kaggle interactive T4×2 hardware: 15,360 MiB each, capability 7.5, BF16 operator emulation verified (not native BF16). Real 16-frame CK01 smoke passed in 52.51 s, peak 8,009 MiB, alpha IoU 0.998343; initial full-48 cases failed 18 GiB attention allocation. Corrected model-native overlapping 16/8-frame Hann windows and smaller Swin window batches yielded actual full-case completion logs for CK01 and CK06; the other eight subsequently finished. Final ten original cases and their outputs have now been verified and archived. [Interactive notebook](https://www.kaggle.com/code/rejoankawakaze/corridorkey-dual-t4-interactive/edit).
 
-VidDub and teacher official model manifests and six trained-component SHA-256 values now independently match publisher release receipts: [pinned official source manifests](viddub-official-source-manifests.json). Together with the exact Wan and Whisper requirements, approximately 30.92 GB of nonduplicate files are needed. All 39 official weights/resources are downloaded and checksum-verified, and one exact two-step BF16 case completed.
+VidDub and teacher official model manifests and six trained-component SHA-256 values now independently match publisher release receipts: [pinned official source manifests](viddub-official-source-manifests.json). Together with the exact Wan and Whisper requirements, approximately 30.92 GB of nonduplicate files are needed. All 39 official weights/resources are downloaded and checksum-verified, and two exact two-step BF16 cases completed.
 
 ## Final CorridorKey result — 29 December 23:13 IST
 
-[Full case report and all source/original alpha and foreground output links](corridorkey/README.md): 10/10 full cases, 480 processed source frames, 960 decoded output frames (two streams), 288.538s dual-GPU wall, mean threshold IoU 97.80%, 5,649 MiB peak each. Original result archive SHA-256 `5fa3d2411feac9167c5167d3997c88fae2fe04af498e52f2908a66b5fbf430f1`. All source clips and exact ground truths under [fixtures](corridorkey-fixtures/README.md). These are controlled synthetic fixtures, not natural 4K footage. **31/90 model cases completed, 59 remaining.**
+[Full case report and all source/original alpha and foreground output links](corridorkey/README.md): 10/10 full cases, 480 processed source frames, 960 decoded output frames (two streams), 288.538s dual-GPU wall, mean threshold IoU 97.80%, 5,649 MiB peak each. Original result archive SHA-256 `5fa3d2411feac9167c5167d3997c88fae2fe04af498e52f2908a66b5fbf430f1`. All source clips and exact ground truths under [fixtures](corridorkey-fixtures/README.md). These are controlled synthetic fixtures, not natural 4K footage. **Current status: 32/90 model cases completed, 58 remaining.**
 
 
 ### VidDub student D01 actual result (30 December, 00:09 IST)
 
-[Original D01 source, audio, output, contact sheet and execution receipts](viddub/D01/README.md). Exact 2-step BF16 CFG1, seed0; 512×512, 81 frames, 24fps, 637.942s inference, 720.369s total, T4 peaks 9,605/11,295 MiB. First VAE OOM repaired with actual VAE offload to GPU1 while generator remains GPU0. No formal lip-sync score. 1/10 student complete, 9 student and 10 teacher pending; 31/90 actual editing cases, 59 remaining (40 other cases blocked). All 39 exact official downloads verified. Remaining student batch started.
+[Original D01 source, audio, output, contact sheet and execution receipts](viddub/D01/README.md). Exact 2-step BF16 CFG1, seed0; 512×512, 81 frames, 24fps, 637.942s inference, 720.369s total, T4 peaks 9,605/11,295 MiB. First VAE OOM repaired with actual VAE offload to GPU1 while generator remains GPU0. No formal lip-sync score. At that D01 checkpoint: 1/10 student complete, 9 student and 10 teacher pending; 31/90 actual editing cases, 59 remaining (40 other cases blocked). All 39 exact official downloads verified. Remaining student batch started.
+
+
+### VidDub student D02 actual result (30 December, 01:30 IST)
+
+[Original D02 source, target audio, output, contact sheet and exact telemetry](viddub/D02/README.md). Same native 2-step BF16 CFG1, seed0, 81 frames at 512×512/24 fps. Verified case inference 692.553s plus separately recorded load 76.334s; GPU0/1 peaks 9,605/8,507 MiB, both reached 100%. Original output SHA `05acde83dbed5220dc0f3aabd8e7c81b24741e28f548ac72f671b918805cce7e`; all 81 frames differed, RGB MAE 2.1321/255; no formal lip-sync score. The prior session ended; all model files were restored, D01 was read from GitHub (no regeneration), and D02 completed independently. **2/10 student, 0/10 teacher; 32/90 actual video editing cases, 58 remaining (40 blocked + 18 VidDub).** Subsequent cases run one at a time and are archived before continuing.
