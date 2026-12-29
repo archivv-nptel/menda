@@ -1,0 +1,40 @@
+{
+  "scope": "source availability preflight; no inference",
+  "seconds": 8.21269272500001,
+  "results": [
+    {
+      "name": "CorridorKey publisher offline runtime",
+      "status": 200,
+      "redirected": false,
+      "release_count": 0,
+      "asset_count": 0
+    },
+    {
+      "name": "VidDub publisher",
+      "status": 200,
+      "redirected": false,
+      "release_count": 0,
+      "asset_count": 0
+    },
+    {
+      "name": "GRNEdit exact ModelScope",
+      "status": 404,
+      "redirected": false
+    },
+    {
+      "name": "DreamID-V exact ModelScope",
+      "status": 404,
+      "redirected": false
+    },
+    {
+      "name": "DirectSwap exact ModelScope",
+      "status": 404,
+      "redirected": false
+    },
+    {
+      "name": "Kiwi-Edit exact ModelScope",
+      "status": 404,
+      "redirected": false
+    }
+  ]
+}
