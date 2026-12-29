@@ -1,0 +1,68 @@
+{
+  "case": "D10",
+  "fixture": {
+    "case": "D10",
+    "scenario": "Silence negative control, static",
+    "source_video": "inputs/D10.mp4",
+    "video_sha256": "e91650bd7bae6c8031f7436f950513181657de702722eb8e4d1e3144fa0f6f74",
+    "audio": "inputs/D10.wav",
+    "audio_sha256": "c1e6c6f584daa00a7f266fee038298524971cd4bce6991def30219c4d87f5b4e",
+    "speech_text": "",
+    "language": "none",
+    "tts": "silence",
+    "source_audio": null,
+    "source_audio_sha256": null,
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-b/P17.png",
+    "source_image_sha256": "5ea629bb1fad35ee9d0775703d898360edca0281509ce8eaebffce6793f7ea02",
+    "controlled_transform": "static",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 682.692063868999,
+  "bytes": 115171,
+  "sha256": "cec7f1be48b2c88e93883703444a30a83da860cbb8a0e45d694589174b29464f",
+  "frames_differed": 81,
+  "pixel_mae": 1.8877653428065924,
+  "pixel_changed_gt10_fraction": 0.028521596649546684,
+  "gpu": {
+    "0": {
+      "peak_mib": 9605,
+      "max_util": 100,
+      "active": 160
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 169
+    }
+  },
+  "gpu_samples": 335,
+  "attention_calls": 90,
+  "audio_pearson_zero_lag": null,
+  "audio_peak_lag_ms": null,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 2257038,
+  "checkpoint_sha256": "4a9df08a43872abc6ac9d0ff7f11ae0d86d0ca66cd9b67ba11f5e7af78339a20",
+  "completed": 10,
+  "head": "13cda9221ee250b77b0b8dd1a3f342215b9cae2f",
+  "tree": "1c70bb73b74e7f9794f69263ebf1082d913bf32f"
+}

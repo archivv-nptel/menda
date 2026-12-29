@@ -1,0 +1,26 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 40.87891331699939
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 74.48847289600053 steps 2 CFG 1.0
+CASE VERIFIED SKIP D01
+CASE VERIFIED SKIP D02
+CASE VERIFIED SKIP D03
+CASE VERIFIED SKIP D04
+CASE VERIFIED SKIP D05
+CASE VERIFIED SKIP D06
+CASE VERIFIED SKIP D07
+CASE VERIFIED SKIP D08
+CASE VERIFIED SKIP D09
+CASE START D10 Silence negative control, static
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798581545.956996    6901 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798581545.973204    6901 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798581545.976603    6900 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+window 0: 0-81, seed 0, chroma MAE 1.387->1.533
+CASE RESULT D10 0 682.692063868999 cec7f1be48b2c88e93883703444a30a83da860cbb8a0e45d694589174b29464f
+STUDENT CASES VERIFIED 10 /10
