@@ -1,0 +1,202 @@
+[
+  {
+    "path": "Qwen3-VL-2B-Instruct/chat_template.json",
+    "size": 5502,
+    "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "c35bc113dd5bad8aa9384df5006a60770921bd3b",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/config.json",
+    "size": 1505,
+    "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/generation_config.json",
+    "size": 269,
+    "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/merges.txt",
+    "size": 1671839,
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "2236ca4fbe7306f6c87a13619edf830203068de4",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/model.safetensors",
+    "size": 4255140312,
+    "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "pinned_weight_sha": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/preprocessor_config.json",
+    "size": 390,
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/tokenizer.json",
+    "size": 7032403,
+    "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "553788d8226b85f658f7d41fd5d0e04032ee93bb",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/tokenizer_config.json",
+    "size": 10868,
+    "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/video_preprocessor_config.json",
+    "size": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+    "listing_verified": true
+  },
+  {
+    "path": "Qwen3-VL-2B-Instruct/vocab.json",
+    "size": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "7eb0c8bec1f9fefe76e615bbc1ac2bd7dc6a8c08",
+    "listing_verified": true
+  },
+  {
+    "path": "model_index.json",
+    "size": 382,
+    "sha256": "dca93189fa394644a558fefd9bdc8c411e067249ecffb69628949814bf4114c3",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "41fcb3f5dc38e6b32a18d5f90637c790c6d53124",
+    "listing_verified": true
+  },
+  {
+    "path": "scheduler/scheduler_config.json",
+    "size": 486,
+    "sha256": "067afb012cef64553a763447d1efd93daeffcc0123ca7e25b09f8de20b90762e",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+    "listing_verified": true
+  },
+  {
+    "path": "sefi_config.yaml",
+    "size": 516,
+    "sha256": "c7150058a2e3d5885c13602fe57e8c749dbc9d2dcca9bad7d50830ffeed277d5",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+    "listing_verified": true
+  },
+  {
+    "path": "transformer/config.json",
+    "size": 531,
+    "sha256": "c8a88c1433f24e52c01f46766c9f519e76d91d1c00bfb43fe0db2e4ed3c84d70",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "8b812ccba61cf09b2ac728e357c00b1aee78514a",
+    "listing_verified": true
+  },
+  {
+    "path": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "size": 1958964912,
+    "sha256": "d21ccf201aaa48d2f1137916cf73816952318ba4beb3b644b5bcd4cad844a89a",
+    "pinned_weight_sha": "d21ccf201aaa48d2f1137916cf73816952318ba4beb3b644b5bcd4cad844a89a",
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "9b064361d0210488794f3e8844eec31ec3575635",
+    "listing_verified": true
+  },
+  {
+    "path": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "size": 1926772872,
+    "sha256": "7b9826819fa933c7b4a163c3e01ae7c24c548d0f0aef7347d70238e7da3c58a8",
+    "pinned_weight_sha": "7b9826819fa933c7b4a163c3e01ae7c24c548d0f0aef7347d70238e7da3c58a8",
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "9b064361d0210488794f3e8844eec31ec3575635",
+    "listing_verified": true
+  },
+  {
+    "path": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "size": 467357552,
+    "sha256": "2eb670f6180ad51862f2cdcd9e77769abe2e5a2466f734023181ea9fdc076b9f",
+    "pinned_weight_sha": "2eb670f6180ad51862f2cdcd9e77769abe2e5a2466f734023181ea9fdc076b9f",
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "9b064361d0210488794f3e8844eec31ec3575635",
+    "listing_verified": true
+  },
+  {
+    "path": "transformer/diffusion_pytorch_model.safetensors.index.json",
+    "size": 16230,
+    "sha256": "a5b30b9bbdb12acb5f5c3bd5a97b895e100d73483ca1999065e2a0f4d33d8195",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+    "listing_verified": true
+  },
+  {
+    "path": "vae/config.json",
+    "size": 823,
+    "sha256": "95a2592fc54e9a2201dd25b757dd901ea12fc122ab0476e2de86d3e73f44740c",
+    "pinned_weight_sha": null,
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+    "listing_verified": true
+  },
+  {
+    "path": "vae/diffusion_pytorch_model.safetensors",
+    "size": 168120878,
+    "sha256": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+    "pinned_weight_sha": "16c5b4578ddf1e788b6f5407b023f01deb021d49e4515a73e6cc07d67b9d5e1a",
+    "source": "SeFi-Image/SeFi-Image-2B-turbo",
+    "revision": "master",
+    "modelscope_pinned_file_revision": "b76f727bfbe7f0dd8c85724b9ddd07236eb637bb",
+    "listing_verified": true
+  }
+]
