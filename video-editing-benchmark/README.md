@@ -42,3 +42,7 @@ Fixed 81 frames, 24 fps, 512×512 synthetic fictional adult portraits, 3.375 sec
 10. Silence negative control.
 
 No head-to-head winner determined when models solve different problems. These measured CPU results do not validate GPU timing or long-video and 4K claims. 
+
+## 29 December readiness update (fixture preparation only)
+
+[CorridorKey 10-case synthetic ground-truth fixture suite](corridorkey-fixtures/README.md): all 30 lossless streams and 1,440 decoded frames verified; model inference remains **0/10**. The 20/90 actual editing count is unchanged. Public scripts, exact manifest, scorer/control and source blockers are linked; original ZIP retained for the owner. The official CK2.0 development runtime still has no GitHub release assets, and Kaggle's current accelerator options are Tesla T4 x2 or TPU v5e-8 (neither meets the documented RTX30+ hardware requirement).
