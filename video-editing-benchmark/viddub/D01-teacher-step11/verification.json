@@ -1,0 +1,93 @@
+{
+  "case": "D01",
+  "verified_step": 11,
+  "total_steps": 48,
+  "complete_video": false,
+  "cumulative_case_seconds": 3609.3755284910003,
+  "identity": "eec1b49308e8cf99532998eb202be05b59315106a1e29c08e09fb4e65af1a588",
+  "shape": [
+    1,
+    16,
+    22,
+    64,
+    64
+  ],
+  "dtype": "BF16",
+  "tensor_sha256": "ddfb3324d6244ac4fe8ce052a727f7702c4e9b7158db8e94452f4f8a61867a96",
+  "checkpoint_sha256": "d5d0e5f4c87e2816191cc4a9a5086cb0c6f3345f70e59a04cd4ba4e541d6202e",
+  "checkpoint_bytes": 2883992,
+  "log_sha256": "b951393312f8264f7697ac8dd4ab3b6ad7d5bac607eca256cbd02656204fc519",
+  "gpu_log_sha256": "0e855d285a2054364acb0219a810e4d1647b838fe8fe6bf4d9d5f4bd59640e67",
+  "gpu_stats": {
+    "0": {
+      "samples": 1892,
+      "peak_mib": 9565,
+      "peak_util": 100,
+      "active_samples": 1775
+    },
+    "1": {
+      "samples": 1892,
+      "peak_mib": 7927,
+      "peak_util": 100,
+      "active_samples": 107
+    }
+  },
+  "gpu_elapsed_seconds": 3860.657221865,
+  "verified_logged_steps": [
+    [
+      "1",
+      "535.743",
+      "2ab07fac89ff58f0965f6272ecf23d2ee47283e433ecd729378a3765350f5928"
+    ],
+    [
+      "2",
+      "843.985",
+      "9b45a5c8f2c1dd88fe93a8ff10c74a2380f406b6c2b8c620b42ce4955dd2dcb5"
+    ],
+    [
+      "3",
+      "1150.691",
+      "86fda2a9550c530ebc29f533ef00960893ae3ed1f9d3dc09d886836de366a75f"
+    ],
+    [
+      "4",
+      "1457.599",
+      "bfc24e48fb1be9c63d73b6b1b2216e5c4471ca318b8c4052fa9fdad3808d9c70"
+    ],
+    [
+      "5",
+      "1764.418",
+      "80d311c953bc2f06acf318696d8b1b1ae47242d93022daac0e975f07014a6bf7"
+    ],
+    [
+      "6",
+      "2071.743",
+      "a20155dfa2c6ed809854602691d66e163f999818ad9e49d6a9be6b5874d8cebd"
+    ],
+    [
+      "7",
+      "2379.092",
+      "64e884e5d871e18d280fa953e5f12ee394950078b0a9fa837eff2b23e373feb1"
+    ],
+    [
+      "8",
+      "2686.584",
+      "493e04501eb65d910f9467d4361d00338de8fa78e6232b049ab1ad829526405b"
+    ],
+    [
+      "9",
+      "2994.285",
+      "550d5bf14bd019515c69c5f8c24465a97dc9849cea88f5a4673cfc15d3e6e38b"
+    ],
+    [
+      "10",
+      "3301.717",
+      "dad66cc58352a3c1491d5970bf091e8aeb905d41bc9198b93c26be0920647fc6"
+    ],
+    [
+      "11",
+      "3609.376",
+      "ddfb3324d6244ac4fe8ce052a727f7702c4e9b7158db8e94452f4f8a61867a96"
+    ]
+  ]
+}
