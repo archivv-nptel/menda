@@ -1,0 +1,73 @@
+{
+  "case": "D01",
+  "verified_step": 44,
+  "total_steps": 48,
+  "complete_video": false,
+  "cumulative_case_seconds": 14647.728926288,
+  "identity": "eec1b49308e8cf99532998eb202be05b59315106a1e29c08e09fb4e65af1a588",
+  "shape": [
+    1,
+    16,
+    22,
+    64,
+    64
+  ],
+  "dtype": "BF16",
+  "tensor_sha256": "9e99329494160f1f95f284672be3fb61fa5ff3ed54f574c468ee364c5be2f78c",
+  "checkpoint_sha256": "041c2d2d39f85d2fb90968a60d8022f1887d6020a0f9f0543fb4f719697f22fe",
+  "checkpoint_bytes": 2883984,
+  "log_sha256": "20c7b8c838a414c9eb6d7c9651309b780c6951d6c087cdc8e86f0de17d166a98",
+  "gpu_log_sha256": "97efc4eb0aaf872a05be3b45b82073825bedd7451d4e9e7df470c35a95be2aac",
+  "gpu_stats": {
+    "0": {
+      "samples": 1354,
+      "peak_mib": 9565,
+      "peak_util": 100,
+      "active_samples": 1256
+    },
+    "1": {
+      "samples": 1354,
+      "peak_mib": 7927,
+      "peak_util": 100,
+      "active_samples": 89
+    }
+  },
+  "gpu_elapsed_seconds": 2761.8762708889994,
+  "verified_logged_steps": [
+    [
+      "38",
+      "12682.024",
+      "c9e4f2fe0f40c13f3b20129b7f7adbbffe61326787eb8609dc58b6aeb87b9841"
+    ],
+    [
+      "39",
+      "13010.405",
+      "695f22e6a5788bea087c439409457d5228da357e85751191dd0c140e84e4964a"
+    ],
+    [
+      "40",
+      "13338.233",
+      "7174b68fa0bee5d09f994ac45730916b61ec265a811dd7e906ee14fcb536b307"
+    ],
+    [
+      "41",
+      "13665.841",
+      "12747fa59d4d8349adc021c782c3e0923d954460d544e48d1dc53921fdeb4b8e"
+    ],
+    [
+      "42",
+      "13992.834",
+      "8a79f5285a3a03ae488be13a1f02059e6222706b899243ccac22716c10a4bb76"
+    ],
+    [
+      "43",
+      "14320.395",
+      "9efd9d881e5e842d3c7662087347f733c9d71b1e294c5b70931b661bf6a24e24"
+    ],
+    [
+      "44",
+      "14647.729",
+      "9e99329494160f1f95f284672be3fb61fa5ff3ed54f574c468ee364c5be2f78c"
+    ]
+  ]
+}
