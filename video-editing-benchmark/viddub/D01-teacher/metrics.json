@@ -1,0 +1,77 @@
+{
+  "variant": "VidDub-SFT 48-step CFG2 BF16",
+  "case": "D01",
+  "fixture": {
+    "case": "D01",
+    "scenario": "English clear, static",
+    "source_video": "inputs/D01.mp4",
+    "video_sha256": "bf63d58375cf24803a57ae2c5c469c7dcbcac34020c89b167c0fff04052ea8be",
+    "audio": "inputs/D01.wav",
+    "audio_sha256": "1e5e17ef9add9aa9b86e289645f3df0aa737283e32936912567d5e4c303fcc33",
+    "speech_text": "Welcome back. This is a speech test.",
+    "language": "en",
+    "tts": "flite",
+    "source_audio": "inputs/D01-native.wav",
+    "source_audio_sha256": "0f0d26e0efebf94ae8b9883e70146dd28b40423775a93aa8aa5bcec7643bcdb7",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-a/P04.png",
+    "source_image_sha256": "928bb2ed13f5e81b1bb1229ba460f4fe8ed9a029c7c0a8d26cdadea2ee39d372",
+    "controlled_transform": "static",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 16257.831472744001,
+  "bytes": 135914,
+  "sha256": "300907bb44dff4acb25e9de49fe7c53dc1d8b252b5898214c996e1d8807e1278",
+  "frames_differed": 81,
+  "pixel_mae": 1.552472887706364,
+  "pixel_changed_gt10_fraction": 0.011725107828776041,
+  "gpu": {
+    "0": {
+      "peak_mib": 9565,
+      "max_util": 100,
+      "active": 595
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 179
+    }
+  },
+  "gpu_samples": 789,
+  "attention_calls": 360,
+  "audio_pearson_zero_lag": 0.999889622807455,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 2372157,
+  "checkpoint_sha256": "dc527b8454712b6d2e6c6d059e83c4f3f492af9446cc3284eb8a95814c0ad619",
+  "completed": 1,
+  "head": "9c8120cdf3490417b1d4d120798125051eaa1101",
+  "tree": "5f9ee82958c7cf68bcf6f43a2c0acb1e392845e2",
+  "paired_student": {
+    "sha256": "ba6be09bc3acdd4c7fbf110f17201f8d0571820634519f95b69368e38309d74a",
+    "seconds": 637.94208937,
+    "rgb_mae_to_source": 1.5778046282230582,
+    "changed_gt10_fraction": 0.01351999353479456,
+    "teacher_student_rgb_mae": 0.41160672976646895,
+    "teacher_over_student_wall_ratio": 25.484807702215463
+  }
+}

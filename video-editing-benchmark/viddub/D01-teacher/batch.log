@@ -1,0 +1,23 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 27.872743886999842
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 64.55452411500005 steps 48 CFG 2.0
+LOSSLESS TEACHER STEP CHECKPOINT HOOK READY
+CASE START D01 English clear, static
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798615129.668688     342 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798615129.684990     342 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798615129.688445     342 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+TEACHER EXACT RESUME D01 44 /48 {"dtype": "torch.bfloat16", "sha256": "9e99329494160f1f95f284672be3fb61fa5ff3ed54f574c468ee364c5be2f78c", "shape": [1, 16, 22, 64, 64]} prior elapsed 14647.728926288
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+TEACHER STEP VERIFIED D01 45 /48 15198.948 843e57a854663d10b272ce2b73df67656f93de0bade965863ba2fb500f669138
+TEACHER STEP VERIFIED D01 46 /48 15504.46 41242104b3afdedd2eb38a0905573bd072496ba5b78ad4ced53e3f63f812bf70
+TEACHER STEP VERIFIED D01 47 /48 15810.872 c5a24c1a6c72790551d3dcb62820a36051f43954f33ca225c0e9e9944575404f
+TEACHER STEP VERIFIED D01 48 /48 16117.055 48f53caae319a6e936af71a7a77f34af8f26c533467ccad6d5aace7bc4ba0eb8
+window 0: 0-81, seed 0, chroma MAE 2.420->2.451
+CASE RESULT D01 0 16257.831472744001 300907bb44dff4acb25e9de49fe7c53dc1d8b252b5898214c996e1d8807e1278
+TEACHER CASES VERIFIED 1 /10
