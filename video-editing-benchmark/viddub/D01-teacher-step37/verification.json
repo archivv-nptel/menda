@@ -1,0 +1,83 @@
+{
+  "case": "D01",
+  "verified_step": 37,
+  "total_steps": 48,
+  "complete_video": false,
+  "cumulative_case_seconds": 12160.151587985001,
+  "identity": "eec1b49308e8cf99532998eb202be05b59315106a1e29c08e09fb4e65af1a588",
+  "shape": [
+    1,
+    16,
+    22,
+    64,
+    64
+  ],
+  "dtype": "BF16",
+  "tensor_sha256": "aa72766362ad2869d01ae8fdc2d6c2f42023a826786d0d6a5c2e911e55478c2f",
+  "checkpoint_sha256": "d3e21f93ec6adaf7c40863095de7ea3d857585b7fa90b7f39148f8c08f4a02f8",
+  "checkpoint_bytes": 2883992,
+  "log_sha256": "c457e9a60fa94173b21af643a6d1d1cf1ff57bac59675191ac4b65c420fa8a9d",
+  "gpu_log_sha256": "eb36a8dce8d3423afe192c1941acc0c7ea943d552bc777521ffe54837f55e356",
+  "gpu_stats": {
+    "0": {
+      "samples": 1407,
+      "peak_mib": 9565,
+      "peak_util": 100,
+      "active_samples": 1291
+    },
+    "1": {
+      "samples": 1407,
+      "peak_mib": 7927,
+      "peak_util": 100,
+      "active_samples": 106
+    }
+  },
+  "gpu_elapsed_seconds": 2869.564851172,
+  "verified_logged_steps": [
+    [
+      "29",
+      "9833.364",
+      "62eaa8090eff1b31cbd2ebe059688feff00a2d5978325ad045f9d8ac1340de03"
+    ],
+    [
+      "30",
+      "10124.024",
+      "3135c86f4f49ccd13c84060e7f3f179eab97db0d3e6dd5df759c032736be84bd"
+    ],
+    [
+      "31",
+      "10415.094",
+      "75fd6b91455981070818cafe2b2650941aacfcef46468fd0f411a2e81cb3a8ab"
+    ],
+    [
+      "32",
+      "10705.924",
+      "7784976abfc2bb45f3603f6081f66b841711dc764f800b2a7aee9da76b9367f7"
+    ],
+    [
+      "33",
+      "10996.633",
+      "812f6a9d24e82f9ab6808ef0c2bc4d45b613a742ecf1b1cd3ca0c6b0ecafacbe"
+    ],
+    [
+      "34",
+      "11287.481",
+      "5387264abbe16cb9dc56801638d98f954d1d87aa719034d622458b974dbdb82d"
+    ],
+    [
+      "35",
+      "11578.811",
+      "a29110137623a9fbc2c70904ac71381d786c5e68c8a81787fa1a4c09a557ccdd"
+    ],
+    [
+      "36",
+      "11869.771",
+      "e7e4b10c27f0804c1526b24c8c31226c5bf8db5672436a562d1bffc2f6ec6b97"
+    ],
+    [
+      "37",
+      "12160.152",
+      "aa72766362ad2869d01ae8fdc2d6c2f42023a826786d0d6a5c2e911e55478c2f"
+    ]
+  ]
+}
