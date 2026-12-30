@@ -1,0 +1,38 @@
+{
+  "case": "D01",
+  "actual_teacher_steps_completed": 1,
+  "total_steps": 48,
+  "cumulative_case_seconds": 535.7433481130001,
+  "file_bytes": 2883992,
+  "header_bytes": 400,
+  "file_sha256": "bbfafd88c775cce1745bb3bf5cb5654063d8c842f0ca0c9fecaf706555aa5930",
+  "tensor_sha256": "2ab07fac89ff58f0965f6272ecf23d2ee47283e433ecd729378a3765350f5928",
+  "shape": [
+    1,
+    16,
+    22,
+    64,
+    64
+  ],
+  "dtype": "BF16",
+  "identity": "eec1b49308e8cf99532998eb202be05b59315106a1e29c08e09fb4e65af1a588",
+  "log_sha256": "db6d1ab56ed70876c040a3aec22af6460c6209a012c6977b64ae05e02f40fbbe",
+  "log_matching_step": true,
+  "gpu_samples_sha256": "5d77e2410ba7ec2a05eff5f9666c271cd6cc3fc85728851713ff15d5790e6899",
+  "sample_elapsed_seconds": 669.5663265810001,
+  "gpu": {
+    "0": {
+      "count": 329,
+      "peak_memory_mib": 9565,
+      "peak_util_percent": 100,
+      "active_samples": 212
+    },
+    "1": {
+      "count": 329,
+      "peak_memory_mib": 7927,
+      "peak_util_percent": 100,
+      "active_samples": 107
+    }
+  },
+  "complete_video": false
+}

@@ -1,0 +1,16 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 26.46485863199996
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 63.147125707999976 steps 48 CFG 2.0
+LOSSLESS TEACHER STEP CHECKPOINT HOOK READY
+CASE START D01 English clear, static
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798588271.220839     388 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798588271.236441     388 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798588271.239822     388 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+TEACHER STEP VERIFIED D01 1 /48 535.743 2ab07fac89ff58f0965f6272ecf23d2ee47283e433ecd729378a3765350f5928
