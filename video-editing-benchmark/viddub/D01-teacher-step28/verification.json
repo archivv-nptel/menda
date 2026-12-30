@@ -1,0 +1,83 @@
+{
+  "case": "D01",
+  "verified_step": 28,
+  "total_steps": 48,
+  "complete_video": false,
+  "cumulative_case_seconds": 9311.622708095001,
+  "identity": "eec1b49308e8cf99532998eb202be05b59315106a1e29c08e09fb4e65af1a588",
+  "shape": [
+    1,
+    16,
+    22,
+    64,
+    64
+  ],
+  "dtype": "BF16",
+  "tensor_sha256": "e89e5b6d1ece6229803f5f5a1a301ba37c7dd4556c6dae11553f1d0171829e05",
+  "checkpoint_sha256": "dce0b0504a5cbcd40f2fcf9c8fbaeaa5bfc073a8ac07a711403c610d4cfc9e47",
+  "checkpoint_bytes": 2883992,
+  "log_sha256": "d6e66019f3d8ef4a267e256a37b4bef04e03de72b88caa1da728f753e2030c69",
+  "gpu_log_sha256": "c3f2f861975d75214cdb307cd4b2180621958b6e70fb55dcdaea2f0fcefdebbb",
+  "gpu_stats": {
+    "0": {
+      "samples": 1437,
+      "peak_mib": 9565,
+      "peak_util": 100,
+      "active_samples": 1328
+    },
+    "1": {
+      "samples": 1437,
+      "peak_mib": 7927,
+      "peak_util": 100,
+      "active_samples": 100
+    }
+  },
+  "gpu_elapsed_seconds": 2931.058378467,
+  "verified_logged_steps": [
+    [
+      "20",
+      "7052.179",
+      "f02392906a6437d1c8816f084b63a112a74912aaae1256f0bda1d185c49611b7"
+    ],
+    [
+      "21",
+      "7335.587",
+      "caf765e4db701840da55b3a64bcf6a945fee7ce12bf747850b3745d7eee8ca57"
+    ],
+    [
+      "22",
+      "7618.115",
+      "24e21737d006209c1724c9bb31d63b53153dfd7a54426907fb0d906e08d7d2a6"
+    ],
+    [
+      "23",
+      "7900.002",
+      "65599a459984ed9769f294340bb1595e9a22ab47482e72e6fd12ec8112e8a4ba"
+    ],
+    [
+      "24",
+      "8181.89",
+      "53a4fa2f1b0a55dd20273a5caa19f9db09ccba464480f534f249db90a0a4f34d"
+    ],
+    [
+      "25",
+      "8463.931",
+      "76057052094616ed9af563935b1ceeadcbde57e61d2a851f9d87b393466e8881"
+    ],
+    [
+      "26",
+      "8746.095",
+      "ce3fcfa239a51aa2e2209e300ecf0d8361923286099910307f89c0e072736917"
+    ],
+    [
+      "27",
+      "9028.519",
+      "57a83b7c060f9c82dbc19de311004afbb46f71ddcbefaafafd705e5b02fd27b5"
+    ],
+    [
+      "28",
+      "9311.623",
+      "e89e5b6d1ece6229803f5f5a1a301ba37c7dd4556c6dae11553f1d0171829e05"
+    ]
+  ]
+}
