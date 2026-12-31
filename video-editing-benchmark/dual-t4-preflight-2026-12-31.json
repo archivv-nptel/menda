@@ -1,0 +1,127 @@
+{
+  "scope": {
+    "GRNEdit": 3,
+    "DreamID-V": 3,
+    "DirectSwap": 3,
+    "Kiwi-Edit": 3
+  },
+  "completed_outputs": 0,
+  "gpu": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "bytes": 15636037632,
+      "capability": [
+        7,
+        5
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "bytes": 15636037632,
+      "capability": [
+        7,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "model": "GRNEdit",
+      "source": "github_releases",
+      "url": "https://api.github.com/repos/Foxerity/GRNEdit/releases?per_page=10",
+      "http": 200,
+      "release_assets": []
+    },
+    {
+      "model": "GRNEdit",
+      "source": "modelscope.cn",
+      "url": "https://modelscope.cn/api/v1/models/debugg/GRNEdit/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "GRNEdit",
+      "source": "modelscope.ai",
+      "url": "https://modelscope.ai/api/v1/models/debugg/GRNEdit/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "DreamID-V",
+      "source": "github_releases",
+      "url": "https://api.github.com/repos/bytedance/DreamID-V/releases?per_page=10",
+      "http": 200,
+      "release_assets": []
+    },
+    {
+      "model": "DreamID-V",
+      "source": "modelscope.cn",
+      "url": "https://modelscope.cn/api/v1/models/XuGuo699/DreamID-V/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "DreamID-V",
+      "source": "modelscope.ai",
+      "url": "https://modelscope.ai/api/v1/models/XuGuo699/DreamID-V/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "DirectSwap",
+      "source": "github_releases",
+      "url": "https://api.github.com/repos/Yanan-Wang-cs/DirectSwap/releases?per_page=10",
+      "http": 200,
+      "release_assets": []
+    },
+    {
+      "model": "DirectSwap",
+      "source": "modelscope.cn",
+      "url": "https://modelscope.cn/api/v1/models/yananwang-MBZUAI/DirectSwap/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "DirectSwap",
+      "source": "modelscope.ai",
+      "url": "https://modelscope.ai/api/v1/models/yananwang-MBZUAI/DirectSwap/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "Kiwi-Edit-reference",
+      "source": "github_releases",
+      "url": "https://api.github.com/repos/showlab/Kiwi-Edit/releases?per_page=10",
+      "http": 200,
+      "release_assets": []
+    },
+    {
+      "model": "Kiwi-Edit-reference",
+      "source": "modelscope.cn",
+      "url": "https://modelscope.cn/api/v1/models/linyq/kiwi-edit-5b-reference-only-diffusers/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "Kiwi-Edit-reference",
+      "source": "modelscope.ai",
+      "url": "https://modelscope.ai/api/v1/models/linyq/kiwi-edit-5b-reference-only-diffusers/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "Kiwi-Edit-instruct-reference",
+      "source": "github_releases",
+      "url": "https://api.github.com/repos/showlab/Kiwi-Edit/releases?per_page=10",
+      "http": 200,
+      "release_assets": []
+    },
+    {
+      "model": "Kiwi-Edit-instruct-reference",
+      "source": "modelscope.cn",
+      "url": "https://modelscope.cn/api/v1/models/linyq/kiwi-edit-5b-instruct-reference-diffusers/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    },
+    {
+      "model": "Kiwi-Edit-instruct-reference",
+      "source": "modelscope.ai",
+      "url": "https://modelscope.ai/api/v1/models/linyq/kiwi-edit-5b-instruct-reference-diffusers/repo/files?Revision=master&Recursive=true",
+      "http": 404
+    }
+  ],
+  "split_smoke": "pass"
+}
