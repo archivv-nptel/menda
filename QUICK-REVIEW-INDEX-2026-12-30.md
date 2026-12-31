@@ -1,6 +1,6 @@
 # Quick review — all model tests completed and remaining
 
-**Evidence snapshot: 30 December 2026, 14:04 IST.** This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
+**Evidence snapshot: 31 December 2026, 13:13 IST (updated scope).** This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
 
 ## Dashboard
 
@@ -10,7 +10,8 @@
 | Additional Libra/Phonon | 143 recorded, 142 real outputs + 1 unsupported probe | [Report](speech-benchmark/Libra-Phonon-143-cases.md) |
 | Image generation | 370/370 primary; 372 PNGs; 14/14 checkpoints | [Gallery](README.md) · [SeFi comparison](SeFi-four-way-comparison.md) |
 | Text-to-video | 20/20 original outputs | [Comparison](video-benchmark/COMPARISON.md) |
-| Video editing | 41/90 verified, 49 left | [Evidence](video-editing-benchmark/README.md) |
+| Video editing | 43/55 verified, 12 left under revised scope | [Evidence](video-editing-benchmark/README.md) |
+| Image/world-model benchmark (separate) | 91/101 verified; only Seoul 0/10 remains | [World-model evidence](https://github.com/darksarkar28-boop/new-order/blob/main/reports/image-world-benchmark/README.md) |
 | Production voice assistant | prototype tested, not production-ready | [Complete speech report](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/MASTER_REPORT.md) |
 
 ## Model-by-model results
@@ -119,34 +120,35 @@
 
 ### 7. Video editing
 
-[All nine variants and case evidence](video-editing-benchmark/README.md). [CorridorKey originals](video-editing-benchmark/corridorkey/README.md). [Teacher D01 original, source, audio and metrics](video-editing-benchmark/viddub/D01-teacher/README.md).
+[All nine variants and case evidence](video-editing-benchmark/README.md). [CorridorKey originals](video-editing-benchmark/corridorkey/README.md). [Teacher D01](video-editing-benchmark/viddub/D01-teacher/README.md), [D02](video-editing-benchmark/viddub/D02-teacher/README.md), [D03](video-editing-benchmark/viddub/D03-teacher/README.md).
 
-**41/90 actual (45.6%); 49 remain.** MatAnyone-E, HyperSwap, CorridorKey and VidDub student complete 10/10 each. VidDub-SFT teacher 1/10; D02 started, Kaggle reporting “Waiting for previous session to upload results”; no D02 completed output verified. Preserve and resume actual checkpoint when state becomes available. MatAnyone-E media retained privately; only allowed evidence published. CorridorKey controlled alpha mean IoU 97.80%, not a real-world 4K benchmark. VidDub teacher/student D01 RGB MAE 1.5525/1.5778, visually similar; no formal lip-sync winner yet.
+**43/55 actual (78.2%); 12 remain under the revised target.** Original scope was 90; 43 actual completed outputs are preserved. MatAnyone-E, HyperSwap, CorridorKey and VidDub student complete 10/10 each. VidDub-SFT teacher D01–D03 complete (3/3 revised); D04 Bengali checkpoint 8/48 preserved privately, D04–D10 deferred, not counted as outputs. MatAnyone-E media retained privately; only allowed evidence published. CorridorKey controlled alpha mean IoU 97.80%, not a real-world 4K benchmark. VidDub student and teacher results look similar; no formal lip-sync winner yet.
 
 **Original VidDub student cases:** [D01](video-editing-benchmark/viddub/D01/README.md) · [D02](video-editing-benchmark/viddub/D02/README.md) · [D03](video-editing-benchmark/viddub/D03/README.md) · [D04](video-editing-benchmark/viddub/D04/README.md) · [D05](video-editing-benchmark/viddub/D05/README.md) · [D06](video-editing-benchmark/viddub/D06/README.md) · [D07](video-editing-benchmark/viddub/D07/README.md) · [D08](video-editing-benchmark/viddub/D08/README.md) · [D09](video-editing-benchmark/viddub/D09/README.md) · [D10](video-editing-benchmark/viddub/D10/README.md).
 
 | Model / checkpoint | Status | Verified scope | Measured result or blocker | Evidence |
 |---|---|---|---|---|
 | MatAnyone-E | Complete | 10/10 | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
-| GRNEdit-2B Stage-LoRA | Weight source blocked | 0/10 | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
-| DreamID-V 1.3B DWPose | Weight source blocked | 0/10 | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
-| DirectSwap VACE / JoyAI | Weight source blocked | 0/10 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
+| GRNEdit-2B Stage-LoRA | Weight source blocked | 0/3 | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
+| DreamID-V 1.3B DWPose | Weight source blocked | 0/3 | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
+| DirectSwap VACE / JoyAI | Weight source blocked | 0/3 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
 | HyperSwap 1C 256 | Complete | 10/10 | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
 | CorridorKey 2.0 | Complete | 10/10 actual; 20 output streams | 54.69s median / 48 frames, dual T4, mean IoU 97.80% | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/corridorkey/README.md) |
-| Kiwi-Edit 5B | Weight source blocked | 0/10 | Exact reference-trained checkpoint and matching dependencies. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
+| Kiwi-Edit 5B | Weight source blocked | 0/3 | Exact reference-trained checkpoint and matching dependencies. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
 | VidDub 2-step | Complete | 10/10 | 10 exact BF16 outputs verified; latest D10 682.69 s; 0 pending. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
-| VidDub-SFT 48-step | In progress | 1/10 | 1 exact BF16 output verified; latest D01 16257.83 s; 9 teacher cases pending. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
+| VidDub-SFT 48-step | Complete revised scope | 3/3 | Three exact 48-step BF16 outputs; D03 16221.85 s; D04 checkpoint preserved, remaining teacher cases deferred. | [Open evidence](https://github.com/archivv-nptel/menda/blob/main/video-editing-benchmark/README.md) |
 
 ## What remains — exact queue
 
 | Model | Remaining | Current gate |
 |---|---:|---|
-| VidDub-SFT 48-step teacher | 9 of 10 | D02 in progress/recovery; D03–D10 not run. Actual same dual-T4 runtime, exact checkpoints. Kaggle quota/runtime constrains speed. |
-| GRNEdit-2B Stage-LoRA | 10 | Need authorized exact Stage-LoRA and HBQ/UMT5 dependencies. |
-| DreamID-V 1.3B DWPose | 10 | Need authorized dreamidv.pth, matching Wan2.1 VAE/T5 and DWPose. |
-| DirectSwap 1.3B VACE / JoyAI | 10 | Research-gated weights require official access; no generic substitute counted. |
-| Kiwi-Edit 5B | 10 | Need authorized reference-conditioned exact checkpoint and dependencies. |
-| **Total video editing** | **49/90 remaining** | **41 actually completed, 40 blocked, 9 teacher pending**. |
+| VidDub-SFT 48-step teacher | 0 required | D01–D03 complete under revised scope; D04–D10 deferred. D04 exact 8/48 checkpoint retained privately. |
+| GRNEdit-2B Stage-LoRA | 3 | Need authorized exact Stage-LoRA and HBQ/UMT5 dependencies. |
+| DreamID-V 1.3B DWPose | 3 | Need authorized dreamidv.pth, matching Wan2.1 VAE/T5 and DWPose. |
+| DirectSwap 1.3B VACE / JoyAI | 3 | Research-gated weights require official access; no generic substitute counted. |
+| Kiwi-Edit 5B | 3 | Need authorized reference-conditioned exact checkpoint and dependencies. |
+| **Total video editing** | **12/55 remaining** | **43 actually completed; 12 blocked across four models**. |
+| Seoul World Model v1 (separate benchmark) | 10 of 10 | 91/101 combined world cases complete (MOSS 58, SeFi 23, FlashWorld 10); no native Seoul output. TPU compatibility retry queued at 13:00 IST. Dual-T4 measured 527.82s per scheduler step; projected denoising alone ~10h16m/case. |
 | Ming larger Tiny MoE | Full suite not yet run | Memory/weights needed, distinct from verified dense 0.5B. |
 | LIVoice-Simul 4B | Full suite not yet run | Full-system weights/runtime and sufficient GPU/RAM. |
 | LIVoice-Simul 0.6B | English↔Chinese tests not yet run | Exact checkpoint previously unavailable. |
