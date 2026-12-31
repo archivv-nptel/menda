@@ -1,6 +1,6 @@
 # Quick review — all model tests completed and remaining
 
-**Evidence snapshot: 31 December 2026, 13:13 IST (updated scope).** This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
+**Evidence snapshot: 31 December 2026, 13:18 IST (updated scope).** This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
 
 ## Dashboard
 
@@ -148,7 +148,7 @@
 | DirectSwap 1.3B VACE / JoyAI | 3 | Research-gated weights require official access; no generic substitute counted. |
 | Kiwi-Edit 5B | 3 | Need authorized reference-conditioned exact checkpoint and dependencies. |
 | **Total video editing** | **12/55 remaining** | **43 actually completed; 12 blocked across four models**. |
-| Seoul World Model v1 (separate benchmark) | 10 of 10 | 91/101 combined world cases complete (MOSS 58, SeFi 23, FlashWorld 10); no native Seoul output. TPU compatibility retry queued at 13:00 IST. Dual-T4 measured 527.82s per scheduler step; projected denoising alone ~10h16m/case. |
+| Seoul World Model v1 (separate benchmark) | 10 of 10 | 91/101 combined world cases complete (MOSS 58, SeFi 23, FlashWorld 10); no native Seoul output. TPU compatibility retry canceled at the 13:15 IST deadline after no allocation. An independent empty TPU notebook showed queue position #1,933; it was also stopped, with 20 TPU hours unused. Dual-T4 measured 527.82s per scheduler step; projected denoising alone ~10h16m/case. |
 | Ming larger Tiny MoE | Full suite not yet run | Memory/weights needed, distinct from verified dense 0.5B. |
 | LIVoice-Simul 4B | Full suite not yet run | Full-system weights/runtime and sufficient GPU/RAM. |
 | LIVoice-Simul 0.6B | English↔Chinese tests not yet run | Exact checkpoint previously unavailable. |
