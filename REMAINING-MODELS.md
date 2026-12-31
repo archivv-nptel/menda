@@ -13,9 +13,9 @@ Snapshot: 29 December 2026. This file is the explicit outstanding model register
 | Video editing | DirectSwap VACE / JoyAI | Weight source blocked | 0/10 | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. | Head replacement |
 | Video editing | Kiwi-Edit 5B | Weight source blocked | 0/10 | Exact reference-trained checkpoint and matching dependencies. | Reference-guided video editing |
 | Video editing | VidDub 2-step | Complete | 10/10 | 10 exact BF16 outputs verified; 0 student cases remain. | Audio-driven mouth edit |
-| Video editing | VidDub-SFT 48-step | In progress | 2/10 | 2 exact 48-step BF16 outputs verified; 8 teacher cases remain. | Audio-driven mouth edit |
+| Video editing | VidDub-SFT 48-step | In progress | 3/10 | 3 exact 48-step BF16 outputs verified; 7 teacher cases remain. | Audio-driven mouth edit |
 
-**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 42/90 actual; 40 blocked, 8 pending. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
+**Overall image:** 370/370 primary (372 originals with 2 supplemental). **Text-to-video:** 20/20. **Video editing:** 43/90 actual; 40 blocked, 7 pending. **Speech:** 1,580 archived measured rows across overlapping suites, 1,343 audio paths; additional 143 TTS cases recorded. No untested model is ranked as a winner. Owner authorized public token-free official CorridorKey and VidDub dependencies only; separately prohibited CDN remains excluded.
 
 ## 7. All outstanding tests and dependency register (start-to-finish)
 
@@ -44,7 +44,7 @@ See the [complete report](ALL-MODELS-BENCHMARK.md) for completed models, exact p
 
 Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). Further fairness tests are separate research.
 
-**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **48 remaining (40 blocked + 8 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
+**CorridorKey 2.0 is complete: 10/10** actual full synthetic cases; [all original inputs and outputs](video-editing-benchmark/corridorkey/README.md). Current video-editing queue **47 remaining (40 blocked + 7 VidDub)**. Official VidDub source manifests [verified here](video-editing-benchmark/viddub-official-source-manifests.json).
 
 
 ### VidDub student D01 actual result (30 December, 00:09 IST)
@@ -105,3 +105,8 @@ Image queue complete: [final four-way comparison](SeFi-four-way-comparison.md). 
 ### VidDub-SFT teacher D02 actual result (2026-12-30 23:34 IST)
 
 [Original D02 source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D02-teacher/README.md). Exact native 48-step BF16 CFG2, seed0, 81 frames at 512×512/24 fps. Verified case inference 16912.746s, separate model load 81.271s; GPU0/1 peaks 9,565/8,507 MiB, max utilization 100%/100%. Output SHA `607db73f6b8ba6ec0fc57a2b230dac3049845a0e279128297bea32d800b95d35`; RGB MAE 2.1964/255; no formal lip-sync score. **10/10 student, 2/10 teacher; 42/90 actual video editing cases, 48 remaining (40 blocked + 8 VidDub).** Original verified checkpoint retrieved before next case.
+
+
+### VidDub-SFT teacher D03 actual result (31 December 2026, 09:33 IST)
+
+[Original D03 source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D03-teacher/README.md). Exact native 48-step BF16 CFG2, seed0, 81 frames at 512×512/24 fps. Verified case inference 16221.848s, separate model load 75.737s; GPU0/1 peaks 9,565/8,507 MiB, max utilization 100%/100%. Output SHA `f44ba6d195f13055246eec9e87b0a277f993ae1d89018918a6dfcb6dc0c375c4`; RGB MAE 1.7655/255; no formal lip-sync score. **10/10 student, 3/10 teacher; 43/90 actual video editing cases, 47 remaining (40 blocked + 7 VidDub).** Original verified checkpoint retrieved before next case.

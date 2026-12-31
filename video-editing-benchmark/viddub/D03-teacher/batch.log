@@ -1,0 +1,27 @@
+GPU 0 Tesla T4 (7, 5)
+GPU 1 Tesla T4 (7, 5)
+MODEL LOAD START
+T5 GPU1 START
+T5 GPU1 DONE [1, 4096] 31.769016938999812
+VAE GPU1 cuda:1 DIT GPU0 cuda:0
+MODEL LOAD DONE 75.7366789329999 steps 48 CFG 2.0
+LOSSLESS TEACHER STEP CHECKPOINT HOOK READY
+CASE VERIFIED SKIP D01
+CASE VERIFIED SKIP D02
+CASE START D03 Hindi, natural prior Phonon voice
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798686454.057159     382 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798686454.077826     382 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798686454.083173     381 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+significant head motion detected; enabling stabilized per-frame face tracking
+TEACHER EXACT RESUME D03 43 /48 {"dtype": "torch.bfloat16", "sha256": "f59153b6b0136b9872985bb1be004127b25b49b4b71e783ab437cfd93154b39b", "shape": [1, 16, 22, 64, 64]} prior elapsed 14544.590233437997
+BOUNDED EXACT SDPA [1, 12, 22528, 128] [1, 12, 22528, 128] queries=512
+TEACHER STEP VERIFIED D03 44 /48 15015.849 dc2aa4a15c36f7db5c5f5e0f72a79c4b7f4f0000f48ee83e0b0931144c01cc28
+TEACHER STEP VERIFIED D03 45 /48 15287.421 0f6fd5425fa626ad060658f9d77ce1de4ab840953fe7d3b9f0a858e555ce2af8
+TEACHER STEP VERIFIED D03 46 /48 15559.256 d3d2b6d6a9925ea621a2f202bd12b7e41cadab413afff6587499fcd2fcc8396a
+TEACHER STEP VERIFIED D03 47 /48 15830.887 4146cb8c45bf8c4550e9a687a610d61f06f6ec4f419ed8df71200c30d73d99b0
+TEACHER STEP VERIFIED D03 48 /48 16102.509 2f2afaa3544b89ff59be3f0f5e720dadcc5fb4c9349809d9052ab9211cd710dd
+window 0: 0-81, seed 0, chroma MAE 2.828->2.745
+CASE RESULT D03 0 16221.848265770997 f44ba6d195f13055246eec9e87b0a277f993ae1d89018918a6dfcb6dc0c375c4
+TEACHER CASES VERIFIED 3 /10

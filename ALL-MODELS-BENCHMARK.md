@@ -10,7 +10,7 @@
 | Additional Libra vs Phonon multilingual suite | 143 recorded cases = 142 actual outputs + 1 unsupported-language rejection; seven 120-second dialogues | Exact transcript and timing supplement published; originals retained in owner-held evidence archive | [All 143 cases](speech-benchmark/Libra-Phonon-143-cases.md) |
 | Text / class image generation | 372 original PNGs (370 of 370 planned primary + 2 supplemental) | 100% primary; 14 of 14 checkpoints complete | [Every prompt and original](README.md) · [2B Turbo](SeFi-2B-Turbo-comparison.md) |
 | Text-to-video generation | 20 original MP4s, 10 matched prompts × two models | 20/20 complete | [Complete comparison](video-benchmark/COMPARISON.md) |
-| Video editing | 42 actual cases, 40 blocked, 8 pending; 90 target | 42/90 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
+| Video editing | 43 actual cases, 40 blocked, 7 pending; 90 target | 43/90 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
 | Production voice assistant | Real prototype turns, ten scenarios, classroom and interpreter | Prototype only; real-device sustained and multilingual validation remains | [Prototype evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/benchmarks/prototype-v2/) |
 
 **Important:** speech counts are archived inventory, not a sum of independent model calls. Supplemental Libra audio is not counted in the baseline archive total. MatAnyone-E demo media is owner-held, not publicly redistributed; reports and allowable evidence are published. No model weights, secrets or private source files are part of the GitHub report. [Machine-readable scorecard](MODEL-SCORECARD.csv).
@@ -511,7 +511,7 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 | [CorridorKey 2.0](video-editing-benchmark/corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
 | Kiwi-Edit 5B | Reference-guided video editing | 0/10 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
 | VidDub 2-step | Audio-driven mouth edit | 10/10 | Complete | 10 exact BF16 outputs verified; latest D10 682.69 s inference. 0 student cases remain. |
-| VidDub-SFT 48-step | Audio-driven mouth edit | 2/10 | In progress | 2 exact 48-step BF16 outputs verified; latest D02 16912.75 s inference. 8 teacher cases remain. |
+| VidDub-SFT 48-step | Audio-driven mouth edit | 3/10 | In progress | 3 exact 48-step BF16 outputs verified; latest D03 16221.85 s inference. 7 teacher cases remain. |
 
 [MatAnyone-E originals/metrics and source notes](video-editing-benchmark/matanyone-e/README.md) · [HyperSwap actual synthetic test media and metrics](video-editing-benchmark/hyperswap-1c/README.md) · [Exact blockers, VidDub prepared scenarios](video-editing-benchmark/README.md). MatAnyone-E actual 774 frames and 422.002 s model / 514.030 s E2E; original publisher demo material/derived examples are retained privately, not redistributed. HyperSwap 240 frames, 489.407 s E2E, 0.490 FPS CPU. CorridorKey 2.0 also completed ten actual matched cases; [full report and original outputs](video-editing-benchmark/corridorkey/README.md). The student has one verified case, with nine remaining; no inference is claimed for the other five incomplete variants.
 
@@ -611,3 +611,8 @@ Final [four-way comparison](SeFi-four-way-comparison.md): 370/370 primary +2 sup
 ### VidDub-SFT teacher D02 actual result (2026-12-30 23:34 IST)
 
 [Original D02 source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D02-teacher/README.md). Exact native 48-step BF16 CFG2, seed0, 81 frames at 512×512/24 fps. Verified case inference 16912.746s, separate model load 81.271s; GPU0/1 peaks 9,565/8,507 MiB, max utilization 100%/100%. Output SHA `607db73f6b8ba6ec0fc57a2b230dac3049845a0e279128297bea32d800b95d35`; RGB MAE 2.1964/255; no formal lip-sync score. **10/10 student, 2/10 teacher; 42/90 actual video editing cases, 48 remaining (40 blocked + 8 VidDub).** Original verified checkpoint retrieved before next case.
+
+
+### VidDub-SFT teacher D03 actual result (31 December 2026, 09:33 IST)
+
+[Original D03 source, target audio, output, contact sheet and exact telemetry](video-editing-benchmark/viddub/D03-teacher/README.md). Exact native 48-step BF16 CFG2, seed0, 81 frames at 512×512/24 fps. Verified case inference 16221.848s, separate model load 75.737s; GPU0/1 peaks 9,565/8,507 MiB, max utilization 100%/100%. Output SHA `f44ba6d195f13055246eec9e87b0a277f993ae1d89018918a6dfcb6dc0c375c4`; RGB MAE 1.7655/255; no formal lip-sync score. **10/10 student, 3/10 teacher; 43/90 actual video editing cases, 47 remaining (40 blocked + 7 VidDub).** Original verified checkpoint retrieved before next case.

@@ -1,0 +1,77 @@
+{
+  "variant": "VidDub-SFT 48-step CFG2 BF16",
+  "case": "D03",
+  "fixture": {
+    "case": "D03",
+    "scenario": "Hindi, natural prior Phonon voice",
+    "source_video": "inputs/D03.mp4",
+    "video_sha256": "52fbf8ff34e7696b0cb490d76f1f9b8180106ae3da809c952dd4cfccad32e6ef",
+    "audio": "inputs/D03.wav",
+    "audio_sha256": "9eab10b3be12d8bb0df1f1b210cbd1e5d0299dbb1ae019aa9f35bfaff9224abc",
+    "speech_text": "समझाइए कि बारिश कैसे होती है।",
+    "language": "hi",
+    "tts": "Phonon 40M Hindi Q8",
+    "source_audio": "../s2s-studio/multilingual/evidence/hi-2-input.wav",
+    "source_audio_sha256": "84d1eb0357f34d4026c04dd1c06533f6f2e7768ba54cc83bb731324c16ed854b",
+    "tempo": 1,
+    "padded_to_seconds": 3.375,
+    "video_frames": 81,
+    "video_fps": 24,
+    "source_image": "../genfirst-benchmark/results/eit-shared-siglip/P04.png",
+    "source_image_sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "controlled_transform": "pan",
+    "description": "Fictional synthetic adult portrait video made with deterministic image transforms; no recorded actor or identity; original generated speech; no copyrighted music."
+  },
+  "seconds": 16221.848265770997,
+  "bytes": 291898,
+  "sha256": "f44ba6d195f13055246eec9e87b0a277f993ae1d89018918a6dfcb6dc0c375c4",
+  "frames_differed": 81,
+  "pixel_mae": 1.7654582992993264,
+  "pixel_changed_gt10_fraction": 0.012441046443986303,
+  "gpu": {
+    "0": {
+      "peak_mib": 9565,
+      "max_util": 100,
+      "active": 663
+    },
+    "1": {
+      "peak_mib": 8507,
+      "max_util": 100,
+      "active": 145
+    }
+  },
+  "gpu_samples": 823,
+  "attention_calls": 450,
+  "audio_pearson_zero_lag": 0.9997082136445454,
+  "audio_peak_lag_ms": 0.0,
+  "audio_samples": [
+    54000,
+    53931
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 512,
+    "height": 512,
+    "nb_read_frames": "81",
+    "r_frame_rate": "24/1",
+    "duration": "3.375000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "duration": "3.370667"
+  },
+  "checkpoint_bytes": 7525506,
+  "checkpoint_sha256": "03d81d24d5eda9f86f61a3dd77e3fdecc00c589ffa8bbc9c6e3c8f13ca2d3c22",
+  "completed": 3,
+  "head": "82f1e64c21309c50d9b09cf38d970674b5f41c2d",
+  "tree": "d6751a933743b14cb536bca40d8a1eb090961c8b",
+  "paired_student": {
+    "sha256": "f3bdc93bd29fbde3b40ab76c644e502a611ca00c4c779c0bba95ab5d9552c082",
+    "seconds": 675.276787062,
+    "rgb_mae_to_source": 1.75293618661386,
+    "changed_gt10_fraction": 0.012097912070191936,
+    "teacher_student_rgb_mae": 1.1485469017499759,
+    "teacher_over_student_wall_ratio": 24.02251725007334
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "completed": 3,
+  "rows": [
+    {
+      "case": "D01",
+      "exit": 0,
+      "seconds": 16257.831472744001,
+      "sha256": "300907bb44dff4acb25e9de49fe7c53dc1d8b252b5898214c996e1d8807e1278"
+    },
+    {
+      "case": "D02",
+      "exit": 0,
+      "seconds": 16912.745521547004,
+      "sha256": "607db73f6b8ba6ec0fc57a2b230dac3049845a0e279128297bea32d800b95d35"
+    },
+    {
+      "case": "D03",
+      "exit": 0,
+      "seconds": 16221.848265770997,
+      "sha256": "f44ba6d195f13055246eec9e87b0a277f993ae1d89018918a6dfcb6dc0c375c4"
+    }
+  ]
+}
