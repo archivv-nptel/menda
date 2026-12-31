@@ -1,6 +1,6 @@
 # Quick review — all model tests completed and remaining
 
-**Evidence snapshot: 31 December 2026, 13:18 IST (updated scope).** This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
+**Evidence snapshot: 31 December 2026, evening IST.** See the [complete updated year-end benchmark status](FINAL-BENCHMARK-STATUS-2026-12-31.md) for all model rows, exact pending assets, separate world cases and live GPU/TPU quota. This is a start-to-date review index, **not an assertion that every requested test is finished**. All results below are from actual preserved outputs or explicitly identified failures. The complete case-level benchmark remains in [ALL-MODELS-BENCHMARK.md](ALL-MODELS-BENCHMARK.md), and the [57-row scorecard](MODEL-SCORECARD.csv) contains exact measurements and evidence links.
 
 ## Dashboard
 
