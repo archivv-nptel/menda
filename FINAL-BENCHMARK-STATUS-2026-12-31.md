@@ -6,7 +6,7 @@
 
 A newly signed-in Kaggle account showed 45 hours available. User directed video editing first, scorecard next, and deferred Seoul/world-model work. TPU remains unused. A bounded interactive GPU preflight on two physical Tesla T4s (15,360 MiB/device, driver 580.178.04, CUDA capability 7.5) completed the two-stage cross-device tensor test. This demonstrates hardware availability, not model inference. All 15 approved metadata probes returned the same blockers: 5 GitHub release checks HTTP 200 with no assets; 10 exact ModelScope file-list checks HTTP 404. [Original downloaded receipt](video-editing-benchmark/dual-t4-preflight-2026-12-31.json), 3,745 bytes, SHA-256 `0303a34773d21821892ddff58d28a6517bc443f00241685dacb0591ef4042a4f`. This completed preflight was stopped to preserve GPU quota. Editing remains **43/55**, with 12 cases awaiting weights.
 
-For the remaining scorecard, official **Ming-3.0-tts-tiny** (7.9B total, 1.3B active) publisher ModelScope.cn listing was verified: 69 files, 18,006,965,456 bytes including 30 tensor shards. First shard direct 64-byte range HTTP 206 with no redirect. Publisher source pinned `c88c023ea6ccc08fd1e7a1d289cb6246c21deff1`. An interactive dual-T4 staging notebook has been requested; at last check it was queued waiting for the previous session's upload. No exact complete download or waveform yet, and the single-device publisher loader must be adapted for genuine two-GPU model partitioning and KDA runtime compatibility. Both LIVoice ModelScope.cn exact listings returned HTTP 404. No TPU run or new Seoul test.
+For the remaining scorecard, official **Ming-3.0-tts-tiny** (7.9B total, 1.3B active) publisher ModelScope.cn listing was verified: 69 entries (67 file blobs), 18,006,965,456 bytes including 30 tensor shards. First shard direct 64-byte range HTTP 206 with no redirect. Publisher source pinned `c88c023ea6ccc08fd1e7a1d289cb6246c21deff1`. An interactive dual-T4 staging notebook has been requested; at last check it was queued waiting for the previous session's upload. No exact complete download or waveform yet, and the single-device publisher loader must be adapted for genuine two-GPU model partitioning and KDA runtime compatibility. Both LIVoice ModelScope.cn exact listings returned HTTP 404. No TPU run or new Seoul test.
 
 The earlier dashboard below records the pre-continuation snapshot; these are the latest statuses for the new GPU job.
 
@@ -64,7 +64,7 @@ The old Seoul interactive session was stuck at “Waiting for previous session t
 | P1 | Seoul World Model v1 | 0/10 street-camera trajectories, original fixed prompts/settings | Exact authorized inputs, weights and mandatory guardrail assets; viable native BF16 GPU or verified genuine TPU port. Official code is CUDA/NCCL/Transformer Engine oriented. TPU compatibility diagnostic is not actual model inference. |
 | P2 | LIVoice-Simul 4B | Full translation suite | Approx. 14 GB full system, authorized checkpoint and adequate RAM/VRAM. |
 | P2 | LIVoice-Simul 0.6B | Actual English↔Chinese tests | Exact repository previously HTTP 404/API 401; official checkpoint needed. Do not claim unsupported Hindi/Bengali based on tests that did not run. |
-| P2 | Larger Ming 3.0 Tiny MoE | Matched long-form, multilingual TTS tests | Exact larger weights and sufficient hardware; dense 0.5B already tested. |
+| P2 | Larger Ming 3.0 Tiny MoE | Matched long-form, multilingual TTS tests | All 67 official file blobs verified; dual-T4 runtime compatibility and inference remain. Dense 0.5B already tested. |
 | Separate | Phonon Bengali | Unsupported probe established | No matching native Bengali checkpoint established. Use tested Libra/MMS alternative. |
 | Deferred | VidDub-SFT D04–D10 | **0 required** under 3-case revised teacher scope | D04 exact 8/48 checkpoint retained privately; do not resume unless scope explicitly expands. D01–D03 complete. |
 
@@ -162,7 +162,7 @@ The linked case-level sources link the precise prompts, input/output audio, orig
 | Qwen3-TTS 1.7B | Complete | 25 cases | 0.524x; English WER 3.58% | [Open evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/reports/major-tts-final-summary.csv) |
 | Breeze TTS 2 Q4_K | Complete | 17 cases | 0.362x; English WER 3.38% | [Open evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/reports/major-tts-final-summary.csv) |
 | OmniVoice Q8 | Complete | 31 cases | 0.142x; English WER 3.88% | [Open evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/reports/major-tts-final-summary.csv) |
-| Ming 3.0 larger Tiny MoE | Blocked | 0 verified | Hardware unavailable | [Open evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/MASTER_REPORT.md) |
+| Ming 3.0 larger Tiny MoE | Blocked / staging complete | 0 verified | All 67 official files staged; dual-T4 KDA/inference validation pending | [Open evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/MASTER_REPORT.md) |
 
 ### 3. Conversation and language models
 
@@ -256,7 +256,7 @@ The linked case-level sources link the precise prompts, input/output audio, orig
 | Kiwi-Edit 5B | 3 | Need authorized reference-conditioned exact checkpoint and dependencies. |
 | **Total video editing** | **12/55 remaining** | **43 actually completed; 12 blocked across four models**. |
 | Seoul World Model v1 (separate benchmark) | 10 of 10 | 91/101 combined world cases complete (MOSS 58, SeFi 23, FlashWorld 10); no native Seoul output. TPU compatibility retry canceled at the 13:15 IST deadline after no allocation. Evening live check still showed no active events and both sessions off. An independent empty TPU notebook showed queue position #1,933; it was also stopped, with 20 TPU hours unused. Dual-T4 measured 527.82s per scheduler step; projected denoising alone ~10h16m/case. |
-| Ming larger Tiny MoE | Full suite not yet run | Memory/weights needed, distinct from verified dense 0.5B. |
+| Ming larger Tiny MoE | Full suite not yet run | 67/67 files SHA-verified, 18.01 GB; dual-T4 runtime smoke and all synthesis tests remain, distinct from verified dense 0.5B. |
 | LIVoice-Simul 4B | Full suite not yet run | Full-system weights/runtime and sufficient GPU/RAM. |
 | LIVoice-Simul 0.6B | English↔Chinese tests not yet run | Exact checkpoint previously unavailable. |
 | Phonon Bengali | Unsupported, not counted as model failure queue | No native Bengali checkpoint established; use tested Libra or MMS for Bengali. |
@@ -272,3 +272,8 @@ The linked case-level sources link the precise prompts, input/output audio, orig
 - [All completed video-edit results](video-editing-benchmark/README.md)
 
 Do not add archived rows to image/video counts as a unique generation total. Normalized 120-second TTS copies are distinct from native recordings, ASR readback is not human speech quality, and blocked tests have no invented results. Model weights and credentials are excluded. No existing image, audio, video or result is altered by this index.
+
+## 31 December, 22:41 IST — Ming Tiny checkpoint recovered
+
+- Successfully recovered 38 complete publisher files from the earlier CPU interactive Kaggle session and independently verified all 38 SHA-256 digests. Completed the remaining 29 in isolated storage, verified their SHA-256 digests and atomically copied the new files into persistent Kaggle working storage. **67/67 official files, 18,006,965,456 bytes, zero digest mismatches.** The private notebook was still in CPU interactive mode; Quick Save #2 remained pending. No TPU was used.
+- [Exact 67-file checkpoint receipt](https://github.com/archivv-nptel/metest/blob/main/ming-tiny-2026-12-31/checkpoint-receipt.json) (SHA-256 `8d5b77d6e0f08d61cc0157b6cb66bf613b7165164f3967b5f25d4d6e7314c7b5`) and pinned publisher inference source `c88c023ea6ccc08fd1e7a1d289cb6246c21deff1` verified. The remaining GPU gate is actual BF16 chunk-KDA and whole-layer model parallel inference on both T4s. **No Ming Tiny waveform, speed measurement or benchmark result is claimed yet.** Existing completed counts and winners are unchanged. No model weights or credentials are published.
