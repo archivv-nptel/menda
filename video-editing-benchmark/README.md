@@ -1,18 +1,28 @@
 # Video editing benchmark — verified status (28 December 2026)
 
-Ten cases per requested variant; nine variants, 90 target cases. **43/90 completed** through actual inference. 40 cases across four models are blocked on permitted exact weights/hardware, and 7 paired VidDub cases remain, with all 10 student and 3 teacher cases complete on dual T4. Results are not fabricated or equated across unrelated tasks.
+**31 December 2026 scope revision (11:59 IST): 43/55 retained output targets verified; 12 tests remain.** At the owner's request, each of the four unfinished video-editing models now requires three distinct scenarios rather than ten. Existing 40 outputs from MatAnyone-E, HyperSwap, CorridorKey and VidDub student remain intact, and VidDub-SFT D01–D03 fulfill its revised three-case target. D04's exact 8/48-step checkpoint is preserved privately, with no completed output claimed; D04–D10 are deferred, not counted as completed. The earlier 43/90 figures below are historical, not the current target. Kaggle GPU quota shows zero hours remaining; TPU Seoul is a separate queued diagnostic.
+
+| Remaining model | Three test scenarios (planned, not run) | Exact blocker |
+|---|---|---|
+| GRNEdit-2B Stage-LoRA | Color/style instruction; object removal; background replacement | Full official Stage-LoRA checkpoint, HBQ video tokenizer and UMT5-XXL weights missing on authorized hosts. |
+| DreamID-V 1.3B DWPose | Frontal, head-turn, variable-light face replacement on fictional adults | Official dreamidv.pth, matching Wan2.1 VAE/T5 and DWPose compatibility. |
+| DirectSwap VACE/JoyAI | Hair/head swap, profile, occlusion on fictional adults | Exact research VACE adaptation or JoyAI LoRA plus matching base weights inaccessible. |
+| Kiwi-Edit 5B | Reference subject replacement; object replacement; background replacement | Exact reference-trained Diffusers checkpoint and matching dependencies inaccessible; adequate memory required. |
+
+
+Original target: ten per variant (90), with **43/90** actually completed. Revised target: **43/55** actual; twelve cases across four models await permitted exact weights and compatible hardware; VidDub student 10/10 and teacher 3/3 are complete under the revised scope. Results are not fabricated or equated across unrelated tasks.
 
 | Model / variant | Requested task | Actual tests | Status | Result / next requirement |
 |---|---|---:|---|---|
 | [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
-| GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/10 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
-| DreamID-V 1.3B DWPose | Face replacement | 0/10 | Weight source blocked | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. |
-| DirectSwap VACE / JoyAI | Head replacement | 0/10 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
+| GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
+| DreamID-V 1.3B DWPose | Face replacement | 0/3 | Weight source blocked | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. |
+| DirectSwap VACE / JoyAI | Head replacement | 0/3 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
-| Kiwi-Edit 5B | Reference-guided video editing | 0/10 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
+| Kiwi-Edit 5B | Reference-guided video editing | 0/3 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
 | VidDub 2-step | Audio-driven mouth edit | 10/10 | Complete | 10 exact BF16 outputs verified; latest D10 682.69 s inference. 0 student cases remain. |
-| VidDub-SFT 48-step | Audio-driven mouth edit | 3/10 | In progress | 3 exact 48-step BF16 outputs verified; latest D03 16221.85 s inference. 7 teacher cases remain. |
+| VidDub-SFT 48-step | Audio-driven mouth edit | 3/3 | Complete revised scope | 3 exact 48-step BF16 outputs; D04–D10 deferred, D04 checkpoint saved. |
 
 ## Source and access findings
 
@@ -55,7 +65,7 @@ VidDub and teacher official model manifests and six trained-component SHA-256 va
 
 ## Final CorridorKey result — 29 December 23:13 IST
 
-[Full case report and all source/original alpha and foreground output links](corridorkey/README.md): 10/10 full cases, 480 processed source frames, 960 decoded output frames (two streams), 288.538s dual-GPU wall, mean threshold IoU 97.80%, 5,649 MiB peak each. Original result archive SHA-256 `5fa3d2411feac9167c5167d3997c88fae2fe04af498e52f2908a66b5fbf430f1`. All source clips and exact ground truths under [fixtures](corridorkey-fixtures/README.md). These are controlled synthetic fixtures, not natural 4K footage. **Current status: 43/90 model cases completed, 47 remaining.**
+[Full case report and all source/original alpha and foreground output links](corridorkey/README.md): 10/10 full cases, 480 processed source frames, 960 decoded output frames (two streams), 288.538s dual-GPU wall, mean threshold IoU 97.80%, 5,649 MiB peak each. Original result archive SHA-256 `5fa3d2411feac9167c5167d3997c88fae2fe04af498e52f2908a66b5fbf430f1`. All source clips and exact ground truths under [fixtures](corridorkey-fixtures/README.md). These are controlled synthetic fixtures, not natural 4K footage. **Historical status before scope reduction: 43/90 model cases completed, 47 remaining.**
 
 
 ### VidDub student D01 actual result (30 December, 00:09 IST)
