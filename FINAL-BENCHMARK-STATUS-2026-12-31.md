@@ -2,6 +2,14 @@
 
 **Snapshot: 31 December 2026, evening IST.** Reconciled the published benchmark reports, model scorecard, case and audio indexes, VidDub teacher receipts, separate world-model report and latest live Kaggle account check. This is an evidence-based status report, not a claim that all requested work is complete. The source media and checkpoint receipts already archived remain unchanged. The 57-row scorecard covers the speech, image, video generation and video-editing project; the separate 101-case world benchmark is tracked independently.
 
+## Later evening update — GPU-only continuation
+
+A newly signed-in Kaggle account showed 45 hours available. User directed video editing first, scorecard next, and deferred Seoul/world-model work. TPU remains unused. A bounded interactive GPU preflight on two physical Tesla T4s (15,360 MiB/device, driver 580.178.04, CUDA capability 7.5) completed the two-stage cross-device tensor test. This demonstrates hardware availability, not model inference. All 15 approved metadata probes returned the same blockers: 5 GitHub release checks HTTP 200 with no assets; 10 exact ModelScope file-list checks HTTP 404. [Original downloaded receipt](video-editing-benchmark/dual-t4-preflight-2026-12-31.json), 3,745 bytes, SHA-256 `0303a34773d21821892ddff58d28a6517bc443f00241685dacb0591ef4042a4f`. This completed preflight was stopped to preserve GPU quota. Editing remains **43/55**, with 12 cases awaiting weights.
+
+For the remaining scorecard, official **Ming-3.0-tts-tiny** (7.9B total, 1.3B active) publisher ModelScope.cn listing was verified: 69 files, 18,006,965,456 bytes including 30 tensor shards. First shard direct 64-byte range HTTP 206 with no redirect. Publisher source pinned `c88c023ea6ccc08fd1e7a1d289cb6246c21deff1`. An interactive dual-T4 staging notebook has been requested; at last check it was queued waiting for the previous session's upload. No exact complete download or waveform yet, and the single-device publisher loader must be adapted for genuine two-GPU model partitioning and KDA runtime compatibility. Both LIVoice ModelScope.cn exact listings returned HTTP 404. No TPU run or new Seoul test.
+
+The earlier dashboard below records the pre-continuation snapshot; these are the latest statuses for the new GPU job.
+
 ## Executive status and decisions
 
 | Workstream | Completed / evidence | Outstanding |
