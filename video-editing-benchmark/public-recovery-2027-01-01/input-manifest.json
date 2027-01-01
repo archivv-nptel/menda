@@ -1,0 +1,158 @@
+[
+  {
+    "name": "V02.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-benchmark/fastframes-s/V02.mp4",
+    "sha256": "0de3fafb81aee2ccd8c18079ba6deaa0a74bcb5c6268f6bb09ce84549bacecc8",
+    "bytes": 974780,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 832,
+          "height": 480,
+          "r_frame_rate": "16/1",
+          "duration": "5.062500",
+          "nb_frames": "81"
+        }
+      ]
+    }
+  },
+  {
+    "name": "V04.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-benchmark/fastframes-s/V04.mp4",
+    "sha256": "c985d8c0d3b9b3d4e36fec1bffa55e47633139222301a0a0ee9b1be876843832",
+    "bytes": 1185525,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 832,
+          "height": 480,
+          "r_frame_rate": "16/1",
+          "duration": "5.062500",
+          "nb_frames": "81"
+        }
+      ]
+    }
+  },
+  {
+    "name": "V05.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-benchmark/fastframes-s/V05.mp4",
+    "sha256": "de0ed3ee5212423e82f8593509b27d03e59c5b7498c830dc92bc2dac63bc7928",
+    "bytes": 766920,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 832,
+          "height": 480,
+          "r_frame_rate": "16/1",
+          "duration": "5.062500",
+          "nb_frames": "81"
+        }
+      ]
+    }
+  },
+  {
+    "name": "V07.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-benchmark/fastframes-s/V07.mp4",
+    "sha256": "766f141199bc8d369075a579595eb5bff71495548cc6e046ae1906e36616769f",
+    "bytes": 832765,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 832,
+          "height": 480,
+          "r_frame_rate": "16/1",
+          "duration": "5.062500",
+          "nb_frames": "81"
+        }
+      ]
+    }
+  },
+  {
+    "name": "H01.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-editing-benchmark/hyperswap-1c/inputs/H01.mp4",
+    "sha256": "f9c10ab1b033a12f624f1598e8739f05a7eb1580d68196a9ec34988276a27f6d",
+    "bytes": 59439,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 512,
+          "height": 512,
+          "r_frame_rate": "12/1",
+          "duration": "2.000000",
+          "nb_frames": "24"
+        }
+      ]
+    }
+  },
+  {
+    "name": "H06.mp4",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-editing-benchmark/hyperswap-1c/inputs/H06.mp4",
+    "sha256": "129bbaa40895af41a681e3538bc6b656b2883803b8154dd0d58210af9238335f",
+    "bytes": 330965,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 512,
+          "height": 512,
+          "r_frame_rate": "12/1",
+          "duration": "2.000000",
+          "nb_frames": "24"
+        }
+      ]
+    }
+  },
+  {
+    "name": "man-b.png",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-editing-benchmark/hyperswap-1c/inputs/man-b.png",
+    "sha256": "03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba",
+    "bytes": 375533,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 512,
+          "height": 512,
+          "r_frame_rate": "25/1"
+        }
+      ]
+    }
+  },
+  {
+    "name": "woman-b.png",
+    "url": "https://raw.githubusercontent.com/archivv-nptel/menda/3725a4b5281502d0ec3f8f181bb48b01c4d3604c/video-editing-benchmark/hyperswap-1c/inputs/woman-b.png",
+    "sha256": "48efc635c961bfbdf2d6ece655378ac286086b89ae465cdba848d849196c7b34",
+    "bytes": 375372,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 512,
+          "height": 512,
+          "r_frame_rate": "25/1"
+        }
+      ]
+    }
+  }
+]
