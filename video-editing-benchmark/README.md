@@ -1,5 +1,7 @@
 # Video editing benchmark — verified status (28 December 2026)
 
+**2 January 2027 live update (00:02 IST): 44/55 video-editing cases verified (80.0%), 11 remaining.** DreamID-V now 1/3: exact D01 generated a 512×512, 21-frame, 12 FPS, 1.75 s clip in 1,375.22 s (20-step denoising 17m09s). [Original clip and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D01). D02 is running; D03 pending. Official public GRNEdit/Kiwi weights were verified in earlier attempts but no outputs yet; both 0/3. DirectSwap 0/3 gated; scorecard remains 50/57 fully complete, with DreamID now partial. Prior dated figures below are historical. No TPU/Seoul run.
+
 **31 December 2026 scope revision (11:59 IST): 43/55 retained output targets verified; 12 tests remain.** At the owner's request, each of the four unfinished video-editing models now requires three distinct scenarios rather than ten. Existing 40 outputs from MatAnyone-E, HyperSwap, CorridorKey and VidDub student remain intact, and VidDub-SFT D01–D03 fulfill its revised three-case target. D04's exact 8/48-step checkpoint is preserved privately, with no completed output claimed; D04–D10 are deferred, not counted as completed. The earlier 43/90 figures below are historical, not the current target. Evening live Kaggle check: GPU T4×2 has 0/45 hours remaining; TPU v5e-8 has its full 20 hours unused. Both sessions are off, no active events, no queue position. Seoul remains 0/10 in the separate world benchmark. See [updated comprehensive status](../FINAL-BENCHMARK-STATUS-2026-12-31.md).
 
 | Remaining model | Three test scenarios (planned, not run) | Exact blocker |
@@ -10,13 +12,13 @@
 | Kiwi-Edit 5B | Reference subject replacement; object replacement; background replacement | Exact reference-trained Diffusers checkpoint and matching dependencies inaccessible; adequate memory required. |
 
 
-Original target: ten per variant (90), with **43/90** actually completed. Revised target: **43/55** actual; twelve cases across four models await permitted exact weights and compatible hardware; VidDub student 10/10 and teacher 3/3 are complete under the revised scope. Results are not fabricated or equated across unrelated tasks.
+Original target: ten per variant (90), with **43/90** actually completed. Revised target: **44/55** actual; eleven cases across four models outstanding; VidDub student 10/10 and teacher 3/3 are complete under the revised scope. Results are not fabricated or equated across unrelated tasks.
 
 | Model / variant | Requested task | Actual tests | Status | Result / next requirement |
 |---|---|---:|---|---|
 | [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
 | GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
-| DreamID-V 1.3B DWPose | Face replacement | 0/3 | Weight source blocked | DreamID-V exact checkpoint + Wan2.1 VAE/T5 + DWPose. |
+| DreamID-V 1.3B DWPose | Face replacement | 1/3 | Partial | D01 verified, D02/D03 pending. |
 | DirectSwap VACE / JoyAI | Head replacement | 0/3 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |

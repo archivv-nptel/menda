@@ -1,0 +1,31 @@
+{
+  "model": "dream",
+  "case": "D01",
+  "status": "ok",
+  "file": "dream/D01/output.mp4",
+  "sha256": "21eea755f6d15f7fa45f8c4b32502758cb3369576c71ea2b9e7d8163021c1a50",
+  "bytes": 341710,
+  "video": {
+    "codec_type": "video",
+    "width": 512,
+    "height": 512,
+    "r_frame_rate": "12/1",
+    "duration": "1.750000",
+    "nb_read_frames": "21"
+  },
+  "wall_s": 1375.218591821,
+  "hardware": [
+    "0, Tesla T4, 15360, 0, 0, 580.178.04",
+    "1, Tesla T4, 15360, 0, 0, 580.178.04"
+  ],
+  "input": "H01.mp4",
+  "prepared_input_sha256": "42584cadab99624537f38e6c0b025382c6a22d5da01cf3af0ea1a6a71f016052",
+  "reference": "woman-b.png",
+  "scenario": "Static frontal synthetic adult",
+  "steps": 20,
+  "seed": 42,
+  "frame_num": 21,
+  "sample_fps": 12,
+  "source_commit": "9b589940577559c91481fb3a13bae000a55f97a1",
+  "precision": "publisher checkpoint; T5 GPU1, DiT/VAE GPU0; length-aware chunked SDPA fallback"
+}
