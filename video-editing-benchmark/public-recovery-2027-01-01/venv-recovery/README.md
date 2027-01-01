@@ -1,0 +1,7 @@
+# Dual T4 video stage environment recovery (Jan 1, 2027)
+
+The prior interactive run downloaded and hashed all required public weights. GRNEdit: 6 files / 23,728,800,394 B; DreamID-V: 10 / 19,097,913,106 B; Kiwi-Edit: 35 / 20,415,709,315 B. All listed publisher SHA-256 values matched. No gated weights were used. All three failed at the same prerequisite before inference: Python 3.13.16 `python -m venv --system-site-packages` returned 1 because its `ensurepip --upgrade --default-pip` subprocess failed. 0/3 videos per model. Runner parent exit 0 is not an inference pass.
+
+[Actual original per-model logs, metadata and receipts](video-stage-diagnostic.zip), archive SHA256 `ad1c76caff44283fed48e1ae95128b3327a3feef78eaa3cad174242b489db69d`. The archive has 12 verified entries. No output was fabricated.
+
+Recovery: `python -m venv --without-pip --system-site-packages`; the actual isolated interpreter imported the preinstalled Torch 2.11.0+cu130 and detected 2 CUDA GPUs; inherited pip 26.2.2 worked. The patched runner simply skips broken ensurepip and moves package installation ahead of weight downloads. Exact model names, checkpoint pins, input prompts, seed, inference settings, per-case receipt logic unchanged. [Patched runner](run_public_video_v2.py), SHA256 `cbee44e005348b8cb0d0ff3dab1aaa7d6d559ff5a9bb9fc33527b89feb05211c`. Run launched in same allocated dual T4 interactive session; inference not yet verified. No persistence, no additional GPU session, no TPU. Ming Tiny verified 22/22 and already backed up.
