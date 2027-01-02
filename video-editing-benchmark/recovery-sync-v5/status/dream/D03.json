@@ -1,1 +1,1 @@
-{"case": "D03", "elapsed_s": 1190.8, "model": "dream", "phase": "denoising", "sha256": "2f39ee6fbe7f1fdb8fc000699bb365591dcfb6af38eace00260457975bf5a723", "step": 20, "total_steps": 20, "utc": "2027-01-02T07:35:07.626480+00:00"}
+{"case": "D03", "elapsed_s": 1228.14, "model": "dream", "phase": "complete", "sha256": "00def109f418a647919b14302a83721a9fb6546244039fb8d36c70d920ae7729", "step": 20, "total_steps": 20, "utc": "2027-01-02T07:35:44.960758+00:00"}
