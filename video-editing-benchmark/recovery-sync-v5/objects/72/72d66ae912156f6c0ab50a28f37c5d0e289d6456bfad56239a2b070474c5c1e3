@@ -1,0 +1,218 @@
+EXEC ['/usr/bin/python3', '-m', 'venv', '--without-pip', '--system-site-packages', '/kaggle/temp/remaining_public_video/dream/env']
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '-m', 'pip', 'install', '--disable-pip-version-check', '--find-links', '/kaggle/input/notebooks/rejoansardar/private-video-benchmark-cache-grn-editor/wheels', 'opencv-python>=4.9.0.80', 'diffusers==0.35.2', 'transformers==4.49.0', 'tokenizers==0.21.4', 'accelerate==1.11.0', 'tqdm', 'imageio', 'onnxruntime', 'easydict', 'ftfy', 'dashscope', 'imageio-ffmpeg', 'numpy>=2.1,<3', 'sentencepiece==0.2.2', 'decord==0.6.0']
+Looking in links: /kaggle/input/notebooks/rejoansardar/private-video-benchmark-cache-grn-editor/wheels
+Requirement already satisfied: opencv-python>=4.9.0.80 in /usr/local/lib/python3.13/dist-packages (4.14.0.94)
+Collecting diffusers==0.35.2
+  Downloading diffusers-0.35.2-py3-none-any.whl.metadata (20 kB)
+Collecting transformers==4.49.0
+  Downloading transformers-4.49.0-py3-none-any.whl.metadata (44 kB)
+Collecting tokenizers==0.21.4
+  Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting accelerate==1.11.0
+  Downloading accelerate-1.11.0-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (4.67.3)
+Requirement already satisfied: imageio in /usr/local/lib/python3.13/dist-packages (2.38.1)
+Collecting onnxruntime
+  Downloading onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Requirement already satisfied: easydict in /usr/local/lib/python3.13/dist-packages (1.13)
+Collecting ftfy
+  Downloading ftfy-6.3.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting dashscope
+  Downloading dashscope-2.2.0-py3-none-any.whl.metadata (43 kB)
+Requirement already satisfied: imageio-ffmpeg in /usr/local/lib/python3.13/dist-packages (0.6.0)
+Requirement already satisfied: numpy<3,>=2.1 in /usr/local/lib/python3.13/dist-packages (2.1.3)
+Requirement already satisfied: sentencepiece==0.2.2 in /usr/local/lib/python3.13/dist-packages (0.2.2)
+Collecting decord==0.6.0
+  Downloading decord-0.6.0-py3-none-manylinux2010_x86_64.whl.metadata (422 bytes)
+Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (8.9.0)
+Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (4.2.4)
+Requirement already satisfied: huggingface-hub>=0.34.0 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (1.33.0)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (2025.11.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (2.34.2)
+Requirement already satisfied: safetensors>=0.3.1 in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (0.8.0)
+Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from diffusers==0.35.2) (13.0.0)
+Collecting huggingface-hub>=0.34.0 (from diffusers==0.35.2)
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.49.0) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.49.0) (6.0.3)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.11.0) (5.9.5)
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from accelerate==1.11.0) (2.11.0+cu130)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.2) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.2) (1.7.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub>=0.34.0->diffusers==0.35.2) (4.16.0)
+Requirement already satisfied: flatbuffers in /usr/local/lib/python3.13/dist-packages (from onnxruntime) (25.12.19)
+Requirement already satisfied: protobuf>=4.25.8 in /usr/local/lib/python3.13/dist-packages (from onnxruntime) (7.36.2)
+Requirement already satisfied: wcwidth in /usr/local/lib/python3.13/dist-packages (from ftfy) (0.9.3)
+Requirement already satisfied: aiohttp in /usr/local/lib/python3.13/dist-packages (from dashscope) (3.14.5)
+Requirement already satisfied: websocket-client in /usr/local/lib/python3.13/dist-packages (from dashscope) (1.9.2)
+Requirement already satisfied: cryptography in /usr/local/lib/python3.13/dist-packages (from dashscope) (50.0.2)
+Requirement already satisfied: certifi>=2024.7.4 in /usr/local/lib/python3.13/dist-packages (from dashscope) (2026.10.23)
+Requirement already satisfied: typer>=0.9.0 in /usr/local/lib/python3.13/dist-packages (from dashscope) (0.27.3)
+Requirement already satisfied: rich>=13.0.0 in /usr/local/lib/python3.13/dist-packages (from dashscope) (13.9.4)
+Requirement already satisfied: httpx>=0.27.0 in /usr/local/lib/python3.13/dist-packages (from dashscope) (0.28.1)
+Collecting httpx-sse>=0.4.0 (from dashscope)
+  Downloading httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: tiktoken in /usr/local/lib/python3.13/dist-packages (from dashscope) (0.14.0)
+Requirement already satisfied: pydantic>=2.0 in /usr/local/lib/python3.13/dist-packages (from dashscope) (2.14.1)
+Requirement already satisfied: tenacity in /usr/local/lib/python3.13/dist-packages (from dashscope) (9.1.4)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx>=0.27.0->dashscope) (4.15.1)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx>=0.27.0->dashscope) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx>=0.27.0->dashscope) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx>=0.27.0->dashscope) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.0->dashscope) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.1 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.0->dashscope) (2.50.1)
+Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.0->dashscope) (0.4.4)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.0.0->dashscope) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.0.0->dashscope) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich>=13.0.0->dashscope) (0.1.2)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.2)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.11.0) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.11.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch>=2.0.0->accelerate==1.11.0) (1.8.4)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch>=2.0.0->accelerate==1.11.0) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer>=0.9.0->dashscope) (1.5.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer>=0.9.0->dashscope) (0.0.5)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (7.2.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp->dashscope) (1.25.1)
+Requirement already satisfied: cffi>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from cryptography->dashscope) (2.1.1)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi>=2.0.0->cryptography->dashscope) (3.12)
+Requirement already satisfied: zipp>=3.20 in /usr/local/lib/python3.13/dist-packages (from importlib_metadata->diffusers==0.35.2) (4.1.2)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch>=2.0.0->accelerate==1.11.0) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.2) (3.4.9)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->diffusers==0.35.2) (2.8.0)
+Downloading diffusers-0.35.2-py3-none-any.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 11.1 MB/s  0:00:00
+Downloading transformers-4.49.0-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 53.8 MB/s  0:00:00
+Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 64.4 MB/s  0:00:00
+Downloading accelerate-1.11.0-py3-none-any.whl (375 kB)
+Downloading decord-0.6.0-py3-none-manylinux2010_x86_64.whl (13.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 107.4 MB/s  0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 14.0 MB/s  0:00:00
+Downloading onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 133.9 MB/s  0:00:00
+Downloading ftfy-6.3.1-py3-none-any.whl (44 kB)
+Downloading dashscope-2.2.0-py3-none-any.whl (983 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 983.2/983.2 kB 28.4 MB/s  0:00:00
+Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+Installing collected packages: onnxruntime, httpx-sse, ftfy, decord, huggingface-hub, tokenizers, diffusers, transformers, dashscope, accelerate
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface_hub 1.33.0
+    Not uninstalling huggingface-hub at /usr/local/lib/python3.13/dist-packages, outside environment /kaggle/temp/remaining_public_video/dream/env
+    Can't uninstall 'huggingface_hub'. No files were found to uninstall.
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.3
+    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /kaggle/temp/remaining_public_video/dream/env
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: diffusers
+    Found existing installation: diffusers 0.42.0
+    Not uninstalling diffusers at /usr/local/lib/python3.13/dist-packages, outside environment /kaggle/temp/remaining_public_video/dream/env
+    Can't uninstall 'diffusers'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.20.2
+    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /kaggle/temp/remaining_public_video/dream/env
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.15.0
+    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /kaggle/temp/remaining_public_video/dream/env
+    Can't uninstall 'accelerate'. No files were found to uninstall.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+Successfully installed accelerate-1.11.0 dashscope-2.2.0 decord-0.6.0 diffusers-0.35.2 ftfy-6.3.1 httpx-sse-0.4.3 huggingface-hub-0.36.2 onnxruntime-1.32.0 tokenizers-0.21.4 transformers-4.49.0
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '-c', 'import torch; print("RUNTIME_CUDA",torch.__version__,torch.cuda.device_count());assert torch.cuda.device_count()==2']
+RUNTIME_CUDA 2.11.0+cu130 2
+EXEC ['git', 'clone', '--filter=blob:none', '--no-checkout', 'https://github.com/bytedance/DreamID-V.git', '/kaggle/temp/remaining_public_video/dream/D02/src']
+Cloning into '/kaggle/temp/remaining_public_video/dream/D02/src'...
+EXEC ['git', '-C', '/kaggle/temp/remaining_public_video/dream/D02/src', 'checkout', '--detach', '9b589940577559c91481fb3a13bae000a55f97a1']
+HEAD is now at 9b58994 Update README.md
+DWPose audited: no MediaPipe imports in selected path
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dreamidv.pth 6855782629
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dw-ll_ucoco_384.onnx 134399116
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V yolox_l.onnx 216746733
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B Wan2.1_VAE.pth 507609880
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B config.json 249
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/special_tokens_map.json 6623
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/spiece.model 4548313
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer.json 16837417
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer_config.json 61728
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B models_t5_umt5-xxl-enc-bf16.pth 11361920418
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '/kaggle/temp/remaining_public_runbook/dream_preencode_v5.py', '/kaggle/temp/remaining_public_video/dream/D02/wan', '/kaggle/temp/remaining_public_video/dream/D02/shared-context.pt']
+/kaggle/temp/remaining_public_video/dream/D02/src/dreamidv_wan/modules/model.py:29: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/kaggle/temp/remaining_public_video/dream/D02/src/dreamidv_wan/modules/model.py:40: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+DREAM_EXACT_CONTEXT_UPLOADED f0abd7a04d9f85cc7eb4561cc82d8e0785550709f0db436dbcb96494e33aa01f
+EXEC ['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', '/kaggle/working/remaining_public_video/inputs/V02.mp4', '-t', '2', '-vf', 'fps=12', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '/kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4']
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '/kaggle/temp/remaining_public_runbook/exact_worker.py', '/kaggle/temp/remaining_public_video/dream/D02/src/generate_dreamidv_dwpose.py', '--size', '832*480', '--ckpt_dir', '/kaggle/temp/remaining_public_video/dream/D02/wan', '--dreamidv_ckpt', '/kaggle/temp/remaining_public_video/dream/D02/checkpoints/dreamidv.pth', '--ref_image', '/kaggle/working/remaining_public_video/inputs/woman-b.png', '--ref_video', '/kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4', '--sample_steps', '20', '--base_seed', '42', '--frame_num', '21', '--sample_fps', '12', '--offload_model', 'true', '--save_file', '/kaggle/working/remaining_public_video/dream/D02/output.mp4']
+[]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798871157.545763     231 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Reading video: /kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4
+Original Info -> Size: 832x480, FPS: 12.0, Frames: 24
+Using device: cuda
+Processing frames for Pose & Face Mask...
+Saving Pose Video to /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_pose.mp4...
+Saving video to /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_pose.mp4...
+Saving Face Mask Video to /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_mask.mp4...
+Saving video to /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_mask.mp4...
+DWPose Generation Done!
+[Rank 0] DWPose Success: /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_pose.mp4
+ori_path /kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4
+mask_path /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_mask.mp4
+pose_path /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_pose.mp4
+SOFT_EXIT_CHECKPOINT_UPLOADED
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '-c', 'import torch; print("RUNTIME_CUDA",torch.__version__,torch.cuda.device_count());assert torch.cuda.device_count()==2']
+RUNTIME_CUDA 2.11.0+cu130 2
+EXEC ['git', '-C', '/kaggle/temp/remaining_public_video/dream/D02/src', 'checkout', '--detach', '9b589940577559c91481fb3a13bae000a55f97a1']
+HEAD is now at 9b58994 Update README.md
+DWPose audited: no MediaPipe imports in selected path
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dreamidv.pth 6855782629
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dw-ll_ucoco_384.onnx 134399116
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V yolox_l.onnx 216746733
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B Wan2.1_VAE.pth 507609880
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B config.json 249
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/special_tokens_map.json 6623
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/spiece.model 4548313
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer.json 16837417
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer_config.json 61728
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B models_t5_umt5-xxl-enc-bf16.pth 11361920418
+EXEC ['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', '/kaggle/working/remaining_public_video/inputs/V02.mp4', '-t', '2', '-vf', 'fps=12', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '/kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4']
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '/kaggle/temp/remaining_public_runbook/exact_worker.py', '/kaggle/temp/remaining_public_video/dream/D02/src/generate_dreamidv_dwpose.py', '--size', '832*480', '--ckpt_dir', '/kaggle/temp/remaining_public_video/dream/D02/wan', '--dreamidv_ckpt', '/kaggle/temp/remaining_public_video/dream/D02/checkpoints/dreamidv.pth', '--ref_image', '/kaggle/working/remaining_public_video/inputs/woman-b.png', '--ref_video', '/kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4', '--sample_steps', '20', '--base_seed', '42', '--frame_num', '21', '--sample_fps', '12', '--offload_model', 'true', '--save_file', '/kaggle/working/remaining_public_video/dream/D02/output.mp4']
+[]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798873569.928985     457 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[Rank 0] Files exist, skipping generation: /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_mask.mp4
+ori_path /kaggle/working/remaining_public_video/dream/D02/input-12fps-2s.mp4
+mask_path /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_mask.mp4
+pose_path /kaggle/working/remaining_public_video/dream/D02/temp_generated/input-12fps-2s_pose.mp4
+Save file: /kaggle/working/remaining_public_video/dream/D02/output.mp4
+CASE_VERIFIED dream D02 8188a619ac0dca7763004795877d19f8644da747e0e0350c0c6adcdc922d0754 READY_FOR_OFF_VM_BACKUP /kaggle/working/remaining_public_video/ready/dream-D02.zip
