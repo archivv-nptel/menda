@@ -1,0 +1,8 @@
+# V5 checkpointed recovery (in progress)
+Prepared Jan 2 after the sixth interactive T4 cancellation. Starting count 44/55 editing (Dream 1/3; GRN/Kiwi/DirectSwap 0/3); no completed case is rerun.
+- The private CPU notebook version (391685982) logged `CACHE_COMPLETE 10 19097913106` at 144.1s, before the output persisted. Its exact T5 binary is SHA-256 7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d, shared with GRN.
+- GPU work is held until private cache presence and authenticated durable upload are verified. Do not use revoked tokens. A restricted Kaggle Secret `BENCH_GITHUB_TOKEN` must be enabled; use only for this benchmark's GitHub artifacts. No tokens in code or reports.
+- Off-VM sync: immutable SHA-256 chunks, index-last commits, all hashes verified on read, no force push. Simulated storage upload/restore/corruption test passed; real Kaggle write still pending.
+- Kiwi resume hook preserves exact Euler arithmetic and saves step index, full source/reference conditioning, timesteps/sigmas, latent, CPU/GPU RNG. Publisher source anchor and syntax checked, **GPU matched continuous/resume numerical validation pending**. Partial adapter integration; do not claim zero lost work yet.
+- Cache mount helper checks receipts and exact hashes including explicitly identical shared T5, refuses missing assets. No silent fallback to a different checkpoint.
+- Remaining: other CPU cache shards; pin wheel dependencies on same runtime; integrate driver that enforces 34-minute guard and off-VM status every 60s; Dream UniPC multistep state and exact preencoding; GRN scheduler state; prove per-GPU memory budget before any two-case parallel run. No GPU or TPU launched during cache prep.
