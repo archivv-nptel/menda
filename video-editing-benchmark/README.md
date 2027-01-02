@@ -1,5 +1,7 @@
 # Video editing benchmark — verified status (28 December 2026)
 
+**2 January 2027 live update (12:41 IST): 45/55 verified editing cases (81.8%), 10 remaining.** DreamID-V D02 completed by resuming the durable step-18/20 checkpoint on the same interactive dual Tesla T4 session. Independent SHA-256, full FFmpeg decode and frame count verified: 832×480 H.264, 21 frames at 12 fps, 1.75 s. [D02 original video and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D02). DreamID 2/3; D03 running; GRNEdit 0/3, Kiwi 0/3, DirectSwap 0/3 gated. Overall scorecard 50/57 fully complete. Earlier updates are historical. No TPU/Seoul run.
+
 **2 January 2027 live update (02:31 IST): Kaggle V4 session cancelled; no new verified output.** The fourth interactive dual-T4 session was Running at 02:03 IST with Kiwi elapsed 1,778 s, GPU0 11,265/15,360 MiB and 100% utilization, GPU1 12,859/15,360 MiB and 0% instantaneous utilization. At 02:31 the dashboard showed Cancelled, 0 active events and Draft Session off; no reason was displayed. No downloadable new output/latent/log could be recovered through the editor's refreshed output listing. No persistence was enabled. Quota was 43h03m used of 45h (1h57m remaining), 42m more than the previous session. No additional retry launched without new evidence or a specific fix. **44/55 verified editing cases**: DreamID-V 1/3 (D01 preserved), GRNEdit 0/3, Kiwi-Edit 0/3, DirectSwap 0/3 gated. D02/D03 are not running. Scorecard remains 50/57 fully complete. Earlier OOM diagnostics and V4 patches remain [archived here](https://github.com/archivv-nptel/menda/tree/a17d9d92fb836380d8f3919b2521d4323561ae15/video-editing-benchmark/public-recovery-2027-01-01/venv-recovery/v4). Colab fallback was not authenticated; no alternative GPU session has been verified. Older live updates below are historical. No TPU/Seoul launch.
 
 **2 January 2027 live update (00:02 IST): 44/55 video-editing cases verified (80.0%), 11 remaining.** DreamID-V now 1/3: exact D01 generated a 512×512, 21-frame, 12 FPS, 1.75 s clip in 1,375.22 s (20-step denoising 17m09s). [Original clip and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D01). D02 is running; D03 pending. Official public GRNEdit/Kiwi weights were verified in earlier attempts but no outputs yet; both 0/3. DirectSwap 0/3 gated; scorecard remains 50/57 fully complete, with DreamID now partial. Prior dated figures below are historical. No TPU/Seoul run.
@@ -14,13 +16,13 @@
 | Kiwi-Edit 5B | Reference subject replacement; object replacement; background replacement | Exact reference-trained Diffusers checkpoint and matching dependencies inaccessible; adequate memory required. |
 
 
-Original target: ten per variant (90), with **43/90** actually completed. Revised target: **44/55** actual; eleven cases across four models outstanding; VidDub student 10/10 and teacher 3/3 are complete under the revised scope. Results are not fabricated or equated across unrelated tasks.
+Original target: ten per variant (90), with **43/90** actually completed. Revised target: **45/55** actual; ten cases across four models outstanding; VidDub student 10/10 and teacher 3/3 are complete under the revised scope. Results are not fabricated or equated across unrelated tasks.
 
 | Model / variant | Requested task | Actual tests | Status | Result / next requirement |
 |---|---|---:|---|---|
 | [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
 | GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
-| DreamID-V 1.3B DWPose | Face replacement | 1/3 | Partial | D01 verified, D02/D03 pending. |
+| DreamID-V 1.3B DWPose | Face replacement | 2/3 | Partial | D01 and D02 verified; D03 running. |
 | DirectSwap VACE / JoyAI | Head replacement | 0/3 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |

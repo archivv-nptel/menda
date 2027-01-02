@@ -1,5 +1,7 @@
 # AI model benchmark — complete start-to-date comparison and remaining-test register
 
+**2 January 2027 live update (12:41 IST): 45/55 verified editing cases (81.8%), 10 remaining.** DreamID-V D02 completed by resuming the durable step-18/20 checkpoint on the same interactive dual Tesla T4 session. Independent SHA-256, full FFmpeg decode and frame count verified: 832×480 H.264, 21 frames at 12 fps, 1.75 s. [D02 original video and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D02). DreamID 2/3; D03 running; GRNEdit 0/3, Kiwi 0/3, DirectSwap 0/3 gated. Overall scorecard 50/57 fully complete. Earlier updates are historical. No TPU/Seoul run.
+
 **2 January 2027 live update (00:02 IST): 44/55 video-editing cases verified (80.0%), 11 remaining.** DreamID-V now 1/3: exact D01 generated a 512×512, 21-frame, 12 FPS, 1.75 s clip in 1,375.22 s (20-step denoising 17m09s). [Original clip and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D01). D02 is running; D03 pending. Official public GRNEdit/Kiwi weights were verified in earlier attempts but no outputs yet; both 0/3. DirectSwap 0/3 gated; scorecard remains 50/57 fully complete, with DreamID now partial. Prior dated figures below are historical. No TPU/Seoul run.
 
 **31 December 2026 scope revision (11:59 IST): 43/55 retained output targets verified; 12 tests remain.** At the owner's request, each of the four unfinished video-editing models now requires three distinct scenarios rather than ten. Existing 40 outputs from MatAnyone-E, HyperSwap, CorridorKey and VidDub student remain intact, and VidDub-SFT D01–D03 fulfill its revised three-case target. D04's exact 8/48-step checkpoint is preserved privately, with no completed output claimed; D04–D10 are deferred, not counted as completed. The earlier 43/90 figures below are historical, not the current target. Evening live Kaggle check: GPU T4×2 has 0/45 hours remaining; TPU v5e-8 has its full 20 hours unused. Both sessions are off, no active events, no queue position. Seoul remains 0/10 in the separate world benchmark. See [updated comprehensive status](FINAL-BENCHMARK-STATUS-2026-12-31.md).
@@ -22,7 +24,7 @@
 | Additional Libra vs Phonon multilingual suite | 143 recorded cases = 142 actual outputs + 1 unsupported-language rejection; seven 120-second dialogues | Exact transcript and timing supplement published; originals retained in owner-held evidence archive | [All 143 cases](speech-benchmark/Libra-Phonon-143-cases.md) |
 | Text / class image generation | 372 original PNGs (370 of 370 planned primary + 2 supplemental) | 100% primary; 14 of 14 checkpoints complete | [Every prompt and original](README.md) · [2B Turbo](SeFi-2B-Turbo-comparison.md) |
 | Text-to-video generation | 20 original MP4s, 10 matched prompts × two models | 20/20 complete | [Complete comparison](video-benchmark/COMPARISON.md) |
-| Video editing | 44 actual cases, 11 remaining; revised 55 target | 44/55 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
+| Video editing | 45 actual cases, 10 remaining; revised 55 target | 45/55 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
 | Production voice assistant | Real prototype turns, ten scenarios, classroom and interpreter | Prototype only; real-device sustained and multilingual validation remains | [Prototype evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/benchmarks/prototype-v2/) |
 
 **Important:** speech counts are archived inventory, not a sum of independent model calls. Supplemental Libra audio is not counted in the baseline archive total. MatAnyone-E demo media is owner-held, not publicly redistributed; reports and allowable evidence are published. No model weights, secrets or private source files are part of the GitHub report. [Machine-readable scorecard](MODEL-SCORECARD.csv).
@@ -517,7 +519,7 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 |---|---|---:|---|---|
 | [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
 | GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
-| DreamID-V 1.3B DWPose | Face replacement | 1/3 | Partial | D01 verified, D02/D03 pending. |
+| DreamID-V 1.3B DWPose | Face replacement | 2/3 | Partial | D01 and D02 verified; D03 running. |
 | DirectSwap VACE / JoyAI | Head replacement | 0/3 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](video-editing-benchmark/corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
@@ -532,7 +534,7 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 | Priority | Model or system | Remaining concrete work | Acceptance / gating |
 |---|---|---|---|
 | P1 | GRNEdit-2B Stage-LoRA | 3 instruction editing tests | Publisher official full stage checkpoint or verified split, HBQ tokenizer and UMT5-XXL; source unavailable through approved hosts. |
-| P1 | DreamID-V 1.3B DWPose | 3 face-replacement cases using fictional adults | Exact dreamidv.pth + Wan2.1 VAE/T5, DWPose, viable GPU. |
+| P1 | DreamID-V 1.3B DWPose | 1 remaining face-replacement case (D03) | Exact dreamidv.pth + Wan2.1 VAE/T5, DWPose, viable GPU. |
 | P1 | DirectSwap 1.3B VACE / JoyAI | 3 full head/hair cases | Exact VACE adaptation or JoyAI LoRA/base from authorized source, research license. |
 | P1 | Kiwi-Edit 5B | 3 reference-guided V2V cases | Exact reference-trained model dependencies, authorized weights, sufficient VRAM. |
 | P1 | VidDub 2-step / VidDub-SFT 48-step | Three teacher pairs completed; seven teacher pairs deferred; ten student outputs retained | Official pinned publisher manifests and checksums verified; download exact matching VAE/T5/Whisper, validate T4 runtime or compatible GPU; no unauthorized mirror substitutions. |

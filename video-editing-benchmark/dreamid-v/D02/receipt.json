@@ -1,0 +1,31 @@
+{
+  "model": "dream",
+  "case": "D02",
+  "status": "ok",
+  "file": "dream/D02/output.mp4",
+  "sha256": "8188a619ac0dca7763004795877d19f8644da747e0e0350c0c6adcdc922d0754",
+  "bytes": 1028419,
+  "video": {
+    "codec_type": "video",
+    "width": 832,
+    "height": 480,
+    "r_frame_rate": "12/1",
+    "duration": "1.750000",
+    "nb_read_frames": "21"
+  },
+  "wall_s": 330.383264048,
+  "hardware": [
+    "0, Tesla T4, 15360, 0, 100, 580.178.04",
+    "1, Tesla T4, 15360, 0, 0, 580.178.04"
+  ],
+  "input": "V02.mp4",
+  "prepared_input_sha256": "7151633d1401107412c48962415dfb5db69de77c8b213fe8b7a75847642a009f",
+  "reference": "woman-b.png",
+  "scenario": "Synthetic adult sipping and moving her head; actual motion to be reviewed",
+  "steps": 20,
+  "seed": 42,
+  "frame_num": 21,
+  "sample_fps": 12,
+  "source_commit": "9b589940577559c91481fb3a13bae000a55f97a1",
+  "precision": "publisher checkpoint; isolated T5 GPU1 subprocess, DiT/VAE physical GPU0; length-aware chunked SDPA fallback"
+}
