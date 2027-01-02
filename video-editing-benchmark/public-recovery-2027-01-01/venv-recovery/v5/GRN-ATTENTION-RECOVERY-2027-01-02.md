@@ -1,0 +1,7 @@
+# GRN G01 dense attention memory recovery
+
+Second G01 controller exit 1 at 615.4 s. PEFT fix worked: publisher topology 196 target modules, 2,381,707,520 parameters; text memory fix also worked. The exact conditioned step 0 state durably saved: SHA 39592bb57332e35b9681625854940897c11d9f037ac52474da4f3d7f6da02729, 26,062,479 bytes, 4 chunks. No completed clip.
+
+Original masked PyTorch SDPA at `grn/official_t2iv_edit/basic.py:155` tried to allocate 43.50 GiB, with 2.75 GiB free on physical GPU0 (14.56 GiB total). [Immutable diagnostic log](../../../recovery-sync-v5/objects/51/512b6c724b5b59cfcbd10956ca1d55814878582d59220a76be7af769819ae74b), SHA 512b6c724b5b59cfcbd10956ca1d55814878582d59220a76be7af769819ae74b.
+
+Publisher uses full block-diagonal boolean attention mask; guidance none is one full block. `grn_bounded_sdpa.py` splits only the query dimension, preserving the full keys, values, boolean/additive mask rows, scale, zero dropout, dtype and token count. Math SDPA backend used deliberately to avoid unsupported fused BF16 kernels on T4. This has the same mathematical attention, not yet demonstrated bitwise identical. 128 MiB FP32 score-entry budget per query chunk; other temporaries may require additional memory. No model weights or source prompt/seed/50-step settings changed. Compiles locally; run CPU and real CUDA small parity checks before resuming the exact saved G01 state. Do not claim full model success before real output and receipt.
