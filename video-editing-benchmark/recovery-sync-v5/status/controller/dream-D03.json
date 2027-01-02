@@ -1,1 +1,1 @@
-{"case": "D03", "elapsed_s": 245.7, "gpus": ["0, Tesla T4, 15360, 13697, 43", "1, Tesla T4, 15360, 0, 0"], "model": "dream", "phase": "worker running; per-case checkpoint status authoritative", "updated_epoch": 1798874362.5982025}
+{"case": "D03", "elapsed_s": 306.9, "gpus": ["0, Tesla T4, 15360, 13697, 97", "1, Tesla T4, 15360, 0, 0"], "model": "dream", "phase": "worker running; per-case checkpoint status authoritative", "updated_epoch": 1798874423.7525332}
