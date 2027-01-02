@@ -1,5 +1,7 @@
 # AI model benchmark — complete start-to-date comparison and remaining-test register
 
+**2 January 2027 live update (13:08 IST): DreamID-V 3/3 completed; 46/55 video-editing outputs verified (83.6%), nine remaining.** D03 completed 20/20 without checkpoint interruption, 1,166.23 s case wall; 512×512 H.264, 21 frames at 12 fps, 1.75 s. Independent SHA-256, full decode and frame count verified. [D03 video, exact input, receipt and visual comparison](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D03). D02 exact prepared input also retrieved and verified. D03 visibly transfers reference face/hair, but alters glasses, expression and lighting (not an identity/lighting fidelity pass). GRNEdit G01 launched on the same interactive dual T4s; GRN 0/3, Kiwi 0/3, DirectSwap 0/3 gated. **51/57 model/checkpoint rows fully complete.** Earlier updates are historical. No TPU/Seoul run.
+
 **2 January 2027 live update (12:41 IST): 45/55 verified editing cases (81.8%), 10 remaining.** DreamID-V D02 completed by resuming the durable step-18/20 checkpoint on the same interactive dual Tesla T4 session. Independent SHA-256, full FFmpeg decode and frame count verified: 832×480 H.264, 21 frames at 12 fps, 1.75 s. [D02 original video and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D02). DreamID 2/3; D03 running; GRNEdit 0/3, Kiwi 0/3, DirectSwap 0/3 gated. Overall scorecard 50/57 fully complete. Earlier updates are historical. No TPU/Seoul run.
 
 **2 January 2027 live update (00:02 IST): 44/55 video-editing cases verified (80.0%), 11 remaining.** DreamID-V now 1/3: exact D01 generated a 512×512, 21-frame, 12 FPS, 1.75 s clip in 1,375.22 s (20-step denoising 17m09s). [Original clip and receipt](https://github.com/archivv-nptel/menda/tree/main/video-editing-benchmark/dreamid-v/D01). D02 is running; D03 pending. Official public GRNEdit/Kiwi weights were verified in earlier attempts but no outputs yet; both 0/3. DirectSwap 0/3 gated; scorecard remains 50/57 fully complete, with DreamID now partial. Prior dated figures below are historical. No TPU/Seoul run.
@@ -8,10 +10,10 @@
 
 | Remaining model | Three test scenarios (planned, not run) | Exact blocker |
 |---|---|---|
-| GRNEdit-2B Stage-LoRA | Color/style instruction; object removal; background replacement | Full official Stage-LoRA checkpoint, HBQ video tokenizer and UMT5-XXL weights missing on authorized hosts. |
+| GRNEdit-2B Stage-LoRA | Color/style instruction; object removal; background replacement | Verified official weights cached privately; inference pending. |
 | DreamID-V 1.3B DWPose | Frontal, head-turn, variable-light face replacement on fictional adults | Official dreamidv.pth, matching Wan2.1 VAE/T5 and DWPose compatibility. |
 | DirectSwap VACE/JoyAI | Hair/head swap, profile, occlusion on fictional adults | Exact research VACE adaptation or JoyAI LoRA plus matching base weights inaccessible. |
-| Kiwi-Edit 5B | Reference subject replacement; object replacement; background replacement | Exact reference-trained Diffusers checkpoint and matching dependencies inaccessible; adequate memory required. |
+| Kiwi-Edit 5B | Reference subject replacement; object replacement; background replacement | Verified official weights cached privately; inference pending. |
 
 
 **Evidence cutoff: 29 December 2026, 23:13 IST for completed CorridorKey verification; SeFi 2B Base verified at 19:36 IST.** Speech and video reports reflect their verified original runs. This report is a navigable consolidated index, not a rerun. All model names, exact inputs, actual outputs, settings, timings, failures, and remaining work are grouped by task, with original evidence in the two connected repositories.
@@ -24,7 +26,7 @@
 | Additional Libra vs Phonon multilingual suite | 143 recorded cases = 142 actual outputs + 1 unsupported-language rejection; seven 120-second dialogues | Exact transcript and timing supplement published; originals retained in owner-held evidence archive | [All 143 cases](speech-benchmark/Libra-Phonon-143-cases.md) |
 | Text / class image generation | 372 original PNGs (370 of 370 planned primary + 2 supplemental) | 100% primary; 14 of 14 checkpoints complete | [Every prompt and original](README.md) · [2B Turbo](SeFi-2B-Turbo-comparison.md) |
 | Text-to-video generation | 20 original MP4s, 10 matched prompts × two models | 20/20 complete | [Complete comparison](video-benchmark/COMPARISON.md) |
-| Video editing | 45 actual cases, 10 remaining; revised 55 target | 45/55 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
+| Video editing | 46 actual cases, 9 remaining; revised 55 target | 46/55 actual; no claim of inference for blocked/prepared cases | [Editing benchmark](video-editing-benchmark/README.md) |
 | Production voice assistant | Real prototype turns, ten scenarios, classroom and interpreter | Prototype only; real-device sustained and multilingual validation remains | [Prototype evidence](https://github.com/archivv-nptel/metest/blob/b486d0566ea1adeb8d5c2839df84a024d14c2bb2/benchmarks/prototype-v2/) |
 
 **Important:** speech counts are archived inventory, not a sum of independent model calls. Supplemental Libra audio is not counted in the baseline archive total. MatAnyone-E demo media is owner-held, not publicly redistributed; reports and allowable evidence are published. No model weights, secrets or private source files are part of the GitHub report. [Machine-readable scorecard](MODEL-SCORECARD.csv).
@@ -518,12 +520,12 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 | Model / variant | Requested task | Actual tests | Status | Result / next requirement |
 |---|---|---:|---|---|
 | [MatAnyone-E](matanyone-e/README.md) | Video alpha matting / background replacement | 10/10 | Complete | 774 frames; 1.83 FPS model CPU, 514.03s end-to-end. 5 good, 4 partial, 1 poor. |
-| GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Weight source blocked | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
-| DreamID-V 1.3B DWPose | Face replacement | 2/3 | Partial | D01 and D02 verified; D03 running. |
+| GRNEdit-2B Stage-LoRA | Instruction-guided video editing | 0/3 | Cached weights; G01 running | Exact official full Stage-LoRA checkpoint, matching HBQ tokenizer and UMT5-XXL resources required. |
+| DreamID-V 1.3B DWPose | Face replacement | 3/3 | Complete | D01–D03 verified; D03 lighting/facial expression drift. |
 | DirectSwap VACE / JoyAI | Head replacement | 0/3 | Weight source blocked | Research NC weights (VACE or JoyAI adaptation with matching base); do not substitute generic VACE. |
 | [HyperSwap 1C 256](hyperswap-1c/README.md) | Localized face replacement | 10/10 | Complete | 240 frames, 489.407s end-to-end, 0.490 FPS on CPU. 7 good, 3 partial. |
 | [CorridorKey 2.0](video-editing-benchmark/corridorkey/README.md) | Green/blue screen keying | 10/10 | Complete | Dual T4 54.69s median / 48 frames; mean IoU 97.80%; 16/8 Hann correction. |
-| Kiwi-Edit 5B | Reference-guided video editing | 0/3 | Weight source blocked | Exact reference-trained checkpoint and matching dependencies. |
+| Kiwi-Edit 5B | Reference-guided video editing | 0/3 | Cached weights; inference pending | Exact reference-trained checkpoint and matching dependencies. |
 | VidDub 2-step | Audio-driven mouth edit | 10/10 | Complete | 10 exact BF16 outputs verified; latest D10 682.69 s inference. 0 student cases remain. |
 | VidDub-SFT 48-step | Audio-driven mouth edit | 3/3 | Complete revised scope | 3 exact 48-step BF16 outputs; D04–D10 deferred, D04 checkpoint saved. |
 
@@ -534,7 +536,7 @@ See [full comparison including FFprobe metadata and SHA-256](video-benchmark/COM
 | Priority | Model or system | Remaining concrete work | Acceptance / gating |
 |---|---|---|---|
 | P1 | GRNEdit-2B Stage-LoRA | 3 instruction editing tests | Publisher official full stage checkpoint or verified split, HBQ tokenizer and UMT5-XXL; source unavailable through approved hosts. |
-| P1 | DreamID-V 1.3B DWPose | 1 remaining face-replacement case (D03) | Exact dreamidv.pth + Wan2.1 VAE/T5, DWPose, viable GPU. |
+| Done | DreamID-V 1.3B DWPose | All 3 face-replacement cases verified | Exact dreamidv.pth + Wan2.1 VAE/T5, DWPose, viable GPU. |
 | P1 | DirectSwap 1.3B VACE / JoyAI | 3 full head/hair cases | Exact VACE adaptation or JoyAI LoRA/base from authorized source, research license. |
 | P1 | Kiwi-Edit 5B | 3 reference-guided V2V cases | Exact reference-trained model dependencies, authorized weights, sufficient VRAM. |
 | P1 | VidDub 2-step / VidDub-SFT 48-step | Three teacher pairs completed; seven teacher pairs deferred; ten student outputs retained | Official pinned publisher manifests and checksums verified; download exact matching VAE/T5/Whisper, validate T4 runtime or compatible GPU; no unauthorized mirror substitutions. |

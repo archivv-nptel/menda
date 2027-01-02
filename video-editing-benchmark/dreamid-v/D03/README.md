@@ -1,0 +1,9 @@
+# DreamID-V DWPose — D03 verified variable-light case
+
+- [Original output.mp4](output.mp4): SHA-256 `00def109f418a647919b14302a83721a9fb6546244039fb8d36c70d920ae7729`, 494,621 bytes.
+- Original H06.mp4 SHA `129bbaa40895af41a681e3538bc6b656b2883803b8154dd0d58210af9238335f`; [exact prepared 12fps input](input-12fps-2s.mp4) SHA `6ad8c45559630b55e9302e720eb6a6dfabfbf0d9f58aa2ad32e67ba5578ba542`, 135,504 bytes, independently verified and decoded. Reference synthetic adult man-b.png SHA `03e8a2ebfe73aed412c98047cc090001c80d6c73c75c81e31b4f5162139a61ba`; [pinned source input manifest](../../public-recovery-2027-01-01/input-manifest.json).
+- Exact publisher prompt `chang face`, seed 42, 20 steps, requested 832×480, native output 512×512, 21 frames, 12 FPS, 1.750 s. Pinned source `9b589940577559c91481fb3a13bae000a55f97a1`. T5 on GPU1 (shared context cached from previous Dream case); DiT/VAE GPU0, chunked SDPA fallback. Tesla T4 x2 15,360 MiB each. 1,166.227 s case wall and 1,229.3 s controller wall; controller returned 0. Verified full decode (zero errors) and frame count.
+- [Receipt](receipt.json) · [Checkpoint/status](../../recovery-sync-v5/status/dream/D03.json) · [Controller](../../recovery-sync-v5/status/controller/dream-D03.json).
+- **Visual inspection:** three exact input/output frames below. Reference hair and face appear transferred; glasses disappear (reference has no glasses), eyelids/expression change, and original alternating dark/bright illumination is markedly reduced. Background and jacket broadly retained but texture drifts. This is not a fidelity pass or a formal identity score. D02 was face-cropped, so its identity transfer could not be established. D01–03 generated/verified; no missing DreamID-V cases remain under the revised three-case target.
+
+![Exact input samples above, outputs below](contact.jpg)
