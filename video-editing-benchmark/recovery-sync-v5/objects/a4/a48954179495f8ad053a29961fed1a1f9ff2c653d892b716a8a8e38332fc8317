@@ -1,0 +1,37 @@
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '-c', 'import torch; print("RUNTIME_CUDA",torch.__version__,torch.cuda.device_count());assert torch.cuda.device_count()==2']
+RUNTIME_CUDA 2.11.0+cu130 2
+EXEC ['git', 'clone', '--filter=blob:none', '--no-checkout', 'https://github.com/bytedance/DreamID-V.git', '/kaggle/temp/remaining_public_video/dream/D03/src']
+Cloning into '/kaggle/temp/remaining_public_video/dream/D03/src'...
+EXEC ['git', '-C', '/kaggle/temp/remaining_public_video/dream/D03/src', 'checkout', '--detach', '9b589940577559c91481fb3a13bae000a55f97a1']
+HEAD is now at 9b58994 Update README.md
+DWPose audited: no MediaPipe imports in selected path
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dreamidv.pth 6855782629
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V dw-ll_ucoco_384.onnx 134399116
+VERIFIED_CACHED_ASSET XuGuo699/DreamID-V yolox_l.onnx 216746733
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B Wan2.1_VAE.pth 507609880
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B config.json 249
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/special_tokens_map.json 6623
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/spiece.model 4548313
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer.json 16837417
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B google/umt5-xxl/tokenizer_config.json 61728
+VERIFIED_CACHED_ASSET Wan-AI/Wan2.1-T2V-1.3B models_t5_umt5-xxl-enc-bf16.pth 11361920418
+EXEC ['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', '/kaggle/working/remaining_public_video/inputs/H06.mp4', '-t', '2', '-vf', 'fps=12', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '/kaggle/working/remaining_public_video/dream/D03/input-12fps-2s.mp4']
+EXEC ['/kaggle/temp/remaining_public_video/dream/env/bin/python', '/kaggle/temp/remaining_public_runbook/exact_worker.py', '/kaggle/temp/remaining_public_video/dream/D03/src/generate_dreamidv_dwpose.py', '--size', '832*480', '--ckpt_dir', '/kaggle/temp/remaining_public_video/dream/D03/wan', '--dreamidv_ckpt', '/kaggle/temp/remaining_public_video/dream/D03/checkpoints/dreamidv.pth', '--ref_image', '/kaggle/working/remaining_public_video/inputs/man-b.png', '--ref_video', '/kaggle/working/remaining_public_video/dream/D03/input-12fps-2s.mp4', '--sample_steps', '20', '--base_seed', '42', '--frame_num', '21', '--sample_fps', '12', '--offload_model', 'true', '--save_file', '/kaggle/working/remaining_public_video/dream/D03/output.mp4']
+[]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798874232.887680     624 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Reading video: /kaggle/working/remaining_public_video/dream/D03/input-12fps-2s.mp4
+Original Info -> Size: 512x512, FPS: 12.0, Frames: 24
+Using device: cuda
+Processing frames for Pose & Face Mask...
+Saving Pose Video to /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_pose.mp4...
+Saving video to /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_pose.mp4...
+Saving Face Mask Video to /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_mask.mp4...
+Saving video to /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_mask.mp4...
+DWPose Generation Done!
+[Rank 0] DWPose Success: /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_pose.mp4
+ori_path /kaggle/working/remaining_public_video/dream/D03/input-12fps-2s.mp4
+mask_path /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_mask.mp4
+pose_path /kaggle/working/remaining_public_video/dream/D03/temp_generated/input-12fps-2s_pose.mp4
+Save file: /kaggle/working/remaining_public_video/dream/D03/output.mp4
+CASE_VERIFIED dream D03 00def109f418a647919b14302a83721a9fb6546244039fb8d36c70d920ae7729 READY_FOR_OFF_VM_BACKUP /kaggle/working/remaining_public_video/ready/dream-D03.zip
