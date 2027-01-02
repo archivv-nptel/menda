@@ -1,0 +1,31 @@
+{
+  "model": "dream",
+  "case": "D03",
+  "status": "ok",
+  "file": "dream/D03/output.mp4",
+  "sha256": "00def109f418a647919b14302a83721a9fb6546244039fb8d36c70d920ae7729",
+  "bytes": 494621,
+  "video": {
+    "codec_type": "video",
+    "width": 512,
+    "height": 512,
+    "r_frame_rate": "12/1",
+    "duration": "1.750000",
+    "nb_read_frames": "21"
+  },
+  "wall_s": 1166.2272241040005,
+  "hardware": [
+    "0, Tesla T4, 15360, 0, 100, 580.178.04",
+    "1, Tesla T4, 15360, 0, 0, 580.178.04"
+  ],
+  "input": "H06.mp4",
+  "prepared_input_sha256": "6ad8c45559630b55e9302e720eb6a6dfabfbf0d9f58aa2ad32e67ba5578ba542",
+  "reference": "man-b.png",
+  "scenario": "Synthetic adult with alternating lighting and blur",
+  "steps": 20,
+  "seed": 42,
+  "frame_num": 21,
+  "sample_fps": 12,
+  "source_commit": "9b589940577559c91481fb3a13bae000a55f97a1",
+  "precision": "publisher checkpoint; isolated T5 GPU1 subprocess, DiT/VAE physical GPU0; length-aware chunked SDPA fallback"
+}
